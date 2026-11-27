@@ -142,11 +142,32 @@ Atraso não muda a ordem: muda a data. Cada virada é uma chave por casa, revers
 
 ## 8. Estado
 
-- [x] Mapa do que existe (Fase 1) · 11/10
-- [x] Revisão do processo com o Feca · 11/10
-- [x] D0: Ficha aprovada · 11/10 (respostas no §9 de `01_FICHA_SHARPEN.md`)
-- [x] Sombra no Haiku 5.5 · 11/10, feita por outra frente (s407, commit `e2427d4`)
-- [x] D1: pensamento desligado atrás de chave (7 casas) + fiscal lendo `Retorno:` + aquecedor · 11/10
-- [x] D1: rota da Ficha em modo sombra, no ar e desligada · 11/10
-- [ ] Adaptadores: DEX · 1xBet · BetConstruct · BetBy · Altenar · Shuffle
-- [ ] Viradas: DEX · Megapari · MyStake · Betpanda · Duel · BetMartini · Shuffle · demais
+**Encerrado nas casas atuais em 09/11/2026** (parecer 023 da consultoria).
+
+- [x] Mapa (Fase 1), revisão com o Feca e D0: Ficha aprovada · 11/10
+- [x] D1: pensamento desligado, sombra no Haiku 5.5, fiscal, rota da Ficha em sombra · 11/10
+- [x] Adaptadores: dex, x1, tv, jb, shf, vb (12/10), 1win (14/10), thp e vv (23/10), sbi, 20bet e demais
+- [x] Viradas: 8 casas em 12/10; 1win 14/10; Thunderpick e 6 casas 23/10; Vave, 20bet e Sportsbet.io 25/10;
+      Sportaza e as seguintes; 3ET 08/11
+- [x] D39 a D44 no ar (01 a 07/11): nenhuma aposta vai à IA por falta de cru ou por descrição
+- [x] Semana de 02/11: 1.157 códigos pela Ficha, 75 na IA; conta registrada de US$ 14,32 (era US$ 201,76
+      na semana de 07/09)
+- [x] RC44: a corrida entre a rota do cru e o /extrair · 11/11 (`3694269`)
+- [x] RC46: vigia semanal (D28) · 11/11 (`2e70ed4`)
+- [ ] Fora do projeto, no BACKLOG: .bet.br (banho-maria desde 23/10), print, PDF, texto colado e bot,
+      sporttypeid 34 (RC45), gasto de IA fora do uso_tokens (RC48)
+
+**Viradas depois do encerramento** (1ª captura pela Ficha, medida no `virada_log` em 27/11/2026):
+
+- [x] Cloudbet e Stake.com · 10/11
+- [x] GiroCerto · 16/11
+- [x] Jack e Betfury · 18/11
+- [x] Epicbet · 21/11
+- [x] CopaWin · 23/11 (`multiple` e aberta pela Ficha no mesmo dia, E1.2, `da3dd06`)
+- [x] Vem com Sorte · 26/11
+- [ ] Roobet · virada em 27/11 20:00, sem captura pela Ficha até agora
+
+**Plano do marco zero (22/11 a 07/12, consultoria):** Sportsbet.io em USDC e travas de entrada
+(E1.1, 22/11, `d8f167e`, `cb10c1e`); CopaWin (E1.2, 23/11); Stake.com XMulti liquidada e props
+aberta (E1.3, 23/11, `25fbfb4`, `e12dbec`); Cloudbet com mercado de jogo sem nome pela tabela da
+casa (E1.4, 27/11, `69b220f`). O estado de cada entrega vive no plano, na pasta da consultoria.

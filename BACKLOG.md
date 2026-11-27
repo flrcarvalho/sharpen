@@ -1623,6 +1623,27 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 
 ## 4. Dívida técnica medida
 
+### 4.0zc `_stream_contrato` não registra o uso quando a extração é interrompida (s465, 27/11/2026). **VIVA, lida no código, desligado por padrão**
+Mesmo defeito que a s465 fechou no paralelo e no sequencial (commit `6445801`, gate `tests/test_extrair_cancelado_registra_uso.py`): o `registrar_uso` só roda antes do `done`, e cliente que fecha a conexão deixa a chamada paga sem linha no `uso_tokens` (D50). Antes de ligar o `CONTRATO_TEXTO_CASAS`, aplicar o mesmo `finally` com `_registrar_uso_interrompido`.
+
+### 4.0zd Aviso "moeda do cru diverge da conta" na Cloudbet (s465, 27/11/2026). **VIVA, vista no log, não medida**
+A captura da Cloudbet subiu aposta em USDC numa conta cadastrada em BRL, e o log avisou "moeda do cru diverge da conta". Medir quantas contas da Cloudbet têm o aviso e decidir o tratamento, como foi feito na Stake.com da Ellen (`f104484`).
+
+### 4.0ze Cloudbet: perna de prop sai sem status quando o bilhete liquida antes dela (s465, 27/11/2026). **VIVA, lida no cru, anterior ao E1.4**
+Na 61494653 (múltipla perdida, `completeTime` 27/11 18:37Z) a casa fechou o bilhete pela perna perdida (`quarter_total`, LOSS) e mandou as duas props de jogador com `result` PENDING, na aposta e na posição. O `_estado_grupo` devolve `status_perna` None para PENDING de bilhete liquidado. O resultado do bilhete está certo; só a perna fica sem status. Decidir se fica None (a casa não liquidou) ou se ganha um valor próprio, e medir quantas pernas estão assim.
+
+### 4.0zf Restos do plano de confiabilidade (auditoria de 17/11/2026). **VIVA, nove itens parciais**
+Os nove itens que o [`PLANO_CONFIABILIDADE.md`](docs/auditoria_2026-11-17/PLANO_CONFIABILIDADE.md) fechou como parciais. O que ficou feito e o commit estão lá; aqui fica só a parte que falta (pedido E4.3 do plano do marco zero).
+- **Confiabilidade 2.4** (pareamento e fila de captura no Postgres, `ee29d2e`): o dashboard recarregado perde o id da sessão, e a fila daquela sessão expira em 6 h.
+- **Confiabilidade 3.3** (versão mínima da extensão, `74def2e`): o aviso de versão com gravidade.
+- **Confiabilidade 3.4** (inject carimba a versão, `42bafee`): o FAB do `content.js` ainda não passa pela checagem de versão.
+- **Confiabilidade 6.3** (wrapper de fetch, `718e8cf`): feito só no Início e no Dashboard; falta o wrapper único nas outras telas.
+- **Confiabilidade 6.4** (conta errada × arquivada, `74def2e`): mover histórico entre contas pela tela.
+- **Confiabilidade 6.5** (captura parcial declarada, s460): o corte por "30 s parado" e o teto de páginas (Altenar, 600) não sobem do inject; o dashboard não mostra o estado.
+- **Confiabilidade 7.1** (envio fatiado, `9c72bf6`): o servidor aceita até 16 MB por campo; fatiar na extensão continua aberto.
+- **Confiabilidade 7.3** (feed fora do event loop, `ec23947`): falta o decode do asyncpg fora do loop, o cache por dono e o feed incremental.
+- **Confiabilidade 7.5** (limitador de chamadas à IA, `3d96fae`): há teto global de 16; falta a cota por dono.
+
 ### 4.0d 219 apostas antigas sem data (s466, 24/11/2026). **VIVA, medida**
 219 apostas antigas sem data (WilliamOliveira/Lottu 187 de 26/08; Betfair de realtrial, Jonathan, Marques19981, Jaao26 e ViniciusOliveira). Não vêm da edição em lote. Investigar a origem depois do marco zero.
 

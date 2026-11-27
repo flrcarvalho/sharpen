@@ -146,6 +146,8 @@ quem chegar por último faz. A juntada herda o tipster quando todas as avulsas t
 nele) e os eventos das pernas. As seleções de um mesmo jogo num Bet Builder viram UMA perna
 `Bet Builder` (D43, como a Sportsbet.io), com a odd do grupo.
 
+**Mercado de jogo sem nome (s465, E1.4, no ar em 27/11/2026 17:38):** a lista só traz `marketName`/`outcomeName` em prop de jogador. Nas outras pernas a Ficha monta o nome pela tabela de tradução da própria casa, copiada em `app/adaptadores/cb_mercados.json` (28 marketKey, `optional.*` fora; data e URL no cabeçalho). A linha de handicap sai sempre com sinal, como a casa escreve (`Lipscomb +11.5`); marketKey fora da tabela recusa e vai à IA. Gate: `tests/test_adaptador_cb_mercado_sem_nome.py`.
+
 ---
 
 ## 3. ID do bilhete
