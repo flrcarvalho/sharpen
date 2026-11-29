@@ -1985,6 +1985,26 @@ Entrou na 0.7.69, 11ª Altenar, espelho da Vavada, recon LOGADO na conta do Feca
 - Espelho numerado (`sportaza-5178.com`): domínio novo entra no manifest, `popup.js` e
   `_HOSTS_POR_CASA`, com versão nova.
 
+### 4.0zc Roobet: validar ao vivo e trocar a fixture emprestada (s470). **VIVA, só no harness**
+
+Entrou na 0.7.95, 8ª BetBy, espelho da Duel/Betfury (`CASA_ROOBET.md`), **sem conta**. O harness
+serve os bilhetes da Betpanda no host dela (`api-g-c7818b61-607`). Aviso ao grupo: **não sai**,
+pedido do Feca (27/11/2026); nota só na home. Virada da Ficha FEITA (27/11 20:00, redeploy
+`bf2e11c1`) e botão Conectar provado em produção com controle negativo.
+- **Não provado:** que a lista logada sai em `/api/v1/my_bets/list` (sem sessão só aparece o
+  long-poll público). A 1ª captura confirma; se não enganchar, `/sharpenup-diagnostico`.
+- Na 1ª captura: conta cadastrada na moeda certa antes, fixture da conta no harness, cards lidos
+  na tela, `CODIGO_EXEMPLO` real no `audit_sharpenup.py` e o `virada_log` lido.
+
+### 4.0zd CI vermelho no "Contrato de liquidação" (s470). **ESPERA DECISÃO DO FECA**
+
+O snapshot não cobre EPICBET, GIROCERTO e VEMCOMSORTE (dívida das s462-s467). Regravar expõe
+`test_todo_bloco_com_stake_e_lido_pelo_servidor`: o caso "WIN sem stake" do harness da Vem com
+Sorte emite `Stake:` vazio. Decidir: o formatador `vcs` deixa de imprimir a linha, ou o gate aceita
+o caso. Depois, regravar (`SHARPENUP_FOTO=... node extensor/harness/run.mjs` e
+`python tools/contrato_liquidacao.py gravar`) e cobrir EPICBET `L,W,a_conferir,aberta`, ROOBET
+`L,W,aberta` e VEMCOMSORTE `L,V,W,a_conferir,aberta`. Vermelho desde o run de 27/11 20:38.
+
 ### 4.0zb Vem com Sorte: virar a Ficha e validar a 1ª captura (s467). **VIVA, harness com fixture real + replay ao vivo**
 
 Entrou na 0.7.93 (plataforma própria, família `vcs`, `CASA_VEMCOMSORTE.md`). O replay a frio
