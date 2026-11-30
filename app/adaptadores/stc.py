@@ -26,6 +26,10 @@ cruzadas com os cards de `/pt/my-bets/sports`.
     em `prices[0]`; a comum diz o resultado em `result._status`, a de props nunca (`result` null).
     A aberta segue recusada: a perna dela traz a cotação AO VIVO, não a da aposta (medido: mudou
     em 77 de 92 passagens).
+  • XMulti PERDIDA com perna que a casa ainda não liquidou (E1.3 parte nova, s465, 29/11): o
+    bilhete perde por uma perna e as outras seguem `pending` ou com `providerBet`
+    `confirmAccepted`. O dinheiro já está fechado (`payout` 0) e a perna fica SEM resultado
+    (`status_perna` None): nunca se afirma o que a casa ainda não afirmou. Só na perdida.
   • Sem amostra, RECUSA: corrida, XMulti aberta, promoção/boost (`promotionBet`, `customPrices`,
     `adjustments`), cashout parcial (`cashouts`) e cashout com retorno ≠ stake.
   • ALIASES (s445): a aberta de props/XMulti não traz `iid` e a extensão a grava com o UUID do
@@ -171,6 +175,15 @@ def _fixture(fx: dict) -> dict:
 # Gabriel, bilhete perdido) não se afirma: a perna fica sem resultado, e só em bilhete perdido.
 _PERNA_XM = {"won": "ganha", "lost": "perdida", "voided": "anulada"}
 
+# E1.3 parte nova (s465, 29/11): a perna que a casa ainda não liquidou, num bilhete que JÁ perdeu.
+# Medido em 30 dias (até 29/11/2026, 723 crus de XMulti settled de três contas): 59
+# códigos perdidos passaram por um cru assim. `providerBet` `confirmAccepted` só aparece em
+# bilhete perdido (129 pernas: 68 props, 49 comuns `pending`, 12 comuns `won`), e `pending` com
+# `settleAccepted` também (14). Em todo cru seguinte a perna virou `settleAccepted`, com a mesma
+# cotação, e o dinheiro do bilhete não mudou em nenhum dos 59 (stake, payout e odd iguais).
+_PROVIDER_LIQUIDADO = "settleAccepted"
+_PROVIDER_PENDENTE = "confirmAccepted"
+
 
 def _status_xmulti(b: dict) -> str:
     st = b.get("_betStatus")
@@ -201,11 +214,16 @@ def _perna_xmulti(o: dict, status: str) -> dict:
         raise Recusa(f"perna XMulti com {len(precos)} preços sem amostra")
     if o.get("deductions") or (o.get("result") or {}).get("deadheatMultiplier") not in (None, 0):
         raise Recusa("perna XMulti com dedução ou dead heat sem amostra")
-    if (o.get("providerBet") or {}).get("status") != "settleAccepted":
-        raise Recusa(f"perna XMulti com providerBet {(o.get('providerBet') or {}).get('status')!r} sem amostra")
+    pb = (o.get("providerBet") or {}).get("status")
+    if pb != _PROVIDER_LIQUIDADO and not (pb == _PROVIDER_PENDENTE and status == "perdida"):
+        raise Recusa(f"perna XMulti com providerBet {pb!r} sem amostra")
     p = precos[0]
     mt = (o.get("_market") or {}).get("__typename")
     res = (o.get("result") or {}).get("_status")
+    # Perna que a casa ainda não liquidou, num bilhete perdido: o resultado dela não se afirma,
+    # nem o `won` que já aparece com o `providerBet` em `confirmAccepted` (o `pending` já sai sem
+    # resultado, porque não está no `_PERNA_XM`).
+    pendente = status == "perdida" and pb == _PROVIDER_PENDENTE
     if mt == "SwishMarket":
         if o.get("result") is not None:
             raise Recusa("perna de props da XMulti com resultado, sem amostra")
@@ -213,11 +231,11 @@ def _perna_xmulti(o: dict, status: str) -> dict:
                              "odds": p.get("odds")}, None)
     if mt != "SportMarket":
         raise Recusa(f"perna XMulti de mercado {mt!r} sem amostra")
-    if res not in _PERNA_XM and not (res == "voidedLost" and status == "perdida"):
+    if res not in _PERNA_XM and not (res in ("voidedLost", "pending") and status == "perdida"):
         raise Recusa(f"perna XMulti com resultado {res!r} sem amostra")
     return dict(_fixture(o.get("_fixture")), mercado_casa=_limpo((o.get("_market") or {}).get("name")),
                 selecao_casa=_limpo((p.get("outcome") or {}).get("name")), linha=None,
-                odd=numero(p.get("odds")), status_perna=_PERNA_XM.get(res))
+                odd=numero(p.get("odds")), status_perna=None if pendente else _PERNA_XM.get(res))
 
 
 def _perna_sport(o: dict) -> dict:

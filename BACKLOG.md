@@ -1966,10 +1966,9 @@ outras a IA gravou a colocação e a Ficha segue o `MASTER_OUTPUT §4`). Abertos
   `Player Props` (697942216, `samaje perine rushingyards`), e a semente aprendeu os dois. A chave
   da categoria é jogador + estatística, então cada jogador novo vai uma vez à IA e pode cair de
   um lado ou do outro. Decidir a categoria de `rushingyards` antes de corrigir as chaves.
-- **Dois formatos recusados, aguardando decisão da consultoria pelo volume (s465):** XMulti
-  perdida com perna `pending` ou `providerBet 'confirmAccepted'` (2 códigos em 30 dias: 697968937
-  do Feca e 698026175 do Gabriel) e cashout de SwishBet com retorno ≠ stake (1 código em 30 dias:
-  698119540). Os dois vão à IA; a IA gravou certo o dinheiro dos três.
+- **Cashout de SwishBet com retorno ≠ stake segue recusado (s465, regra 5):** 1 código em 30
+  dias (698119540), vai à IA, que gravou certo o dinheiro. A XMulti perdida com perna `pending`
+  ou `providerBet 'confirmAccepted'` saiu daqui: entrou no E1.3 (29/11, `CASA_STAKECOM §5`).
 - Conferir na próxima captura que os 201 códigos marcados "termo fora do dicionário" (já cobertos
   pela semente de 23/11) foram pela Ficha.
 

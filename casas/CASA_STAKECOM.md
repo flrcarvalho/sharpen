@@ -95,7 +95,8 @@ a colocação em São Paulo e **`ID da Aposta: 676.297.455`**.
 
 **Ficha:** adaptador `app/adaptadores/stc.py` (família nova). O cru é `{iid, bet}`: o `iid` vai ao
 lado porque no histórico ele mora fora da aposta e a props não o repete. Aceita perdida, ganha,
-anulada pelo dinheiro e aberta, na comum e na props, e a XMulti LIQUIDADA em USDT (E1.3, s465);
+anulada pelo dinheiro e aberta, na comum e na props, e a XMulti LIQUIDADA em USDT (E1.3, s465),
+inclusive a perdida com perna que a casa ainda não liquidou (29/11, perna sem resultado);
 recusa corrida, XMulti aberta, promoção/boost, cashout parcial e cashout com retorno ≠ stake.
 
 ---
@@ -161,6 +162,15 @@ Caixa.
 - Perna comum: `won`/`lost`/`voided`; `voidedLost` (1 caso, bilhete perdido) fica sem resultado.
 - A IA gravou a data da COLOCAÇÃO em 10 das 142; a Ficha usa a perna mais recente em Brasília
   (`MASTER_OUTPUT §4`). Fixture: `tests/fixtures/stc_xmulti_s465.json`.
+- **Perdida com perna que a casa ainda não liquidou (E1.3 parte nova, s465, 29/11):** o bilhete
+  perde por uma perna, `payout` 0, e outra segue `result._status` `pending` ou com `providerBet`
+  `confirmAccepted` (na props e na comum, inclusive com `won`). Medido em 30 dias até 29/11
+  (723 crus de XMulti settled): 59 códigos passaram por um cru assim, todos perdidos, e
+  `confirmAccepted`/`pending` nunca apareceu em ganha ou anulada. No cru seguinte a perna vira
+  `settleAccepted` com a mesma cotação, e stake, `payout` e odd do bilhete não mudaram em nenhum
+  dos 59. A Ficha aceita só na perdida e deixa a perna **sem resultado** (`status_perna` None),
+  mesmo a que já diz `won`. Backtest: os 99 crus recusados batem com o dinheiro que a IA gravou
+  (0 divergência pela `vigia_comparar`). Fixture: `tests/fixtures/stc_xmulti_perdida_s465.json`.
 
 ---
 

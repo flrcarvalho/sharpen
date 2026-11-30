@@ -374,3 +374,131 @@ def test_props_sem_codigo_recusa():
     sem_id["bet"]["id"] = ""
     with pytest.raises(Recusa, match="sem iid"):
         stc.adaptar(sem_id, "STAKECOM")
+
+
+# ── E1.3 parte nova (s465, 29/11): XMulti PERDIDA com perna que a casa ainda não liquidou ──────
+# Fixture `tests/fixtures/stc_xmulti_perdida_s465.json`: 5 apostas REAIS de `captura_crua` de
+# produção, cada uma com o 1º cru que o adaptador recusava e o último cru da mesma aposta, e o
+# gabarito da linha que a IA gravou (stake na moeda da casa). Condições da consultoria (26/11):
+#  (a) perna pendente nunca ganha resultado inventado     → test_xmulti_perdida_perna_pendente_sem_resultado
+#  (b) o cru seguinte, com a perna liquidada, não muda o dinheiro nem o código
+#                                                          → test_xmulti_perdida_cru_seguinte_mesmo_dinheiro
+#  (c) `confirmAccepted` provado no cru                    → test_xmulti_perdida_fixture_tem_o_formato
+#  (d) backtest contra a IA: nos 30 dias, 99 crus de 59 códigos, 0 divergência de dinheiro pela
+#      `virada.vigia_comparar` (script fora do repo); aqui, as 5   → test_xmulti_perdida_bate_com_a_ia
+#  (e) mutações provadas (aplicadas, teste ao lado vermelho):
+#  24. a perna `confirmAccepted` afirmando o `won`         → test_xmulti_perdida_perna_pendente_sem_resultado
+#  25. `confirmAccepted` aceito fora da perdida            → test_xmulti_pendente_fora_da_perdida_recusa
+#  26. `pending` aceito fora da perdida                    → test_xmulti_pendente_fora_da_perdida_recusa
+#  27. o código de antes (recusa o `confirmAccepted` e o `pending`) → test_xmulti_perdida_bate_com_a_ia
+# O QUE NÃO COBRE: a linha no banco (a liquidada já gravada congela no UPSERT; a recaptura não
+# muda o dinheiro porque o adaptador devolve o mesmo, mas a trava do UPSERT não é exercida aqui);
+# a data, que pela perna mais recente sai 1 dia depois da da IA em 5 dos 99 crus (a resolvida
+# congela a data, MASTER_OUTPUT §4); `providerBet` fora de `settleAccepted`/`confirmAccepted`.
+_XP = json.loads((Path(__file__).resolve().parent / "fixtures" / "stc_xmulti_perdida_s465.json")
+                 .read_text(encoding="utf-8"))["casos"]
+
+
+def _pendentes(cru):
+    return [i for i, o in enumerate(cru["bet"]["outcomes"])
+            if (o.get("providerBet") or {}).get("status") == "confirmAccepted"
+            or (o.get("result") or {}).get("_status") == "pending"]
+
+
+def test_xmulti_perdida_fixture_tem_o_formato():
+    """(c) Cada caso tem, no cru recusado, perna `confirmAccepted` ou `pending`, e o bilhete
+    perdido (`settled`, `payout` 0). No último cru a perna já está `settleAccepted`, com a mesma
+    cotação, menos no 700626932, que a casa ainda não tinha liquidado no último cru (29/11)."""
+    assert len(_XP) == 5
+    texto = json.dumps(_XP, ensure_ascii=False)
+    assert '"user"' not in texto and "gfatuch" not in texto.lower()
+    vistos = set()
+    for cod, caso in _XP.items():
+        b = caso["recusado"]["bet"]
+        assert (stc.codigo(caso["recusado"]), b["_betStatus"], b["payout"]) == (cod, "settled", 0)
+        assert _pendentes(caso["recusado"]), cod
+        for i in _pendentes(caso["recusado"]):
+            o = b["outcomes"][i]
+            vistos.add(((o.get("_market") or {}).get("__typename"), (o.get("result") or {}).get("_status"),
+                        o["providerBet"]["status"]))
+        assert [o["prices"][0]["odds"] for o in b["outcomes"]] == \
+            [o["prices"][0]["odds"] for o in caso["ultimo"]["bet"]["outcomes"]]
+        assert bool(_pendentes(caso["ultimo"])) == (cod == "700626932"), cod
+    assert vistos >= {("SportMarket", "pending", "confirmAccepted"), ("SwishMarket", None, "confirmAccepted"),
+                      ("SportMarket", "won", "confirmAccepted"), ("SportMarket", "pending", "settleAccepted")}
+
+
+@pytest.mark.parametrize("cod", sorted(_XP))
+def test_xmulti_perdida_bate_com_a_ia(cod):
+    """(d) O cru que era recusado monta, e o dinheiro é o da linha que a IA gravou."""
+    g = _XP[cod]["gabarito"]
+    f, d = _montar(_XP[cod]["recusado"])
+    assert (f["codigo"], f["tipo"], f["status"], f["retorno"], f["moeda"]) == (cod, "multipla", "perdida", "0", g["moeda"])
+    assert (d["resultado"], _br(d["stake"])) == (g["resultado"], _br(g["stake"]))
+    assert abs(_br(d["odd"]) - _br(g["odd"])) <= _C
+
+
+@pytest.mark.parametrize("cod", sorted(_XP))
+def test_xmulti_perdida_perna_pendente_sem_resultado(cod):
+    """(a) A perna que a casa não liquidou sai sem resultado, mesmo a que já diz `won`."""
+    f, _ = _montar(_XP[cod]["recusado"])
+    for i in _pendentes(_XP[cod]["recusado"]):
+        assert f["pernas"][i]["status_perna"] is None, (cod, i)
+
+
+def test_xmulti_perdida_won_confirmado_so_depois_vira_ganha():
+    """696485641: a perna comum `won` com `confirmAccepted` sai sem resultado; no cru seguinte,
+    `settleAccepted`, ela é `ganha`. A `pending` que a casa depois anulou (`voided`) idem."""
+    caso = _XP["696485641"]
+    b = caso["recusado"]["bet"]["outcomes"]
+    i_won = [i for i, o in enumerate(b) if (o.get("result") or {}).get("_status") == "won"
+             and o["providerBet"]["status"] == "confirmAccepted"]
+    i_pen = [i for i, o in enumerate(b) if (o.get("result") or {}).get("_status") == "pending"]
+    assert i_won and i_pen
+    f0, _ = _montar(caso["recusado"])
+    f1, _ = _montar(caso["ultimo"])
+    assert [f0["pernas"][i]["status_perna"] for i in i_won + i_pen] == [None] * len(i_won + i_pen)
+    assert [f1["pernas"][i]["status_perna"] for i in i_won] == ["ganha"] * len(i_won)
+    assert [f1["pernas"][i]["status_perna"] for i in i_pen] == ["anulada"] * len(i_pen)
+
+
+@pytest.mark.parametrize("cod", sorted(_XP))
+def test_xmulti_perdida_cru_seguinte_mesmo_dinheiro(cod):
+    """(b) O último cru da mesma aposta dá o mesmo código, alias, dinheiro e data."""
+    caso = _XP[cod]
+    f0, d0 = _montar(caso["recusado"])
+    f1, d1 = _montar(caso["ultimo"])
+    chaves = ("codigo", "status", "stake", "odd", "retorno", "moeda", "tipo")
+    assert {k: f0[k] for k in chaves} == {k: f1[k] for k in chaves}
+    assert (d0["stake"], d0["odd"], d0["resultado"], d0["data"]) == (d1["stake"], d1["odd"], d1["resultado"], d1["data"])
+    assert stc.aliases(caso["recusado"]) == stc.aliases(caso["ultimo"])
+
+
+def _fora_da_perdida(ganha, pb=None, res=None):
+    """O cru recusado do 693657312 (40 USDT) como ANULADA (payout = stake) ou GANHA (payout =
+    stake × o multiplicador da casa)."""
+    c = copy.deepcopy(_XP["693657312"]["recusado"])
+    b = c["bet"]
+    if ganha:
+        b["payoutMultiplier"] = b["_potentialMultiplier"]
+        b["payout"] = b["amount"] * b["_potentialMultiplier"]
+    else:
+        b["payout"] = b["amount"]
+    i = _pendentes(c)[0]
+    if pb:
+        b["outcomes"][i]["providerBet"]["status"] = pb
+    if res:
+        b["outcomes"][i]["result"] = dict(b["outcomes"][i].get("result") or {}, _status=res)
+    return c
+
+
+@pytest.mark.parametrize("cru,motivo", [
+    (_fora_da_perdida(False), "providerBet 'confirmAccepted'"),
+    (_fora_da_perdida(True), "providerBet 'confirmAccepted'"),
+    (_fora_da_perdida(False, pb="settleAccepted", res="pending"), "resultado 'pending'"),
+    (_fora_da_perdida(True, pb="settleAccepted", res="pending"), "resultado 'pending'"),
+])
+def test_xmulti_pendente_fora_da_perdida_recusa(cru, motivo):
+    """Perna não liquidada só se aceita no bilhete PERDIDO: ganha e anulada com ela não têm amostra."""
+    with pytest.raises(Recusa, match=motivo):
+        stc.adaptar(cru, "STAKECOM")
