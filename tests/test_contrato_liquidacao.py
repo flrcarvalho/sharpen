@@ -11,7 +11,10 @@ rodam sobre os blocos que os formatadores reais do `content.js` imprimem no harn
 `tools/contrato_liquidacao.py`; o CI confere que ele está em dia com o harness).
 
 O contrato:
-  1. todo bloco com UMA linha `Stake:` é lido pelo servidor (sem isso nenhum gate roda);
+  1. todo bloco com UMA linha `Stake:` é lido pelo servidor (sem isso nenhum gate roda).
+     Única folga: `Stake:` SEM número num bloco cujo Status diz "a conferir" (a casa não
+     mandou a stake e o bloco já manda não liquidar; não há dinheiro a ler). Sem o "a
+     conferir", a linha vazia reprova (s465, decisão da consultoria, 30/11/2026);
   2. resultado declarado (`→ X`) com retorno provado bate com o DINHEIRO (as cinco
      fórmulas do `calcular_pl` ao contrário). Única folga: `W` declarado onde o dinheiro
      prova `HW` (o `Ganho → W` da Bet365, que o servidor corrige, s356);
@@ -34,6 +37,11 @@ Mutações provadas (aplicadas ao código, o teste ao lado ficou vermelho, rever
   4. `_resultado` sem a guarda do "a conferir"   → test_a_conferir_nunca_vira_resultado
   5. cobertura de uma casa perde um cenário      → test_cobertura_por_casa_nao_regride
   6. some a exigência de W                       → test_toda_casa_tem_w_e_l…
+  7a. a folga da `Stake:` vazia não exige o       → test_stake_vazia_so_passa_com_a_conferir
+      "a conferir"
+  7b. a folga vale para `Stake:` com número       → test_stake_vazia_so_passa_com_a_conferir
+  7c. o bloco 3602620 do snapshot perde o "a      → test_todo_bloco_com_stake_e_lido…
+      conferir" do Status                          + test_stake_vazia_so_passa_com_a_conferir
 
 NÃO cobre: se o valor do bloco é VERDADE (o contrato confia no robô); casa sem bloco de
 texto (print); a linha aberta com resultado declarado (8.2, em
@@ -58,6 +66,7 @@ COBERTURA = json.loads((PASTA / "cobertura.json").read_text(encoding="utf-8"))
 
 _CASHOUT = re.compile(r"cash ?out|cashed|encerrad", re.I)
 _STAKE_LINHA = re.compile(r"^Stake:", re.M)
+_STAKE_SEM_NUMERO = re.compile(r"^Stake:[^\d\n]*$")
 
 # Casas SEM bloco de W no harness em 17/11/2026. É dívida, não isenção: a lista só encolhe
 # (o teste reprova quando uma delas ganha W e continua aqui, e quando uma casa fora dela
@@ -99,18 +108,51 @@ def cobertura(blocos: dict) -> dict[str, list[str]]:
 
 # ── 1. todo bloco é lido ─────────────────────────────────────────────────────────────
 
-def test_todo_bloco_com_stake_e_lido_pelo_servidor():
+def _stake_vazia_a_conferir(bloco: str, linha: str) -> bool:
+    """`Stake:` sem número E Status "a conferir" no mesmo bloco: nada a ler, e já não liquida."""
+    return bool(_STAKE_SEM_NUMERO.match(linha)) and "a conferir" in _status(bloco, None).lower()
+
+
+def _nao_lidos(blocos: dict) -> list[str]:
     nao_lidos = []
-    for caso, lista in BLOCOS.items():
+    for caso, lista in blocos.items():
         for b in lista:
             stakes = _STAKE_LINHA.findall(b)
             if len(stakes) != 1:
                 continue
             if R._financeiro_do_texto(b).get(_codigo(b)) is None:
                 linha = next(l for l in b.split("\n") if l.startswith("Stake:"))
+                if _stake_vazia_a_conferir(b, linha):
+                    continue
                 nao_lidos.append(f"{caso}: {linha!r}")
+    return nao_lidos
+
+
+def test_todo_bloco_com_stake_e_lido_pelo_servidor():
+    nao_lidos = _nao_lidos(BLOCOS)
     assert not nao_lidos, (f"{len(nao_lidos)} bloco(s) com `Stake:` que o servidor não lê "
                            f"(o gate de stake/odd/resultado não roda neles): {nao_lidos[:5]}")
+
+
+def _bloco_3602620() -> str:
+    # o 3602620 tem mais de um bloco no harness; o caso "WIN sem stake" é o de `Stake:` vazia
+    return next(b for b in BLOCOS["VEMCOMSORTE"]
+                if _codigo(b) == "3602620" and re.search(r"^Stake:[ \t]*$", b, re.M))
+
+
+def test_stake_vazia_so_passa_com_a_conferir():
+    # O caso real do harness (Vem com Sorte, "WIN sem stake"): passa pela folga.
+    b = _bloco_3602620()
+    assert _nao_lidos({"VEMCOMSORTE": [b]}) == []
+    # Sem o "a conferir" no Status, a mesma `Stake:` vazia reprova.
+    sem_status = re.sub(r"^Status:.*$", "Status: status WIN · type MULTIPLE", b, count=1,
+                        flags=re.M)
+    assert "a conferir" not in sem_status.lower()
+    assert len(_nao_lidos({"VEMCOMSORTE": [sem_status]})) == 1
+    # E a folga é só da linha SEM número: com valor na `Stake:`, o "a conferir" não isenta.
+    assert _stake_vazia_a_conferir(b, "Stake: ")
+    assert not _stake_vazia_a_conferir(b, "Stake: 25,00")
+    assert not _stake_vazia_a_conferir(b, "Stake: R$ 25")
 
 
 # ── 2. resultado declarado × dinheiro ────────────────────────────────────────────────

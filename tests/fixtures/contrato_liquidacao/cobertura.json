@@ -146,6 +146,12 @@
   "W",
   "aberta"
  ],
+ "EPICBET": [
+  "L",
+  "W",
+  "a_conferir",
+  "aberta"
+ ],
  "Esportiva": [
   "L",
   "V",
@@ -252,6 +258,11 @@
   "W",
   "aberta"
  ],
+ "ROOBET": [
+  "L",
+  "W",
+  "aberta"
+ ],
  "SapphireBet": [
   "L",
   "W",
@@ -312,6 +323,13 @@
  "Tornadobet": [
   "L",
   "W",
+  "aberta"
+ ],
+ "VEMCOMSORTE": [
+  "L",
+  "V",
+  "W",
+  "a_conferir",
   "aberta"
  ],
  "VaideBet": [
