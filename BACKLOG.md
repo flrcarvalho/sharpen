@@ -2072,15 +2072,6 @@ pedido do Feca (27/11/2026); nota só na home. Virada da Ficha FEITA (27/11 20:0
 - Na 1ª captura: conta cadastrada na moeda certa antes, fixture da conta no harness, cards lidos
   na tela, `CODIGO_EXEMPLO` real no `audit_sharpenup.py` e o `virada_log` lido.
 
-### 4.0zd CI vermelho no "Contrato de liquidação" (s470). **ESPERA DECISÃO DO FECA**
-
-O snapshot não cobre EPICBET, GIROCERTO e VEMCOMSORTE (dívida das s462-s467). Regravar expõe
-`test_todo_bloco_com_stake_e_lido_pelo_servidor`: o caso "WIN sem stake" do harness da Vem com
-Sorte emite `Stake:` vazio. Decidir: o formatador `vcs` deixa de imprimir a linha, ou o gate aceita
-o caso. Depois, regravar (`SHARPENUP_FOTO=... node extensor/harness/run.mjs` e
-`python tools/contrato_liquidacao.py gravar`) e cobrir EPICBET `L,W,a_conferir,aberta`, ROOBET
-`L,W,aberta` e VEMCOMSORTE `L,V,W,a_conferir,aberta`. Vermelho desde o run de 27/11 20:38.
-
 ### 4.0zb Vem com Sorte: virar a Ficha e validar a 1ª captura (s467). **VIVA, harness com fixture real + replay ao vivo**
 
 Entrou na 0.7.93 (plataforma própria, família `vcs`, `CASA_VEMCOMSORTE.md`). O replay a frio
