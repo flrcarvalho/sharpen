@@ -17,8 +17,10 @@ cruzadas com os cards de `/pt/my-bets/sports`.
     ganha. O resto, RECUSA.
   • PERNA comum (`SportBet`): `status` pending/won/lost; `voidFactor` 1 anulada. PROPS (`SwishBet`):
     a perna não diz o resultado; na simples, ela herda o do bilhete.
-  • MERCADO da props: `<jogador> <estatística>` ("Matisse Thybulle rebounds"), com o nome na
-    frente para a chave `{jogador}` do dicionário generalizar; seleção `<over|under> <linha>`.
+  • MERCADO da props: `<jogador> <estatística>` ("Matisse Thybulle rebounds"); seleção
+    `<over|under> <linha>`. O jogador vai também no campo `jogador` da perna (s465, 01/12/2026):
+    sem ele o `{jogador}` do dicionário não generalizava (o nome não tem marca de fim), e em
+    30/11 as 24 props do Jonathan foram à IA por termo fora do dicionário.
   • XMulti (`SportsbookXMultiBet`, E1.3, s465): só a LIQUIDADA (`_betStatus` settled), em USDT,
     sem cashout. O dinheiro decide: `payout` 0 perdida, = stake anulada, = stake ×
     `payoutMultiplier` ganha. Odd da casa = `_potentialMultiplier` (o produto das pernas); com
@@ -254,9 +256,13 @@ def _perna_swish(o: dict, herdado) -> dict:
         fx["evento"] = " - ".join(x for x in (game.get("homeTeam"), game.get("awayTeam")) if x)
     jogador = _limpo((out.get("competitor") or {}).get("name"))
     linha = numero(out.get("line"))
+    # s465 (Stake.com, 01/12/2026): o jogador vai TAMBÉM em campo próprio. No mercado
+    # `<jogador> <estatística>` não há marca de onde o nome acaba, e o `{jogador}` do dicionário
+    # nunca se formava: cada jogador novo era uma chave nova, indo para a IA.
     return dict(fx, mercado_casa=f"{jogador} {_limpo(out.get('name'))}".strip(),
                 selecao_casa=f"{_limpo(o.get('lineType'))} {linha or ''}".strip(), linha=linha,
-                odd=numero(o.get("odds")), status_perna="anulada" if o.get("cancel") else herdado)
+                odd=numero(o.get("odds")), status_perna="anulada" if o.get("cancel") else herdado,
+                jogador=jogador or None)
 
 
 def _codigo_da_aberta(cru: dict) -> str:

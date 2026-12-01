@@ -61,6 +61,7 @@ flutuante, para não perder centavo. Datas em **ISO 8601 com fuso** (`"2026-10-0
 | `odd` | decimal | sim | odd da perna |
 | `inicio` | data-hora ISO ou nulo | não | início do jogo |
 | `status_perna` | mesmo enum do bilhete | não | quando a casa informa por perna |
+| `jogador` | texto | não | o jogador da props, quando a casa o separa e ele está escrito no `mercado_casa`; vira `{jogador}` na chave do dicionário (s465, Stake.com: `<jogador> <estatística>` não tem marca de fim do nome) |
 
 ## 3. O que o servidor deriva (regras fixas, sem IA)
 

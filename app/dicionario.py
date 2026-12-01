@@ -65,6 +65,7 @@ ESPORTE_D49 = {"sporttypeid 34": "Tênis de Mesa", "sporttypeid 31": "Críquete"
 # `Total` SEM qualificador (s412, Feca): a categoria principal do esporte. Esporte fora daqui:
 # a IA decide. Tênis e Vôlei dependem da linha: até 4,5 é Sets.
 TOTAL = "total"
+TIME_TOTAL = "{time} total"            # s465: o total de UM time, sem o sufixo de prorrogação
 _TOTAL_POR_ESPORTE = {"Futebol": "Gols", "Hóquei": "Gols", "Handebol": "Gols",
                       "Basquete": "Pontos", "Futebol Americano": "Pontos"}
 _TOTAL_POR_LINHA = {"Tênis": ("Sets", "Games"), "Vôlei": ("Sets", "Pontos")}
@@ -218,6 +219,19 @@ def _merc_time(p: dict) -> str | None:
     return normalizar(m) if m else None
 
 
+def _merc_time_sem_prorrog(p: dict) -> str | None:
+    """A chave `{time}` sem o sufixo de prorrogação (`{time} total (incluindo prolongamento)` →
+    `{time} total`), ou None quando não há sufixo. s465 (Stake.com, 01/12/2026): só CONSULTA,
+    como última tentativa; o voto continua na chave inteira e ela fica fora de `chaves()` (que
+    diz onde a Ficha VOTA). A prorrogação é regra de liquidação, não muda a categoria."""
+    import descricao_ficha
+    m = descricao_ficha.mercado_com_time(p)
+    if not m:
+        return None
+    sem = descricao_ficha._SUFIXO_PRORROG.sub("", m).strip()
+    return normalizar(sem) if sem and sem != m.strip() else None
+
+
 def chaves(f: dict) -> list[tuple[str, str]]:
     """As chaves (tipo, termo normalizado) que a tradução desta Ficha consulta, na ordem."""
     out = []
@@ -260,13 +274,22 @@ def traduzir(f: dict, termos: dict) -> tuple[str | None, str | None, list[tuple[
         par = _par(pernas[0])
         mj = _merc_jogador(pernas[0])
         mt = _merc_time(pernas[0])
+        mtp = _merc_time_sem_prorrog(pernas[0])
         if merc in VAGOS:
             categoria = None
         elif merc == TOTAL:
             categoria = categoria_do_total(esporte, pernas[0])
         else:
             categoria = termos.get(("categoria", merc)) or termos.get(("categoria", par)) \
-                or (termos.get(("categoria", mj)) if mj else None)                 or (termos.get(("categoria", mt)) if mt else None)
+                or (termos.get(("categoria", mj)) if mj else None) \
+                or (termos.get(("categoria", mt)) if mt else None)
+            if categoria is None and mtp == TIME_TOTAL:
+                # s465: o total do time é o total do esporte (`MASTER_APOSTAS` item 18 e §7:
+                # `Pontos` no basquete, nunca `Team Props` nem `Handicap`), como o `Total` puro.
+                # A IA dividiu 8 Pontos, 11 Handicap e 2 Team Props nessa chave (Stake.com).
+                categoria = categoria_do_total(esporte, pernas[0])
+            elif categoria is None and mtp:
+                categoria = termos.get(("categoria", mtp))
         if categoria is None:
             faltam.append(("categoria", merc))
     return esporte, categoria, faltam

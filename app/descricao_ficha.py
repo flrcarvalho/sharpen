@@ -299,12 +299,24 @@ def _jogador(merc: str, times=()) -> str:
     return nome
 
 
+def _jogador_da_perna(p: dict, merc: str, times=()) -> str:
+    """O jogador da perna: o campo `jogador` do adaptador quando ele está escrito no mercado,
+    senão o que `_jogador` acha no começo do mercado. s465 (Stake.com, 01/12/2026): a props
+    `<jogador> <estatística>` ("Rudy Gobert rebounds") não tem marca de fim do nome, e o
+    adaptador já o tem separado. Time do jogo não é jogador, como no `_jogador`."""
+    nome = _limpo(p.get("jogador")).translate(_HOMOGLIFOS)
+    if nome and merc.find(nome) >= 0 and not any(
+            t and (_achar(nome, t)[0] >= 0 or _achar(t, nome)[0] >= 0) for t in times):
+        return nome
+    return _jogador(merc, times)
+
+
 def mercado_com_jogador(p: dict) -> str | None:
     """O mercado da casa com o jogador trocado por `{jogador}` (a chave de CATEGORIA do
     `dicionario`), ou None quando o mercado não começa por um jogador."""
     merc = _limpo(p.get("mercado_casa")).translate(_HOMOGLIFOS)
     t1, t2, _, _ = _times(p.get("evento"))
-    nome = _jogador(merc, (t1, t2))
+    nome = _jogador_da_perna(p, merc, (t1, t2))
     i = merc.find(nome) if nome else -1
     return merc[:i] + "{jogador}" + merc[i + len(nome):] if i >= 0 else None
 
@@ -357,7 +369,7 @@ def decompor(p: dict, ordinais: bool = True) -> dict:
     merc = _ordinais(merc) if ordinais else merc
     linha = _asiatica(_limpo(p.get("linha")))
     d = {"t1": t1, "t2": t2, "ent": "", "ou": "", "hc": "", "mais": "", "time": "",
-         "codigo": False, "jogador": _jogador(merc, (t1, t2))}
+         "codigo": False, "jogador": _jogador_da_perna(p, merc, (t1, t2))}
     alvo = sel or merc                                # 1xBet: a seleção mora no mercado
     sn = alvo.casefold()
     if sn in _CODIGO or sn in _EMPATE:

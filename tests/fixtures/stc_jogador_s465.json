@@ -1,0 +1,2035 @@
+[
+ {
+  "bet": {
+   "id": "c0aecb15-ccce-41ff-8ef7-067ce210095a",
+   "odds": 2.6123302,
+   "active": false,
+   "amount": 54,
+   "payout": 141.06583080000001,
+   "status": "settled",
+   "cashouts": [],
+   "currency": "usdc",
+   "outcomes": [
+    {
+     "id": "9329c1e5-a640-453e-8f66-6e4660c5beee",
+     "odds": 2.6123302,
+     "cancel": false,
+     "outcome": {
+      "id": "4b1ff11c-d36a-4c1a-935a-b581f42132c9",
+      "line": 4.5,
+      "name": "rebounds",
+      "over": 1.4182385477237271,
+      "push": 0,
+      "under": 2.3815194093831864,
+      "market": {
+       "id": "78ce36b6-911c-4a3a-9707-183ec8bb4a48",
+       "data": null,
+       "game": {
+        "id": "df337cfc-0e1f-4792-ba4f-f35d4e003eac",
+        "status": "Final",
+        "fixture": {
+         "id": "f68f5ede-d6b9-4fba-aa4c-0e9980e3864f",
+         "data": {
+          "teams": [
+           {
+            "name": "Brooklyn Nets",
+            "extId": "sr:competitor:3436",
+            "qualifier": "home",
+            "__typename": "SportFixtureTeam"
+           },
+           {
+            "name": "Orlando Magic",
+            "extId": "sr:competitor:3437",
+            "qualifier": "away",
+            "__typename": "SportFixtureTeam"
+           }
+          ],
+          "startTime": "Sat, 21 Nov 2026 00:30:00 GMT",
+          "__typename": "SportFixtureDataMatch",
+          "isOutright": false,
+          "competitors": [
+           {
+            "name": "Brooklyn Nets",
+            "extId": "sr:competitor:3436",
+            "__typename": "SportFixtureCompetitor",
+            "countryCode": "US",
+            "abbreviation": "BRO"
+           },
+           {
+            "name": "Orlando Magic",
+            "extId": "sr:competitor:3437",
+            "__typename": "SportFixtureCompetitor",
+            "countryCode": "US",
+            "abbreviation": "ORL"
+           }
+          ]
+         },
+         "name": "Brooklyn Nets - Orlando Magic",
+         "slug": "1795221000000-brooklyn-nets-orlando-magic",
+         "extId": "sr:match:73697020",
+         "status": "ended",
+         "provider": "betradar",
+         "swishGame": {
+          "status": "Final",
+          "__typename": "SwishGame",
+          "swishSportId": "1"
+         },
+         "__typename": "SportFixture",
+         "tournament": {
+          "id": "eedee767-a2c7-4242-9d4c-5a01eb03df00",
+          "name": "NBA",
+          "slug": "nba",
+          "category": {
+           "id": "5e40323b-2d79-48d2-955f-3b0692d759c1",
+           "name": "Estados Unidos da América",
+           "slug": "usa",
+           "sport": {
+            "id": "285d2c11-61ff-4d65-97e8-1bad9fdfa2c0",
+            "name": "Basquetebol",
+            "slug": "basketball",
+            "__typename": "Sport"
+           },
+           "__typename": "SportCategory"
+          },
+          "__typename": "SportTournament"
+         },
+         "eventStatus": {
+          "clock": {
+           "matchTime": null,
+           "__typename": "SportFixtureEventStatusClock",
+           "remainingTime": null
+          },
+          "awayScore": 113,
+          "homeScore": 111,
+          "statistic": {
+           "corners": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           },
+           "redCards": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           },
+           "__typename": "FixtureSportEventStatusStatistic",
+           "yellowCards": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           }
+          },
+          "__typename": "SportFixtureEventStatusData",
+          "matchStatus": "Finalizado",
+          "periodScores": [
+           {
+            "awayScore": 38,
+            "homeScore": 25,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "1ª quarto"
+           },
+           {
+            "awayScore": 24,
+            "homeScore": 36,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "2ª quarto"
+           },
+           {
+            "awayScore": 29,
+            "homeScore": 27,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "3ª quarto"
+           },
+           {
+            "awayScore": 22,
+            "homeScore": 23,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "4ª quarto"
+           }
+          ],
+          "awayGameScore": null,
+          "homeGameScore": null,
+          "currentTeamServing": null
+         },
+         "streamExists": false
+        },
+        "awayTeam": "ORL",
+        "disabled": true,
+        "homeTeam": "BKN",
+        "__typename": "SwishGame",
+        "cashoutConfiguration": {
+         "baseLoad": 0.1,
+         "__typename": "StakeSportCashoutConfiguration",
+         "cashoutEnabled": true,
+         "varianceSensitivity": 1.5
+        }
+       },
+       "stat": {
+        "name": "rebounds",
+        "type": "player",
+        "value": 4,
+        "__typename": "SwishGameStat",
+        "swishStatId": "103"
+       },
+       "inPlay": false,
+       "__typename": "SwishMarket"
+      },
+      "balanced": false,
+      "gradeOver": null,
+      "suspended": true,
+      "__typename": "SwishMarketOutcome",
+      "competitor": {
+       "id": "8e7f638b-4c2f-4a71-87e9-4fd2aa61e217",
+       "name": "Goga Bitadze",
+       "stats": [
+        {
+         "name": "assists",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "blocks",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "dataconfirmed",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "defensiverebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "doubledouble",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "fgattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "fgmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstquarterassists",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstquarterpoints",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstquarterrebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorer",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorerfreethrowmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorerthreemade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorertwomade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "ftattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "ftmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "offensiverebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "personalfouls",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "points",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "rebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "steals",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "threeattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "threesmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "tripledouble",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "turnovers",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "twoattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "twomade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        }
+       ],
+       "__typename": "SwishCompetitor"
+      },
+      "gradeUnder": null
+     },
+     "lineType": "under",
+     "totalOdds": null,
+     "__typename": "SwishBetOutcome"
+    }
+   ],
+   "createdAt": "Fri, 20 Nov 2026 20:31:51 GMT",
+   "customBet": false,
+   "qrCodeUrl": null,
+   "updatedAt": "Sat, 21 Nov 2026 03:12:48 GMT",
+   "__typename": "SwishBet",
+   "voidReason": null,
+   "adjustments": [],
+   "activeAmount": null,
+   "customPrices": [],
+   "promotionBet": null,
+   "cashoutDisabled": true,
+   "payoutMultiplier": 2.6123302,
+   "potentialMultiplier": 2.6123302
+  },
+  "iid": "sport:695804754"
+ },
+ {
+  "bet": {
+   "id": "9e9e5c25-e77b-4c5f-a8a0-d6ae7e476292",
+   "odds": 1.9755038,
+   "active": false,
+   "amount": 30,
+   "payout": 0,
+   "status": "settled",
+   "cashouts": [],
+   "currency": "usdc",
+   "outcomes": [
+    {
+     "id": "8104eabf-49ad-4d90-9f3d-844738fa128a",
+     "odds": 1.9755038,
+     "cancel": false,
+     "outcome": {
+      "id": "a7695e83-51e3-4f1e-bc2c-7132030016b2",
+      "line": 2.5,
+      "name": "rebounds",
+      "over": 1.7032873445750298,
+      "push": 0,
+      "under": 1.9884668920262476,
+      "market": {
+       "id": "633a832f-26d8-4cad-9659-5fc79bb8fa6b",
+       "data": null,
+       "game": {
+        "id": "420a0e88-7dd0-4f4b-9f5a-40fab0a37a3d",
+        "status": "Final",
+        "fixture": {
+         "id": "fe573e4d-1cd6-4450-b707-064ad45c8213",
+         "data": {
+          "teams": [
+           {
+            "name": "Washington Wizards",
+            "extId": "sr:competitor:3431",
+            "qualifier": "home",
+            "__typename": "SportFixtureTeam"
+           },
+           {
+            "name": "Orlando Magic",
+            "extId": "sr:competitor:3437",
+            "qualifier": "away",
+            "__typename": "SportFixtureTeam"
+           }
+          ],
+          "startTime": "Sat, 28 Nov 2026 22:00:00 GMT",
+          "__typename": "SportFixtureDataMatch",
+          "isOutright": false,
+          "competitors": [
+           {
+            "name": "Washington Wizards",
+            "extId": "sr:competitor:3431",
+            "__typename": "SportFixtureCompetitor",
+            "countryCode": "US",
+            "abbreviation": "WAS"
+           },
+           {
+            "name": "Orlando Magic",
+            "extId": "sr:competitor:3437",
+            "__typename": "SportFixtureCompetitor",
+            "countryCode": "US",
+            "abbreviation": "ORL"
+           }
+          ]
+         },
+         "name": "Washington Wizards - Orlando Magic",
+         "slug": "1795903200000-washington-wizards-orlando-magic",
+         "extId": "sr:match:73719768",
+         "status": "ended",
+         "provider": "betradar",
+         "swishGame": {
+          "status": "Final",
+          "__typename": "SwishGame",
+          "swishSportId": "1"
+         },
+         "__typename": "SportFixture",
+         "tournament": {
+          "id": "eedee767-a2c7-4242-9d4c-5a01eb03df00",
+          "name": "NBA",
+          "slug": "nba",
+          "category": {
+           "id": "5e40323b-2d79-48d2-955f-3b0692d759c1",
+           "name": "Estados Unidos da América",
+           "slug": "usa",
+           "sport": {
+            "id": "285d2c11-61ff-4d65-97e8-1bad9fdfa2c0",
+            "name": "Basquetebol",
+            "slug": "basketball",
+            "__typename": "Sport"
+           },
+           "__typename": "SportCategory"
+          },
+          "__typename": "SportTournament"
+         },
+         "eventStatus": {
+          "clock": {
+           "matchTime": null,
+           "__typename": "SportFixtureEventStatusClock",
+           "remainingTime": null
+          },
+          "awayScore": 116,
+          "homeScore": 91,
+          "statistic": {
+           "corners": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           },
+           "redCards": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           },
+           "__typename": "FixtureSportEventStatusStatistic",
+           "yellowCards": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           }
+          },
+          "__typename": "SportFixtureEventStatusData",
+          "matchStatus": "Finalizado",
+          "periodScores": [
+           {
+            "awayScore": 30,
+            "homeScore": 21,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "1ª quarto"
+           },
+           {
+            "awayScore": 38,
+            "homeScore": 17,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "2ª quarto"
+           },
+           {
+            "awayScore": 27,
+            "homeScore": 30,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "3ª quarto"
+           },
+           {
+            "awayScore": 21,
+            "homeScore": 23,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "4ª quarto"
+           }
+          ],
+          "awayGameScore": null,
+          "homeGameScore": null,
+          "currentTeamServing": null
+         },
+         "streamExists": false
+        },
+        "awayTeam": "ORL",
+        "disabled": true,
+        "homeTeam": "WAS",
+        "__typename": "SwishGame",
+        "cashoutConfiguration": {
+         "baseLoad": 0.1,
+         "__typename": "StakeSportCashoutConfiguration",
+         "cashoutEnabled": true,
+         "varianceSensitivity": 1.5
+        }
+       },
+       "stat": {
+        "name": "rebounds",
+        "type": "player",
+        "value": 3,
+        "__typename": "SwishGameStat",
+        "swishStatId": "103"
+       },
+       "inPlay": false,
+       "__typename": "SwishMarket"
+      },
+      "balanced": true,
+      "gradeOver": null,
+      "suspended": true,
+      "__typename": "SwishMarketOutcome",
+      "competitor": {
+       "id": "eb6834f4-f693-4742-a2ca-1c6d8f317f89",
+       "name": "Trae Young",
+       "stats": [
+        {
+         "name": "assists",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "defensiverebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorer",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "ftmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "rebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "ftattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "fgattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstquarterassists",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "personalfouls",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorerfreethrowmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "twomade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "blocks",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "steals",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "threesmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorerthreemade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "points",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "twoattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstscorertwomade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstquarterrebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "offensiverebounds",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "turnovers",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "dataconfirmed",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "fgmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firstquarterpoints",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "doubledouble",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "tripledouble",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "threeattempted",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        }
+       ],
+       "__typename": "SwishCompetitor"
+      },
+      "gradeUnder": null
+     },
+     "lineType": "under",
+     "totalOdds": null,
+     "__typename": "SwishBetOutcome"
+    }
+   ],
+   "createdAt": "Sat, 28 Nov 2026 16:20:38 GMT",
+   "customBet": false,
+   "qrCodeUrl": null,
+   "updatedAt": "Sun, 29 Nov 2026 00:24:55 GMT",
+   "__typename": "SwishBet",
+   "voidReason": null,
+   "adjustments": [],
+   "activeAmount": null,
+   "customPrices": [],
+   "promotionBet": null,
+   "cashoutDisabled": true,
+   "payoutMultiplier": 0,
+   "potentialMultiplier": 1.9755038
+  },
+  "iid": "sport:701344656"
+ },
+ {
+  "bet": {
+   "id": "e4303b80-e004-4e8f-a5bb-cc3559308f19",
+   "odds": 2.2436616,
+   "active": false,
+   "amount": 27,
+   "payout": 0,
+   "status": "settled",
+   "cashouts": [],
+   "currency": "usdc",
+   "outcomes": [
+    {
+     "id": "86805397-0a94-416a-a3bb-41585ff1ac43",
+     "odds": 2.2436616,
+     "cancel": false,
+     "outcome": {
+      "id": "1be24f3d-5a2a-405d-8689-62e1af2b9314",
+      "line": 15.5,
+      "name": "rushingyards",
+      "over": 1.6020506247997437,
+      "push": 0,
+      "under": 2.1468441391155,
+      "market": {
+       "id": "7dfba75e-f218-4e62-88dd-1ce4f2424203",
+       "data": null,
+       "game": {
+        "id": "eaca5ca6-591b-4542-8282-982212f7aa4d",
+        "status": "Final",
+        "fixture": {
+         "id": "2e9270dd-d4ef-429f-97b6-61149b10f463",
+         "data": {
+          "teams": [
+           {
+            "name": "New York Giants",
+            "extId": "sr:competitor:4426",
+            "qualifier": "home",
+            "__typename": "SportFixtureTeam"
+           },
+           {
+            "name": "Jacksonville Jaguars",
+            "extId": "sr:competitor:4386",
+            "qualifier": "away",
+            "__typename": "SportFixtureTeam"
+           }
+          ],
+          "startTime": "Sun, 22 Nov 2026 21:25:00 GMT",
+          "__typename": "SportFixtureDataMatch",
+          "isOutright": false,
+          "competitors": [
+           {
+            "name": "New York Giants",
+            "extId": "sr:competitor:4426",
+            "__typename": "SportFixtureCompetitor",
+            "countryCode": "US",
+            "abbreviation": "NYG"
+           },
+           {
+            "name": "Jacksonville Jaguars",
+            "extId": "sr:competitor:4386",
+            "__typename": "SportFixtureCompetitor",
+            "countryCode": "US",
+            "abbreviation": "JAX"
+           }
+          ]
+         },
+         "name": "New York Giants - Jacksonville Jaguars",
+         "slug": "46831955-new-york-giants-jacksonville-jaguars",
+         "extId": "sr:match:71516048",
+         "status": "ended",
+         "provider": "betradar",
+         "swishGame": {
+          "status": "Final",
+          "__typename": "SwishGame",
+          "swishSportId": "2"
+         },
+         "__typename": "SportFixture",
+         "tournament": {
+          "id": "470a411f-e95c-43e1-b18f-1ffefd0f0d1c",
+          "name": "NFL",
+          "slug": "nfl",
+          "category": {
+           "id": "aee987f9-43e5-4929-bbcd-6a4cf2c03ec9",
+           "name": "Estados Unidos da América",
+           "slug": "usa",
+           "sport": {
+            "id": "124e677c-9ded-4ef9-97d7-d8899f9824cb",
+            "name": "Futebol Americano",
+            "slug": "american-football",
+            "__typename": "Sport"
+           },
+           "__typename": "SportCategory"
+          },
+          "__typename": "SportTournament"
+         },
+         "eventStatus": {
+          "clock": {
+           "matchTime": null,
+           "__typename": "SportFixtureEventStatusClock",
+           "remainingTime": null
+          },
+          "awayScore": 18,
+          "homeScore": 23,
+          "statistic": {
+           "corners": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           },
+           "redCards": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           },
+           "__typename": "FixtureSportEventStatusStatistic",
+           "yellowCards": {
+            "away": null,
+            "home": null,
+            "__typename": "SportFixtureEventStatusStatisticHomeAway"
+           }
+          },
+          "__typename": "SportFixtureEventStatusData",
+          "matchStatus": "Finalizado",
+          "periodScores": [
+           {
+            "awayScore": 3,
+            "homeScore": 10,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "1ª quarto"
+           },
+           {
+            "awayScore": 3,
+            "homeScore": 10,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "2ª quarto"
+           },
+           {
+            "awayScore": 0,
+            "homeScore": 0,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "3ª quarto"
+           },
+           {
+            "awayScore": 12,
+            "homeScore": 3,
+            "__typename": "SportFixtureEventStatusPeriodScore",
+            "matchStatus": "4ª quarto"
+           }
+          ],
+          "awayGameScore": null,
+          "homeGameScore": null,
+          "currentTeamServing": null
+         },
+         "streamExists": false
+        },
+        "awayTeam": "JAX",
+        "disabled": true,
+        "homeTeam": "NYG",
+        "__typename": "SwishGame",
+        "cashoutConfiguration": {
+         "baseLoad": 0.2,
+         "__typename": "StakeSportCashoutConfiguration",
+         "cashoutEnabled": true,
+         "varianceSensitivity": 1.5
+        }
+       },
+       "stat": {
+        "name": "rushing yards",
+        "type": "player",
+        "value": 33,
+        "__typename": "SwishGameStat",
+        "swishStatId": "5"
+       },
+       "inPlay": false,
+       "__typename": "SwishMarket"
+      },
+      "balanced": false,
+      "gradeOver": null,
+      "suspended": true,
+      "__typename": "SwishMarketOutcome",
+      "competitor": {
+       "id": "84d7adac-5485-49cc-a2a9-f739bcd261d8",
+       "name": "J.J. McCarthy",
+       "stats": [
+        {
+         "name": "1sthalfanytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfpassingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfpassingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfpassingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfpassingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfrushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfrushingreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1sthalfrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarteranytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterpassingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterpassingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterpassingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterpassingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterrushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterrushingreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "1stquarterrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfanytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfpassingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfpassingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfpassingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfpassingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfrushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfrushingreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndhalfrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarteranytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterpassingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterpassingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterpassingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterpassingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterrushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterrushingreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "2ndquarterrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarteranytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterpassingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterpassingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterpassingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterpassingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterrushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterrushingreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "3rdquarterrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarteranytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterpassingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterpassingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterpassingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterpassingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterrushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterrushingreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "4thquarterrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "anytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "assists",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "defensiveinterceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "extrapointmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "fieldgoalmade",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "firsttouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "fumbles",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "interceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "kickingpoints",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "lasttouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgameanytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamelongestreception",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamelongestrush",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamereceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamereceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamereceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamerushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersgamerushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamanytimetouchdown",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamlongestreception",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamlongestrush",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamreceivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamreceivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamreceptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamrushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "leadersteamrushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "longestpassingcompletion",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "longestreception",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "longestrush",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "lostfumbles",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "passingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "passingcompletions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "passingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "passingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "receivingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "receivingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "receptions",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "rushingattempts",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "rushingtouchdowns",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "rushingyards",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "sacks",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        },
+        {
+         "name": "tackles",
+         "played": true,
+         "starter": true,
+         "__typename": "SwishCompetitorStat",
+         "dataConfirmed": true
+        }
+       ],
+       "__typename": "SwishCompetitor"
+      },
+      "gradeUnder": null
+     },
+     "lineType": "under",
+     "totalOdds": null,
+     "__typename": "SwishBetOutcome"
+    }
+   ],
+   "createdAt": "Sun, 22 Nov 2026 15:25:34 GMT",
+   "customBet": false,
+   "qrCodeUrl": null,
+   "updatedAt": "Mon, 23 Nov 2026 00:56:37 GMT",
+   "__typename": "SwishBet",
+   "voidReason": null,
+   "adjustments": [],
+   "activeAmount": null,
+   "customPrices": [],
+   "promotionBet": null,
+   "cashoutDisabled": true,
+   "payoutMultiplier": 0,
+   "potentialMultiplier": 2.2436616
+  },
+  "iid": "sport:697223423"
+ },
+ {
+  "bet": {
+   "id": "914b6661-b4e9-4845-84f7-e3df0aedecaf",
+   "bet": {
+    "iid": "sport:702329019",
+    "__typename": "Bet"
+   },
+   "active": false,
+   "amount": 30,
+   "payout": 69.3,
+   "status": "settled",
+   "cashouts": [],
+   "currency": "usdc",
+   "outcomes": [
+    {
+     "id": "2e8818f4-1650-4e8c-88c6-374ed5442585",
+     "odds": 2.31,
+     "market": {
+      "id": "33359547-5393-476e-b2ab-578caa7b6522",
+      "name": "Yale Bulldogs total (incluindo prolongamento)",
+      "extId": "227",
+      "status": "settled",
+      "provider": "betradar",
+      "__typename": "SportMarket",
+      "specifiers": "total=72.5",
+      "templateExtId": "227",
+      "customBetAvailable": false
+     },
+     "status": "won",
+     "fixture": {
+      "id": "1b16af86-80a5-40c8-8636-d9a107596d3e",
+      "data": {
+       "teams": [
+        {
+         "name": "Yale Bulldogs",
+         "extId": "sr:competitor:87426",
+         "qualifier": "home",
+         "__typename": "SportFixtureTeam"
+        },
+        {
+         "name": "Quinnipiac Bobcats",
+         "extId": "sr:competitor:101915",
+         "qualifier": "away",
+         "__typename": "SportFixtureTeam"
+        }
+       ],
+       "startTime": "Sun, 29 Nov 2026 19:00:00 GMT",
+       "__typename": "SportFixtureDataMatch",
+       "isOutright": false,
+       "competitors": [
+        {
+         "name": "Yale Bulldogs",
+         "extId": "sr:competitor:87426",
+         "country": "Estados Unidos da América",
+         "iconPath": null,
+         "__typename": "SportFixtureCompetitor",
+         "countryCode": "US",
+         "defaultName": "Yale Bulldogs",
+         "abbreviation": "YAL"
+        },
+        {
+         "name": "Quinnipiac Bobcats",
+         "extId": "sr:competitor:101915",
+         "country": "Estados Unidos da América",
+         "iconPath": null,
+         "__typename": "SportFixtureCompetitor",
+         "countryCode": "US",
+         "defaultName": "Quinnipiac Bobcats",
+         "abbreviation": "QUIN"
+        }
+       ]
+      },
+      "name": "Yale Bulldogs - Quinnipiac Bobcats",
+      "slug": "1795978800000-yale-bulldogs-quinnipiac-bobcats",
+      "extId": "sr:match:74350126",
+      "status": "ended",
+      "provider": "betradar",
+      "__typename": "SportFixture",
+      "tournament": {
+       "id": "0da21188-a8c1-409f-9120-dd8af587c9be",
+       "name": "NCAA, Época Regular",
+       "slug": "ncaa-regular-season",
+       "category": {
+        "id": "5e40323b-2d79-48d2-955f-3b0692d759c1",
+        "name": "Estados Unidos da América",
+        "slug": "usa",
+        "sport": {
+         "id": "285d2c11-61ff-4d65-97e8-1bad9fdfa2c0",
+         "name": "Basquetebol",
+         "slug": "basketball",
+         "__typename": "Sport",
+         "cashoutEnabled": true,
+         "cashoutConfiguration": {
+          "baseLoad": 0.1,
+          "__typename": "StakeSportCashoutConfiguration",
+          "cashoutEnabled": true,
+          "varianceSensitivity": 1.5
+         }
+        },
+        "__typename": "SportCategory",
+        "cashoutEnabled": true
+       },
+       "__typename": "SportTournament",
+       "cashoutEnabled": true
+      },
+      "eventStatus": {
+       "clock": {
+        "matchTime": null,
+        "__typename": "SportFixtureEventStatusClock",
+        "remainingTime": null
+       },
+       "awayScore": 56,
+       "homeScore": 63,
+       "statistic": {
+        "corners": {
+         "away": null,
+         "home": null,
+         "__typename": "SportFixtureEventStatusStatisticHomeAway"
+        },
+        "redCards": {
+         "away": null,
+         "home": null,
+         "__typename": "SportFixtureEventStatusStatisticHomeAway"
+        },
+        "__typename": "FixtureSportEventStatusStatistic",
+        "yellowCards": {
+         "away": null,
+         "home": null,
+         "__typename": "SportFixtureEventStatusStatisticHomeAway"
+        }
+       },
+       "__typename": "SportFixtureEventStatusData",
+       "matchStatus": "Finalizado",
+       "periodScores": [
+        {
+         "awayScore": 24,
+         "homeScore": 33,
+         "__typename": "SportFixtureEventStatusPeriodScore",
+         "matchStatus": "1ª parte"
+        },
+        {
+         "awayScore": 32,
+         "homeScore": 30,
+         "__typename": "SportFixtureEventStatusPeriodScore",
+         "matchStatus": "2ª parte"
+        }
+       ],
+       "awayGameScore": null,
+       "homeGameScore": null,
+       "currentTeamServing": null
+      },
+      "marketCount": 0,
+      "streamExists": false,
+      "cashoutEnabled": true,
+      "stakeFixtureId": "424a3f81-0211-407f-87f5-67b7bce7c7ea"
+     },
+     "outcome": {
+      "id": "2e8818f4-1650-4e8c-88c6-374ed5442585",
+      "name": "menos de 72.5",
+      "odds": 1.55,
+      "active": true,
+      "payout": 1,
+      "__typename": "SportMarketOutcome",
+      "voidFactor": 0,
+      "probabilities": 0.589886,
+      "customBetAvailable": false
+     },
+     "totalOdds": null,
+     "__typename": "SportBetOutcome"
+    }
+   ],
+   "createdAt": "Sun, 29 Nov 2026 18:33:13 GMT",
+   "customBet": false,
+   "qrCodeUrl": null,
+   "updatedAt": "Sun, 29 Nov 2026 20:55:36 GMT",
+   "__typename": "SportBet",
+   "voidReason": null,
+   "adjustments": [],
+   "activeAmount": null,
+   "customPrices": [],
+   "promotionBet": null,
+   "cashoutDisabled": true,
+   "payoutMultiplier": 2.31,
+   "cashoutMultiplier": 0,
+   "potentialMultiplier": 2.31
+  },
+  "iid": "sport:702329019"
+ }
+]
