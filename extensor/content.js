@@ -2159,24 +2159,7 @@
     // sem destino (o Reenviar mandava para qualquer conta pareada depois) e a gravação que
     // falhava era engolida com "nada foi perdido". Agora é uma FILA com casa, conta e dono, e
     // o aviso só promete o que de fato ficou guardado.
-    const pendId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    const guardou = await _pendGuardar({ id: pendId, texto: texto, n: blocos.length, casa: cfg.casa || "",
-                                         parceiro: cfg.parceiro || "", dono: cfg.dono || "",
-                                         ts: Date.now(), parcial: parcial });
-    toastLocal(blocos.length + " bilhete(s) coletado(s), enviando…", true);
-    let resp = null;
-    try { resp = await chrome.runtime.sendMessage({ type: "ENVIAR_TEXTO", texto: texto, parcial: parcial }); } catch (e) {}
-    _enviarCruDaRodada();   // s409: o cru vai DEPOIS do texto, separado e sem espera
-    if (resp && resp.ok) {
-      await _pendRemover(pendId);
-      if (parcial) toastLocal("Captura PARCIAL — " + parcial + ". Rode de novo para completar.", false, 64);
-    } else if (guardou) {
-      // O texto ficou na fila. O background já sinalizou a causa (sessão expirou / falha de
-      // rede); aqui reforça na página que dá pra reenviar.
-      toastLocal(blocos.length + " bilhete(s) guardados — a conexão caiu no envio. Reconecte no popup e clique Reenviar (nada foi perdido).", false);
-    } else {
-      toastLocal(blocos.length + " bilhete(s) NÃO foram enviados e não couberam na memória da extensão. Rode a captura de novo depois de reconectar.", false);
-    }
+    await _enviarRodada(texto, blocos.length, cfg, parcial);
     // Bet365: bilhete visto mas sem `confirmation` foi RETIDO (ver `b3Emissivel`). O aviso vai
     // para a TELA e para o popup porque o log do console JÁ EXISTIA e passou despercebido — foram
     // 139 linhas erradas numa captura só (s244). Sobe 64px para não empilhar no toast do envio.
@@ -2212,6 +2195,56 @@
     } catch (e) {
       return false;
     }
+  }
+  // O envio de uma rodada: guarda na fila, pede ao background, tira da fila só no {ok}.
+  // s471: saiu de dentro do `iniciarRobo` para o harness exercer o fluxo de verdade (o
+  // caso `envio_recusado`), sem montar a página inteira. Comportamento idêntico ao de antes,
+  // tirando o aviso de falha, que agora diz a causa.
+  async function _enviarRodada(texto, n, cfg, parcial) {
+    const pendId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const guardou = await _pendGuardar({ id: pendId, texto: texto, n: n, casa: cfg.casa || "",
+                                         parceiro: cfg.parceiro || "", dono: cfg.dono || "",
+                                         ts: Date.now(), parcial: parcial });
+    toastLocal(n + " bilhete(s) coletado(s), enviando…", true);
+    let resp = null;
+    try { resp = await chrome.runtime.sendMessage({ type: "ENVIAR_TEXTO", texto: texto, parcial: parcial }); } catch (e) {}
+    _enviarCruDaRodada();   // s409: o cru vai DEPOIS do texto, separado e sem espera
+    if (resp && resp.ok) {
+      await _pendRemover(pendId);
+      if (parcial) toastLocal("Captura PARCIAL — " + parcial + ". Rode de novo para completar.", false, 64);
+    } else if (guardou) {
+      // O texto ficou na fila. s471: o aviso diz a causa que o background devolveu. Antes era
+      // sempre "a conexão caiu", e esse toast fixo COBRIA o do background com o motivo real
+      // (409 de conta errada): o tester reinstalou a extensão achando que estava corrompida.
+      const recusa = !!(resp && resp.tipo === "recusa");
+      if (resp && resp.motivo) await _pendAnotar(pendId, resp.tipo || "", resp.motivo);
+      toastLocal(_avisoEnvioFalhou(n, resp), false, 0, recusa ? 12000 : 0);
+    } else {
+      toastLocal(n + " bilhete(s) NÃO foram enviados e não couberam na memória da extensão. Rode a captura de novo depois de reconectar.", false);
+    }
+    return resp;
+  }
+
+  // s471: o texto do aviso de envio que falhou, pela causa que o background devolveu
+  // (`enviarTexto` → {tipo, motivo}). Só "rede" (ou resposta nenhuma) é "a conexão caiu".
+  function _avisoEnvioFalhou(n, resp) {
+    const tipo = resp && resp.tipo;
+    if (tipo === "recusa" && resp.motivo) {
+      return n + " bilhete(s) guardados e NÃO enviados. O Sharpen recusou: " + resp.motivo;
+    }
+    if (tipo === "sessao") {
+      return n + " bilhete(s) guardados: a sessão expirou. Reconecte no popup e clique Reenviar (nada foi perdido).";
+    }
+    return n + " bilhete(s) guardados: a conexão caiu no envio. Reconecte no popup e clique Reenviar (nada foi perdido).";
+  }
+  // Grava na rodada guardada por que ela não subiu, para o popup dizer o mesmo no banner.
+  async function _pendAnotar(id, tipo, motivo) {
+    try {
+      const st = await chrome.storage.local.get("enviosPendentes");
+      const fila = (Array.isArray(st.enviosPendentes) ? st.enviosPendentes : [])
+        .map((p) => (p.id === id ? Object.assign({}, p, { falhaTipo: tipo, falhaMotivo: String(motivo).slice(0, 400) }) : p));
+      await chrome.storage.local.set({ enviosPendentes: fila });
+    } catch (e) {}
   }
   async function _pendRemover(id) {
     try {
@@ -9500,7 +9533,8 @@
 
   // `alturaExtra` (px) sobe o toast para ele não empilhar em cima de outro já na tela — dois
   // toasts no mesmo `bottom` ficam sobrepostos e o de baixo vira ruído ilegível.
-  function toastLocal(texto, ok, alturaExtra) {
+  // `ms` (s471): quanto o toast fica. O padrão de 2,6 s não dá para ler um motivo do servidor.
+  function toastLocal(texto, ok, alturaExtra, ms) {
     const t = document.createElement("div");
     t.textContent = texto;
     S(t, { position: "fixed", bottom: (24 + (Number(alturaExtra) || 0)) + "px", left: "50%", transform: "translateX(-50%)",
@@ -9508,7 +9542,7 @@
       background: ok ? "#1B7F4E" : "#B3363B", padding: "10px 16px", "border-radius": "10px",
       "box-shadow": "0 8px 24px rgba(0,0,0,.35)" });
     document.documentElement.appendChild(t);
-    setTimeout(() => t.remove(), 2600);
+    setTimeout(() => t.remove(), Number(ms) > 0 ? Number(ms) : 2600);
   }
 
   // ── Orquestração ────────────────────────────────────────────────────────────

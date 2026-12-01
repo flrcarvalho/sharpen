@@ -300,6 +300,12 @@
   ],
   "sharpenup": [
     {
+      "id": "su-0796",
+      "v": "v0.7.96",
+      "data": "2026-12-01",
+      "texto": "Quando o Sharpen recusa um envio (por exemplo, a conta logada na casa não é a conectada), a extensão mostra o motivo em vez de \"a conexão caiu\"."
+    },
+    {
       "id": "su-0795",
       "v": "v0.7.95",
       "data": "2026-11-27",

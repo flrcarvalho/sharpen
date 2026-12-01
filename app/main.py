@@ -4640,13 +4640,14 @@ async def _checar_conta_errada(sess, texto: str) -> None:
             f"desarquive {conta} e capture nela (ou renomeie {conta} para {sess.parceiro} em "
             f"Contas). Se é outra conta, confira qual login está aberto na {sess.casa}.",
         )
-    # A extensão até a 0.7.33 mostra texto fixo para 409 ("Casa incompatível"), e o texto
-    # capturado fica guardado: reparear na conta certa e clicar Reenviar grava no lugar certo.
+    # s471: a mensagem mandava "gerar o código da conta certa e clicar em Reenviar", mas desde
+    # a fila 7.2 (s460) o Reenviar só manda para a MESMA conta da rodada: pareado na conta
+    # certa, o guardado nem aparece. A saída real é copiar de novo na conta certa.
     raise HTTPException(
         409,
         f"Conta incompatível: {n} de {len(codigos)} bilhetes desta captura já são da "
         f"conta {conta}, não da {sess.parceiro}. Confira qual conta está logada na "
-        f"{sess.casa}, gere o código da conta certa e clique em Reenviar.",
+        f"{sess.casa}: conecte a extensão na conta certa e copie os bilhetes de novo.",
     )
 
 

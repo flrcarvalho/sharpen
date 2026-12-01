@@ -29,7 +29,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return false;
   }
   if (msg && msg.type === "ENVIAR_TEXTO") {
-    enviarTexto(msg.texto, sender.tab, msg.parcial).then((ok) => sendResponse({ ok })).catch(() => sendResponse({ ok: false }));
+    // s471: responde o OBJETO de `enviarTexto` ({ok, motivo, tipo}), não só o booleano. Quem
+    // pediu (content e popup) precisa distinguir "a rede caiu" de "o servidor recusou": com
+    // só o {ok}, os dois diziam "a conexão caiu" para uma recusa de conta errada (Jonathan).
+    enviarTexto(msg.texto, sender.tab, msg.parcial).then((r) => sendResponse(r))
+      .catch((e) => sendResponse({ ok: false, tipo: "rede", motivo: String((e && e.message) || e) }));
     return true;
   }
   // ── "Resolver apostas abertas" (bet365) ────────────────────────────────────
@@ -173,10 +177,20 @@ async function enviarCaptura(blob, tab) {
 // Envia o texto colhido pelo robô (modo Betano) → /captura/enviar tipo=texto.
 // `parcial` (6.5, s460): o motivo, quando a rodada coletou bilhetes mas o inject reportou erro
 // no meio. Vai ao servidor só para o log da captura; o texto não muda.
+// Devolve { ok, tipo, motivo } (s471). `tipo`: "rede" (o fetch nem chegou), "sessao" (401 ou
+// sem token: reconectar resolve) ou "recusa" (o servidor respondeu e disse NÃO, com o motivo
+// dele: conta errada, casa errada, fila cheia). Só "rede" é "a conexão caiu".
 async function enviarTexto(texto, tab, parcial) {
   const { token } = await chrome.storage.local.get("token");
-  if (!token) { await sinalizar(tab, false, "Não conectado. Cole o código no popup."); return false; }
-  if (!texto || !texto.trim()) { await sinalizar(tab, false, "Nada para enviar."); return false; }
+  if (!token) {
+    const motivo = "Não conectado. Cole o código no popup.";
+    await sinalizar(tab, false, motivo);
+    return { ok: false, tipo: "sessao", motivo };
+  }
+  if (!texto || !texto.trim()) {
+    await sinalizar(tab, false, "Nada para enviar.");
+    return { ok: false, tipo: "recusa", motivo: "Nada para enviar." };
+  }
   const base = await getApiBase();
   const fd = new FormData();
   fd.append("token", token);
@@ -191,22 +205,24 @@ async function enviarTexto(texto, tab, parcial) {
     r = await fetch(`${base}/captura/enviar`, { method: "POST", body: fd });
   } catch (e) {
     await sinalizar(tab, false, "Falha de rede ao enviar. Tente de novo.");
-    return false;
+    return { ok: false, tipo: "rede", motivo: "Falha de rede ao enviar." };
   }
   if (r.status === 401) {
     await chrome.storage.local.remove(["token", "casa", "parceiro", "modo", "dono", "codigo"]);
     await chrome.storage.local.set({ lastError: "Sessão expirou. Gere um novo código no dashboard e reconecte." });
     await sinalizar(tab, false, "Sessão expirou — reconecte no popup.");
-    return false;
+    return { ok: false, tipo: "sessao", motivo: "Sessão expirou. Reconecte no popup." };
   }
   if (!r.ok) {
     const motivo = await motivoDoServidor(r, "Erro ao enviar (" + r.status + ").");
     await chrome.storage.local.set({ lastError: motivo });
     await sinalizar(tab, false, motivo);
-    return false;
+    // 5xx sem explicação é o servidor caído, não uma decisão dele: conta como rede.
+    const tipo = (r.status >= 500 && motivo.startsWith("Erro ao enviar (")) ? "rede" : "recusa";
+    return { ok: false, tipo, motivo, status: r.status };
   }
   await sinalizar(tab, true, "Bilhetes enviados ✓");
-  return true;
+  return { ok: true };
 }
 
 // s459 (auditoria de 17/11, TRAVAS A2): o servidor explica cada recusa ("Conta incompatível:

@@ -557,11 +557,15 @@ async function reenviar() {
   if (!st.token) { setMsg("Reconecte primeiro (cole um novo código) e reenvie.", "erro"); return; }
   setMsg("Reenviando…", "info");
   $("btn-reenviar").disabled = true;
-  let enviados = 0, falhou = false;
+  let enviados = 0, falhou = null;
   for (const pend of minhas) {
     let resp = null;
     try { resp = await chrome.runtime.sendMessage({ type: "ENVIAR_TEXTO", texto: pend.texto, parcial: pend.parcial || "" }); } catch (e) {}
-    if (!(resp && resp.ok)) { falhou = true; break; }
+    if (!(resp && resp.ok)) {
+      falhou = resp || {};
+      if (resp && resp.motivo) await _pendAnotarPopup(pend.id, resp.tipo || "", resp.motivo);
+      break;
+    }
     await _pendTirar(pend.id);
     enviados += pend.n || 0;
   }
@@ -570,9 +574,24 @@ async function reenviar() {
     $("pendente").hidden = true;
     setMsg(enviados + " bilhete(s) reenviados ✓ — abra o dashboard para processar.", "ok");
   } else {
-    setMsg((enviados ? enviados + " reenviados; " : "") +
-           "o resto segue guardado. Confira a conexão e tente de novo.", "erro");
+    setMsg((enviados ? enviados + " reenviados; " : "") + _restoGuardado(falhou), "erro");
   }
+}
+
+// s471: por que o Reenviar não passou. Só a rede é "confira a conexão": a recusa do servidor
+// (conta errada, casa errada) se repete igual a cada clique, e mandar conferir a conexão fazia
+// o tester reinstalar a extensão em vez de trocar a conta.
+function _restoGuardado(resp) {
+  if (resp && resp.tipo === "recusa" && resp.motivo) return "o resto segue guardado. O Sharpen recusou: " + resp.motivo;
+  if (resp && resp.tipo === "sessao") return "o resto segue guardado. A sessão expirou: reconecte e reenvie.";
+  return "o resto segue guardado. Confira a conexão e tente de novo.";
+}
+async function _pendAnotarPopup(id, tipo, motivo) {
+  try {
+    const raw = await chrome.storage.local.get("enviosPendentes");
+    await chrome.storage.local.set({ enviosPendentes: (raw.enviosPendentes || []).map((p) =>
+      (p.id === id ? Object.assign({}, p, { falhaTipo: tipo, falhaMotivo: String(motivo).slice(0, 400) }) : p)) });
+  } catch (e) {}
 }
 
 // ── Fila de envios pendentes (7.2, s460) ──────────────────────────────────────────────────
@@ -814,8 +833,13 @@ async function render() {
   const minhas = filaPend.minhas;
   const nMinhas = minhas.reduce((s, p) => s + (p.n || 0), 0);
   if (minhas.length) {
+    // s471: a causa vem da última tentativa anotada. Recusa do servidor não é queda de conexão.
+    const recusada = minhas.slice().reverse().find((p) => p.falhaTipo === "recusa" && p.falhaMotivo);
     $("pend-txt").textContent = nMinhas + " bilhete(s) guardados desta conta (" + minhas.length +
-      " envio(s), o mais antigo " + _pendIdade(minhas[0].ts) + "; a conexão caiu). Reenvie sem raspar de novo:";
+      " envio(s), o mais antigo " + _pendIdade(minhas[0].ts) +
+      // Recusa se repete a cada Reenviar: o banner diz o motivo e não promete o botão.
+      (recusada ? "). O Sharpen recusou o envio: " + recusada.falhaMotivo
+                : "; a conexão caiu). Reenvie sem raspar de novo:");
     pendEl.hidden = false;
   } else {
     pendEl.hidden = true;
