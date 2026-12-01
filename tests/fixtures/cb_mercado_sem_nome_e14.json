@@ -1,0 +1,370 @@
+[
+ {
+  "aposta": {
+   "side": "BACK",
+   "type": "PARLAY",
+   "uuid": "53e9a890-269c-4a8b-b0b7-e63def207eaf",
+   "price": "9.889",
+   "stake": "80",
+   "state": "COMPLETED",
+   "result": "LOSS",
+   "channel": "WEB",
+   "betSlipId": "ce14579b-06f2-457a-96a2-8b8a2243ff77",
+   "createTime": "2026-11-27T17:59:18.01349Z",
+   "isMultiple": true,
+   "selections": [
+    {
+     "price": "2.4",
+     "params": "player_key=s-klay-thompson&total=1.5",
+     "result": "LOSS",
+     "eventId": "37438471",
+     "outcome": "under",
+     "sportKey": "basketball",
+     "marketKey": "basketball.player_props_assists_player_ou_incl_ot",
+     "marketUrl": "basketball.player_props_assists_player_ou_incl_ot/under?player_key=s-klay-thompson&total=1.5",
+     "categoryKey": "usa",
+     "adjustedPrice": "2.4",
+     "competitionKey": "t8f-nba"
+    },
+    {
+     "price": "2.01",
+     "params": "player_key=s-ace-bailey&total=1.5",
+     "result": "WIN",
+     "eventId": "37432826",
+     "outcome": "over",
+     "sportKey": "basketball",
+     "marketKey": "basketball.player_props_steals_and_blocks_player_ou_incl_ot",
+     "marketUrl": "basketball.player_props_steals_and_blocks_player_ou_incl_ot/over?player_key=s-ace-bailey&total=1.5",
+     "categoryKey": "usa",
+     "adjustedPrice": "2.01",
+     "competitionKey": "t8f-nba"
+    },
+    {
+     "price": "2.05",
+     "params": "total=61.5",
+     "result": "LOSS",
+     "eventId": "37451240",
+     "outcome": "over",
+     "sportKey": "basketball",
+     "marketKey": "basketball.total_period_first_half",
+     "marketUrl": "basketball.total_period_first_half/over?total=61.5",
+     "categoryKey": "usa",
+     "adjustedPrice": "2.05",
+     "competitionKey": "t94-ncaa"
+    }
+   ],
+   "baseCurrency": "USDT",
+   "completeTime": "2026-11-27T18:46:02Z",
+   "isCashoutBet": false,
+   "returnAmount": "-80",
+   "adjustedPrice": "0",
+   "spendingPoints": "0",
+   "betLegsIdentifier": "f158a6d281bab11f6becd765c0a127bede9039dd",
+   "potentialReturnAmount": "0",
+   "exhaustedPotentialReturnAmount": "0"
+  },
+  "eventos": {
+   "37432826": {
+    "id": 37432826,
+    "key": "ca15-utah-jazz-v-c9ea-denver-nuggets",
+    "away": {
+     "key": "c9ea-denver-nuggets",
+     "name": "DEN Nuggets"
+    },
+    "home": {
+     "key": "ca15-utah-jazz",
+     "name": "UTA Jazz"
+    },
+    "name": "UTA Jazz v DEN Nuggets",
+    "sport": {
+     "key": "basketball",
+     "name": "Basketball"
+    },
+    "status": "RESULTED",
+    "cutoffTime": "2026-11-28T02:30:00Z",
+    "competition": {
+     "key": "basketball-usa-nba",
+     "name": "NBA",
+     "category": {
+      "key": "usa",
+      "name": "USA"
+     }
+    }
+   },
+   "37438471": {
+    "id": 37438471,
+    "key": "c683-new-york-knicks-v-c672-miami-heat",
+    "away": {
+     "key": "c672-miami-heat",
+     "name": "MIA Heat"
+    },
+    "home": {
+     "key": "c683-new-york-knicks",
+     "name": "NY Knicks"
+    },
+    "name": "NY Knicks v MIA Heat",
+    "sport": {
+     "key": "basketball",
+     "name": "Basketball"
+    },
+    "status": "RESULTED",
+    "cutoffTime": "2026-11-28T00:00:00Z",
+    "competition": {
+     "key": "basketball-usa-nba",
+     "name": "NBA",
+     "category": {
+      "key": "usa",
+      "name": "USA"
+     }
+    }
+   },
+   "37451240": {
+    "id": 37451240,
+    "key": "c73193-merrimack-warriors-v-cd4f-vermont-catamounts",
+    "away": {
+     "key": "cd4f-vermont-catamounts",
+     "name": "Vermont Catamounts"
+    },
+    "home": {
+     "key": "c73193-merrimack-warriors",
+     "name": "Merrimack"
+    },
+    "name": "Merrimack v Vermont Catamounts",
+    "sport": {
+     "key": "basketball",
+     "name": "Basketball"
+    },
+    "status": "RESULTED",
+    "cutoffTime": "2026-11-27T18:00:00Z",
+    "competition": {
+     "key": "basketball-usa-ncaa",
+     "name": "NCAAM",
+     "category": {
+      "key": "usa",
+      "name": "USA"
+     }
+    }
+   }
+  },
+  "posicao": {
+   "type": "PARLAY",
+   "betCount": 1,
+   "positions": [
+    {
+     "status": "COMPLETED",
+     "betCount": 1,
+     "aggregate": {
+      "odds": "9.889",
+      "currency": "USD",
+      "stakeAmount": "80",
+      "returnAmount": "-80",
+      "cashoutAmount": "0",
+      "potentialReturnAmount": "791.12"
+     },
+     "portfolio": {
+      "USDT": {
+       "betCount": 1,
+       "stakeAmount": "80",
+       "returnAmount": "-80",
+       "cashoutAmount": "0",
+       "potentialReturnAmount": "791.12"
+      }
+     },
+     "selections": [
+      {
+       "params": "total=61.5",
+       "result": "LOSS",
+       "eventId": "37451240",
+       "outcome": "over",
+       "marketKey": "basketball.total_period_first_half"
+      },
+      {
+       "name": "Under 1.5",
+       "params": "player_key=s-klay-thompson&total=1.5",
+       "result": "LOSS",
+       "eventId": "37438471",
+       "outcome": "under",
+       "marketKey": "basketball.player_props_assists_player_ou_incl_ot",
+       "marketName": "Klay Thompson Total Assists",
+       "outcomeName": "Under 1.5"
+      },
+      {
+       "name": "Over 1.5",
+       "params": "player_key=s-ace-bailey&total=1.5",
+       "result": "WIN",
+       "eventId": "37432826",
+       "outcome": "over",
+       "marketKey": "basketball.player_props_steals_and_blocks_player_ou_incl_ot",
+       "marketName": "Ace Bailey Total Steals + Blocks",
+       "outcomeName": "Over 1.5"
+      }
+     ],
+     "betLegIdentifier": "f158a6d281bab11f6becd765c0a127bede9039dd",
+     "cashoutSupported": false
+    }
+   ],
+   "positionId": "f158a6d281bab11f6becd765c0a127bede9039dd",
+   "positionTime": "2026-11-27T18:46:02Z",
+   "positionStatus": "COMPLETED"
+  }
+ },
+ {
+  "aposta": {
+   "side": "BACK",
+   "type": "PARLAY",
+   "uuid": "adde771d-28ee-4264-8558-e4fd8725eb62",
+   "price": "4.207",
+   "stake": "40",
+   "state": "COMPLETED",
+   "result": "LOSS",
+   "channel": "WEB",
+   "betSlipId": "5adaede2-4e6d-46bc-bbc5-31ed7b37466d",
+   "createTime": "2026-11-27T13:37:25.880046Z",
+   "isMultiple": true,
+   "selections": [
+    {
+     "price": "1.87",
+     "params": "player_key=s-max-hurleman&total=3.5",
+     "result": "WIN",
+     "eventId": "37310867",
+     "outcome": "under",
+     "sportKey": "american_football",
+     "marketKey": "american_football.player_props_receiving_yards_player_ou_incl_ot",
+     "marketUrl": "american_football.player_props_receiving_yards_player_ou_incl_ot/under?player_key=s-max-hurleman&total=3.5",
+     "categoryKey": "usa",
+     "adjustedPrice": "1.87",
+     "competitionKey": "td0-nfl"
+    },
+    {
+     "price": "2.25",
+     "params": "team=away&total=72.5",
+     "result": "LOSS",
+     "eventId": "37448973",
+     "outcome": "under",
+     "sportKey": "basketball",
+     "marketKey": "basketball.team_totals",
+     "marketUrl": "basketball.team_totals/under?team=away&total=72.5",
+     "categoryKey": "usa",
+     "adjustedPrice": "2.25",
+     "competitionKey": "t94-ncaa"
+    }
+   ],
+   "baseCurrency": "USDT",
+   "completeTime": "2026-11-28T01:08:26Z",
+   "isCashoutBet": false,
+   "returnAmount": "-40",
+   "adjustedPrice": "0",
+   "spendingPoints": "0",
+   "betLegsIdentifier": "bae02054db0276259dc32ad22145581de45c3f26",
+   "potentialReturnAmount": "168.28",
+   "exhaustedPotentialReturnAmount": "0"
+  },
+  "eventos": {
+   "37310867": {
+    "id": 37310867,
+    "key": "cd93-pittsburgh-steelers-v-cd82-denver-broncos",
+    "away": {
+     "key": "cd82-denver-broncos",
+     "name": "DEN Broncos"
+    },
+    "home": {
+     "key": "cd93-pittsburgh-steelers",
+     "name": "PIT Steelers"
+    },
+    "name": "PIT Steelers v DEN Broncos",
+    "sport": {
+     "key": "american-football",
+     "name": "American Football"
+    },
+    "status": "RESULTED",
+    "cutoffTime": "2026-11-27T20:00:00Z",
+    "competition": {
+     "key": "american-football-usa-nfl",
+     "name": "NFL",
+     "category": {
+      "key": "usa",
+      "name": "USA"
+     }
+    }
+   },
+   "37448973": {
+    "id": 37448973,
+    "key": "cb60-illinois-fighting-illini-v-c1bc94d-western-kentucky-hilltoppers",
+    "away": {
+     "key": "c1bc94d-western-kentucky-hilltoppers",
+     "name": "Western Kentucky"
+    },
+    "home": {
+     "key": "cb60-illinois-fighting-illini",
+     "name": "Illinois"
+    },
+    "name": "Illinois v Western Kentucky",
+    "sport": {
+     "key": "basketball",
+     "name": "Basketball"
+    },
+    "status": "RESULTED",
+    "cutoffTime": "2026-11-27T23:00:00Z",
+    "competition": {
+     "key": "basketball-usa-ncaa",
+     "name": "NCAAM",
+     "category": {
+      "key": "usa",
+      "name": "USA"
+     }
+    }
+   }
+  },
+  "posicao": {
+   "type": "PARLAY",
+   "betCount": 1,
+   "positions": [
+    {
+     "status": "COMPLETED",
+     "betCount": 1,
+     "aggregate": {
+      "odds": "4.207",
+      "currency": "USD",
+      "stakeAmount": "40",
+      "returnAmount": "-40",
+      "cashoutAmount": "0",
+      "potentialReturnAmount": "168.28"
+     },
+     "portfolio": {
+      "USDT": {
+       "betCount": 1,
+       "stakeAmount": "40",
+       "returnAmount": "-40",
+       "cashoutAmount": "0",
+       "potentialReturnAmount": "168.28"
+      }
+     },
+     "selections": [
+      {
+       "name": "Under 3.5",
+       "params": "player_key=s-max-hurleman&total=3.5",
+       "result": "WIN",
+       "eventId": "37310867",
+       "outcome": "under",
+       "marketKey": "american_football.player_props_receiving_yards_player_ou_incl_ot",
+       "marketName": "Max Hurleman Total Receiving Yards",
+       "outcomeName": "Under 3.5"
+      },
+      {
+       "params": "team=away&total=72.5",
+       "result": "LOSS",
+       "eventId": "37448973",
+       "outcome": "under",
+       "marketKey": "basketball.team_totals"
+      }
+     ],
+     "betLegIdentifier": "bae02054db0276259dc32ad22145581de45c3f26",
+     "cashoutSupported": false
+    }
+   ],
+   "positionId": "bae02054db0276259dc32ad22145581de45c3f26",
+   "positionTime": "2026-11-28T01:08:26Z",
+   "positionStatus": "COMPLETED"
+  }
+ }
+]

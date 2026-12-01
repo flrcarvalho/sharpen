@@ -37,13 +37,15 @@ USDT: 15 abertas e 4 perdidas, todas múltiplas de 3).
     aposta em sub-posição de várias, perna sem evento. O texto continua levando esses bilhetes à IA.
   • MERCADO DE JOGO SEM NOME (s465, E1.4): a posição só traz `marketName`/`outcomeName` em
     prop de jogador. Nas outras pernas o nome é montado da tabela da própria casa, copiada em
-    `cb_mercados.json` (28 marketKey, data e URL no cabeçalho), sem adivinhar nada:
+    `cb_mercados.json` (30 marketKey, data e URL no cabeçalho), sem adivinhar nada:
       - os params têm de ser EXATAMENTE as `Variables` da marketKey (optional.* ficou fora);
       - `{{home}}`/`{{away}}` vêm do evento do cru; `{{team}}` só aceita home ou away;
       - linha de `handicap` sai sempre com sinal, como a casa escreve ("Lipscomb +11.5",
         "NY Knicks -2.5"), e zero sem sinal; `{{-handicap}}` é a linha com o sinal trocado;
       - marketKey fora da tabela, outcome desconhecido, variável faltando ou sobrando, e
-        qualquer outra forma de `{{…}}`: RECUSA, e o bilhete continua indo à IA.
+        qualquer outra forma de `{{…}}`: RECUSA, e o bilhete continua indo à IA;
+      - o nome montado passa pelo mesmo `_limpo` do nome que a casa manda: a tabela escreve
+        `{{team}} Total ` com espaço no fim, e a tela mostra "NO Pelicans Total" (E1.4, 30/11/2026).
 """
 from __future__ import annotations
 
@@ -116,7 +118,7 @@ def _nome_da_tabela(s: dict, ev: dict) -> tuple[str, str]:
             d = -d
         return "0" if d == 0 else ("+" if d > 0 else "-") + numero(abs(d))
 
-    return _VAR.sub(troca, e["Name"]), _VAR.sub(troca, modelo)
+    return _limpo(_VAR.sub(troca, e["Name"])), _limpo(_VAR.sub(troca, modelo))
 
 
 def _chave(s: dict) -> tuple:

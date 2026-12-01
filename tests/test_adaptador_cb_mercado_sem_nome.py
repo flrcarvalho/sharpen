@@ -3,8 +3,8 @@
 A posição só traz `marketName`/`outcomeName` em prop de jogador. Mercado de jogo chega só com
 `marketKey`, `outcome` e `params`, e a Ficha recusava o bilhete inteiro; o texto ia à IA, que
 chutava ("Mercado sem nome", "REVISAR", nome de time num total). O nome agora vem da tabela da
-própria casa, copiada em `app/adaptadores/cb_mercados.json` (28 marketKey, data e URL no
-cabeçalho).
+própria casa, copiada em `app/adaptadores/cb_mercados.json` (30 marketKey, data e URL no
+cabeçalho; 28 em 26/11/2026 e 2 em 30/11/2026).
 
 As regras foram conferidas na casa; os nomes vêm da tabela da casa. Conferência da consultoria
 em 27/11/2026, navegando jogos abertos (`1st half - handicap` = "NY Knicks -2.5" / "MIA Heat
@@ -17,14 +17,24 @@ Fixture `tests/fixtures/cb_mercado_sem_nome_s465.json`: os crus de produção, c
     -11.5, que a casa escreve "Lipscomb +11.5".
 O código de antes da s465 recusa os dois ("perna 2: sem mercado nem seleção").
 
+E1.4, ampliação de 30/11/2026 (decisão da consultoria; `basketball.freetext` fica fora).
+Fixture `tests/fixtures/cb_mercado_sem_nome_e14.json`, crus de produção como chegaram:
+  • 53e9a890 (Gabriel, 28/11/2026): `basketball.total_period_first_half` over 61.5;
+  • adde771d (Gabriel, 28/11/2026): `basketball.team_totals` away under 72.5.
+A tabela da 28 recusa os dois ("marketKey … fora da tabela"). Conferido na casa em 30/11/2026,
+navegando SAC Kings v NO Pelicans: "1st half - total" e "NO Pelicans Total", sem o espaço do fim
+que a tabela da casa escreve em `{{team}} Total `.
+
 Mutações provadas (aplicadas ao `cb.py`, teste ao lado vermelho):
   1. sem o "+" da linha positiva                       → test_706e1899…, test_sinal_da_linha…
   2. `{{-handicap}}` sem trocar o sinal                → test_706e1899…, test_sinal_da_linha…
   3. params só precisam CONTER as variáveis            → test_variavel_a_mais_recusa
   4. `{{team}}` aceita qualquer valor (cai no home)    → test_team_fora_de_home_away_recusa
   5. o nome que a casa manda perde para a tabela       → test_nome_da_casa_manda_sobre_a_tabela
+  6. o nome da tabela sem o `_limpo`                   → test_adde771d_team_totals
+  7. sem as duas marketKey novas na tabela             → test_53e9a890…, test_adde771d…, test_tabela…
 
-O QUE NÃO COBRE: marketKey fora das 28 (recusa, como antes), as `optional.*` (fora por decisão
+O QUE NÃO COBRE: marketKey fora das 30 (recusa, como antes), as `optional.*` (fora por decisão
 da consultoria, 26/11/2026), Criar Aposta com perna sem nome (o mesmo `_perna`, sem amostra), e
 se a tabela da casa mudar depois de 26/11/2026: a cópia não se atualiza sozinha.
 """
@@ -43,6 +53,8 @@ from adaptadores import Recusa, cb  # noqa: E402
 _RAIZ = Path(__file__).resolve().parent.parent
 _FIX = json.loads((_RAIZ / "tests" / "fixtures" / "cb_mercado_sem_nome_s465.json").read_text(encoding="utf-8"))
 CRUS = {cb.codigo(c)[:8]: c for c in _FIX}
+_FIX_E14 = json.loads((_RAIZ / "tests" / "fixtures" / "cb_mercado_sem_nome_e14.json").read_text(encoding="utf-8"))
+CRUS.update({cb.codigo(c)[:8]: c for c in _FIX_E14})
 
 
 def _pernas(cru):
@@ -155,11 +167,26 @@ def test_nome_da_casa_manda_sobre_a_tabela():
     assert _pernas(c)["Purdue v Lipscomb"] == ("1st Half Spread", "Lipscomb Bisons +11.5")
 
 
-def test_tabela_tem_as_28_sem_optional_e_com_fonte():
+def test_53e9a890_1st_half_total():
+    p = _pernas(CRUS["53e9a890"])
+    assert p["Merrimack v Vermont Catamounts"] == ("1st half - total", "Over 61.5")
+    assert p["NY Knicks v MIA Heat"] == ("Klay Thompson Total Assists", "Under 1.5")
+
+
+def test_adde771d_team_totals():
+    # A tabela da casa escreve "{{team}} Total " (espaço no fim); a tela mostra "NO Pelicans Total".
+    p = _pernas(CRUS["adde771d"])
+    assert p["Illinois v Western Kentucky"] == ("Western Kentucky Total", "Under 72.5")
+
+
+def test_tabela_tem_as_30_sem_optional_e_com_fonte():
     t = json.loads((_RAIZ / "app" / "adaptadores" / "cb_mercados.json").read_text(encoding="utf-8"))
-    assert len(t["mercados"]) == 28
+    assert len(t["mercados"]) == 30
+    assert {"basketball.total_period_first_half", "basketball.team_totals"} <= set(t["mercados"])
+    assert "basketball.freetext" not in t["mercados"]
     assert "kubershmuber-dev-sports-asia/market-translations-gz" in t["_cabecalho"]["fonte"]
     assert t["_cabecalho"]["baixado_em"].startswith("26/11/2026")
+    assert t["_cabecalho"]["ampliacao_e14"].startswith("30/11/2026")
     for mk, e in t["mercados"].items():
         assert set(e) == {"Name", "Variables", "Outcomes"}, mk
         assert not any(v.startswith("optional.") for v in e["Variables"]), mk

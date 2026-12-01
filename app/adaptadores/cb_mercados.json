@@ -1,6 +1,6 @@
 {
  "_cabecalho": {
-  "o_que_e": "Cópia das 28 marketKey da Cloudbet que a Ficha monta quando a posição não traz marketName/outcomeName (mercado de jogo). Só os campos Name, Variables e Outcomes, sem alteração.",
+  "o_que_e": "Cópia das 30 marketKey da Cloudbet que a Ficha monta quando a posição não traz marketName/outcomeName (mercado de jogo). Só os campos Name, Variables e Outcomes, sem alteração.",
   "fonte": "https://storage.googleapis.com/kubershmuber-dev-sports-asia/market-translations-gz/{esporte}/en.json",
   "esportes": [
    "american_football",
@@ -14,7 +14,8 @@
   "baixado_em": "26/11/2026 11:25 (Brasília)",
   "criterio": "marketKey das pernas sem nome nas recusas de 30 dias (s465) cujas Variables batem exatamente com os params; optional.* fora (decisão da consultoria, 26/11/2026).",
   "conferido_na_casa": "27/11/2026, pela consultoria, navegando jogos abertos: '1st half - handicap' = 'NY Knicks -2.5' / 'MIA Heat +2.5' ({{-x}} e o '+' da linha positiva); 'Veronika Erjavec Total Games' ({{team}}).",
-  "atualizar": "marketKey nova entra só copiada da mesma fonte, com data, e com caso conferido na casa."
+  "atualizar": "marketKey nova entra só copiada da mesma fonte, com data, e com caso conferido na casa.",
+  "ampliacao_e14": "30/11/2026 (E1.4, decisão da consultoria): basketball.total_period_first_half e basketball.team_totals, copiadas da mesma fonte em 30/11/2026 22:46 (Brasília), sem alteração (o espaço no fim de '{{team}} Total ' é da casa). basketball.freetext fica fora. Conferido na casa em 30/11/2026, navegando um jogo aberto (SAC Kings v NO Pelicans, evento 37500165): '1st half - total' com Over/Under por linha; 'NO Pelicans Total' e 'SAC Kings Total' com Over/Under, sem o espaço do fim."
  },
  "mercados": {
   "american_football.1x2_period_first_half": {
@@ -88,6 +89,27 @@
    "Variables": [
     "total",
     "quarter"
+   ],
+   "Outcomes": {
+    "over": "Over {{total}}",
+    "under": "Under {{total}}"
+   }
+  },
+  "basketball.team_totals": {
+   "Name": "{{team}} Total ",
+   "Variables": [
+    "total",
+    "team"
+   ],
+   "Outcomes": {
+    "over": "Over {{total}}",
+    "under": "Under {{total}}"
+   }
+  },
+  "basketball.total_period_first_half": {
+   "Name": "1st half - total",
+   "Variables": [
+    "total"
    ],
    "Outcomes": {
     "over": "Over {{total}}",
