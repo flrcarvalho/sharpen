@@ -2052,8 +2052,8 @@ print, 8 caracteres). **Nada provado de ponta a ponta.** A 1ª captura real do A
 - (c) **status fora da amostra** (simples, anulada, cashout, super odd, freebet): cada um vira fixture.
 
 Depois dela: fixture real no lugar do sintético, os 14 bilhetes do Gabriel dedupando (Migração
-B'), `ODDSTURBO` fora do `PRINT_LIBERADO` e nas 3 listas da Ficha. Aviso ao grupo: **só depois da
-validação**, com o "pode mandar" do Feca (mensagem pronta no STATUS da s473).
+B'), `ODDSTURBO` fora do `PRINT_LIBERADO` e nas 3 listas da Ficha. Aviso ao grupo: **não sai**
+(decisão do Feca, 02/12/2026). Nota da 0.8.0 na home: pendente, e sem ela o `test_changelog` segue vermelho.
 
 ### 4.0zi `audit_sharpenup`: o check do autodiagnóstico está cego (s473). **VIVA**
 
