@@ -287,8 +287,15 @@ def traduzir(f: dict, termos: dict) -> tuple[str | None, str | None, list[tuple[
             categoria = categoria_do_total(esporte, pernas[0])
         else:
             categoria = termos.get(("categoria", merc)) or termos.get(("categoria", par)) \
-                or (termos.get(("categoria", mj)) if mj else None) \
-                or (termos.get(("categoria", mt)) if mt else None)
+                or (termos.get(("categoria", mj)) if mj else None)
+            if categoria is None and mt == TIME_TOTAL:
+                # s465 (consultoria, 02/12/2026): sem o sufixo, a regra do total do esporte vem
+                # ANTES da chave `{time} total`, que vale para todos os esportes da casa e tinha
+                # aprendido `Team Props` de um único "FC Barcelona total". Esporte fora da regra
+                # vai à IA, nunca à chave.
+                categoria = categoria_do_total(esporte, pernas[0])
+            elif categoria is None and mt:
+                categoria = termos.get(("categoria", mt))
             if categoria is None and mtp == TIME_TOTAL:
                 # s465: o total do time é o total do esporte (`MASTER_APOSTAS` item 18 e §7:
                 # `Pontos` no basquete, nunca `Team Props` nem `Handicap`), como o `Total` puro.

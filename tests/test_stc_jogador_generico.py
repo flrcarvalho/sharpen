@@ -38,8 +38,14 @@ e vai sempre à IA.
 
 O QUE NÃO COBRE: a categoria que a semente vai aprender para cada `{jogador} <estatística>` (vem
 do voto da IA; a lista dos mercados em que a IA diverge está no relatório da s465), outras casas
-(o campo é opcional e só o `stc` o preenche), e o total de time SEM prorrogação (`{time} total`),
-que segue pelo dicionário.
+(o campo é opcional e só o `stc` o preenche), e a chave específica de um time já aprendida
+(`yale bulldogs total` → Handicap), que vence a regra e se corrige por termo.
+
+Total de time SEM sufixo (consultoria, 02/12/2026): a regra do total do esporte vem ANTES da
+chave `{time} total` (que valia `Team Props` para todo esporte, aprendido de um FC Barcelona).
+Esporte fora da regra vai à IA, nunca à chave.
+  10. a chave `{time} total` antes da regra            → test_total_sem_sufixo_a_regra_vem_antes…
+  11. fora da regra, cair na chave                     → test_total_sem_sufixo_fora_da_regra…
 """
 import copy
 import json
@@ -146,6 +152,38 @@ def test_gol_de_jogador_nao_vota_em_categoria():
     assert not [k for k in unanimes if k[1] == "categoria"], unanimes
     # o voto de esporte segue: o esporte não depende da linha
     assert unanimes[("STAKECOM", "esporte", "hóquei no gelo")][0] == "Hóquei"
+
+
+def _total_sem_sufixo(esporte_casa=None):
+    """O total do Yale sem o sufixo de prorrogação ("Yale Bulldogs total")."""
+    f = _f("702329019")
+    f["pernas"][0]["mercado_casa"] = "Yale Bulldogs total"
+    if esporte_casa:
+        f["pernas"][0]["esporte_casa"] = esporte_casa
+    return f
+
+
+ERRADA = {("categoria", "{time} total"): "Team Props"}     # a de produção (um FC Barcelona)
+
+
+def test_total_sem_sufixo_a_regra_vem_antes_da_chave():
+    f = _total_sem_sufixo()
+    assert dicionario._merc_time(f["pernas"][0]) == "{time} total"
+    assert dicionario.traduzir(f, {**ESP, **ERRADA}) == ("Basquete", "Pontos", [])
+    t = {("esporte", "futebol"): "Futebol", **ERRADA}
+    assert dicionario.traduzir(_total_sem_sufixo("Futebol"), t)[1] == "Gols"
+
+
+def test_total_sem_sufixo_fora_da_regra_vai_a_ia_e_nao_a_chave():
+    t = {("esporte", "rugby"): "Rugby", **ERRADA}
+    esporte, categoria, faltam = dicionario.traduzir(_total_sem_sufixo("Rugby"), t)
+    assert esporte == "Rugby" and categoria is None and faltam
+
+
+def test_total_sem_sufixo_chave_do_time_manda():
+    # a chave do PRÓPRIO mercado ("yale bulldogs total") ainda vence: é correção por termo
+    t = {**ESP, **ERRADA, ("categoria", "yale bulldogs total"): "Handicap"}
+    assert dicionario.traduzir(_total_sem_sufixo(), t)[1] == "Handicap"
 
 
 def test_sem_esporte_traduzido_vai_para_a_ia():
