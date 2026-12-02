@@ -29,6 +29,12 @@ Mutações provadas (teste ao lado vermelho):
   5. o campo aceito quando é o time do jogo            → test_jogador_que_e_time_nao_vale
   6. sem a regra do total do time                      → test_total_do_time_com_prorrogacao…
   7. a regra antes da chave da casa                    → test_chave_da_casa_manda_sobre_a_regra
+  8. `traduzir` sem o `JOGADOR_PELA_LINHA`             → test_gol_de_jogador_vai_sempre_para_a_ia
+  9. `votar` sem o `JOGADOR_PELA_LINHA`                → test_gol_de_jogador_nao_vota_em_categoria
+
+Gol de jogador (consultoria, 02/12/2026): a categoria depende da linha (0.5 é `Anytime`, linha
+numérica é `Player Props`), e a linha não está no mercado. Fica fora de toda chave de categoria
+e vai sempre à IA.
 
 O QUE NÃO COBRE: a categoria que a semente vai aprender para cada `{jogador} <estatística>` (vem
 do voto da IA; a lista dos mercados em que a IA diverge está no relatório da s465), outras casas
@@ -114,6 +120,32 @@ def test_chave_da_casa_manda_sobre_a_regra():
     f = _f("702329019")
     t = {**ESP, ("categoria", "{time} total (incluindo prolongamento)"): "Handicap"}
     assert dicionario.traduzir(f, t)[1] == "Handicap"
+
+
+def _gol_de_jogador():
+    """A perna de rebote do Goga Bitadze com o mercado de gol de jogador do hóquei (o formato
+    que a Stake.com manda: `<jogador> goals`)."""
+    f = _f("695804754")
+    f["pernas"][0].update(mercado_casa="Nikita Kucherov goals", jogador="Nikita Kucherov",
+                          esporte_casa="Hóquei no gelo")
+    return f
+
+
+def test_gol_de_jogador_vai_sempre_para_a_ia():
+    f = _gol_de_jogador()
+    assert dicionario._merc_jogador(f["pernas"][0]) == "{jogador} goals"
+    t = {("esporte", "hóquei no gelo"): "Hóquei",
+         ("categoria", "nikita kucherov goals"): "Anytime",
+         ("categoria", "{jogador} goals"): "Anytime"}
+    esporte, categoria, faltam = dicionario.traduzir(f, t)
+    assert esporte == "Hóquei" and categoria is None and faltam
+
+
+def test_gol_de_jogador_nao_vota_em_categoria():
+    unanimes, _, _ = dicionario.votar([("STAKECOM", _gol_de_jogador(), "Hóquei", "Anytime")])
+    assert not [k for k in unanimes if k[1] == "categoria"], unanimes
+    # o voto de esporte segue: o esporte não depende da linha
+    assert unanimes[("STAKECOM", "esporte", "hóquei no gelo")][0] == "Hóquei"
 
 
 def test_sem_esporte_traduzido_vai_para_a_ia():

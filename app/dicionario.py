@@ -66,6 +66,12 @@ ESPORTE_D49 = {"sporttypeid 34": "Tênis de Mesa", "sporttypeid 31": "Críquete"
 # a IA decide. Tênis e Vôlei dependem da linha: até 4,5 é Sets.
 TOTAL = "total"
 TIME_TOTAL = "{time} total"            # s465: o total de UM time, sem o sufixo de prorrogação
+# s465 (consultoria, 02/12/2026): mercado de jogador cuja categoria depende da LINHA, que não
+# está no mercado. Gol de jogador no hóquei é `Anytime` na linha 0.5 e `Player Props` numa
+# linha numérica (`MASTER_APOSTAS` §3 Anytime e §6 Futebol). Não traduz nem vota em chave
+# nenhuma de categoria: vai sempre à IA. Sem isso, a chave do jogador (`<nome> goals`)
+# aprenderia com 1 voto e passaria a valer para qualquer linha.
+JOGADOR_PELA_LINHA = frozenset({"{jogador} goals"})
 _TOTAL_POR_ESPORTE = {"Futebol": "Gols", "Hóquei": "Gols", "Handebol": "Gols",
                       "Basquete": "Pontos", "Futebol Americano": "Pontos"}
 _TOTAL_POR_LINHA = {"Tênis": ("Sets", "Games"), "Vôlei": ("Sets", "Pontos")}
@@ -275,7 +281,7 @@ def traduzir(f: dict, termos: dict) -> tuple[str | None, str | None, list[tuple[
         mj = _merc_jogador(pernas[0])
         mt = _merc_time(pernas[0])
         mtp = _merc_time_sem_prorrog(pernas[0])
-        if merc in VAGOS:
+        if merc in VAGOS or mj in JOGADOR_PELA_LINHA:
             categoria = None
         elif merc == TOTAL:
             categoria = categoria_do_total(esporte, pernas[0])
@@ -439,7 +445,8 @@ def votar(pares, votos_texto=(), recusas: list | None = None) -> tuple[dict, dic
             p = pernas[0]
             merc = normalizar(p.get("mercado_casa"))
             # D43: o Bet Builder tem categoria por regra (Múltipla); o voto da IA não ensina nada
-            if merc and merc not in VAGOS and merc != TOTAL and merc != BET_BUILDER:
+            if merc and merc not in VAGOS and merc != TOTAL and merc != BET_BUILDER \
+                    and _merc_jogador(p) not in JOGADOR_PELA_LINHA:
                 votos[(casa, "categoria", merc)][cat_ia] += 1
                 votos[(casa, "categoria", _par(p))][cat_ia] += 1
                 if (mj := _merc_jogador(p)):          # s415: o mercado de qualquer jogador
