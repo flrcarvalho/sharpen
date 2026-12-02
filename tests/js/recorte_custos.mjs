@@ -46,7 +46,18 @@ const FONTE = [
   recorteFn(APP, 'parseNum', 'app.js'),
 ].join(LF);
 
-const API = new Function(`
+// O RELÓGIO É FIXO (s471). Com o relógio real, no dia 1º do mês `hoje` e `mesCorrente`
+// são a MESMA data, e a mutação "o fim do recorte deixa de ser hoje" (hoje → mesCorrente)
+// passava despercebida: o pytest ficou vermelho em 01/12/2026 sem defeito nenhum no código.
+// 17/11/2026: meio do mês e depois de toda data usada abaixo (a mais nova é 2026-09-30).
+// Só `new Date()` sem argumento e `Date.now()` são fixados; data com argumento é a de verdade.
+const AGORA = new Date(2026, 10, 17, 12, 0, 0).getTime();
+class DataFixa extends Date {
+  constructor(...a) { if (a.length) super(...a); else super(AGORA); }
+  static now() { return AGORA; }
+}
+
+const API = new Function('Date', `
   const FS = {};
   const window = { __dono: 'Feca' };
   let _contasVida = null, _contaVida = null, ctData = {}, cgData = [];
@@ -62,9 +73,9 @@ const API = new Function(`
     },
     _c2range, _c2primeiraData, _c2num,
   };
-`)();
+`)(DataFixa);
 
-const hoje = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+const hoje = (() => { const d = new DataFixa(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const mesCorrente = hoje.slice(0, 7) + '-01';
 const cad = (adq) => ({ casa: 'Bet365', conta: 'c' + adq, fornecedor: 'GN', adquirida_em: adq, arquivada_em: '', arquivado: false });
 // "Tudo" no filters.js é o estado ZERADO: sem datas e sem atalho.
