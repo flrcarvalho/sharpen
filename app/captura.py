@@ -92,7 +92,7 @@ MAX_SESSOES = 300                  # teto global de sessões vivas
 # histórico dispara o `widgetExpandedBetHistory` sozinha, na window de topo, e o clone passivo
 # resolve. O que ela tem de próprio é o CORS do gateway, que recusa `credentials:"include"`
 # para o tenant dela; quem trata é o `pedirPagina` do `vb_inject.js`. Mesmo inject.
-_MODO_POR_CASA = {"BETANO": "texto", "SUPERBET": "texto", "BET365": "texto", "BETESPORTE": "texto", "BETFAIR": "texto", "PINNACLE": "texto", "KTO": "texto", "TIVO": "texto", "VAIDEBET": "texto", "BETFAST": "texto", "FAZ1BET": "texto", "BETNACIONAL": "texto", "JONBET": "texto", "BETBOOM": "texto", "BLAZE": "texto", "BETPANDA": "texto", "BETFURY": "texto", "DUEL": "texto", "BETCOIN": "texto", "ROOBET": "texto","DEXSPORT": "texto", "SHUFFLE": "texto", "1WIN": "texto", "ESPORTIVA": "texto", "JOGODEOURO": "texto", "STAKE": "texto", "BETPIX365": "texto", "ESTRELABET": "texto", "BETREBELS": "texto", "BETMARTINI": "texto", "VAVADA": "texto", "KIKOBET": "texto", "TORNADOBET": "texto", "SPORTAZA": "texto","PITACO": "texto", "NOVIBET": "texto", "SPORTINGBET": "texto", "LOTTU": "texto", "1XBET": "texto", "SAPPHIREBET": "texto", "PARIPESA": "texto", "MEGAPARI": "texto", "1XBIT": "texto", "MELBET": "texto", "MYSTAKE": "texto", "JACK": "texto", "GOLDENBET": "texto", "LOCASBET": "texto","VAVE": "texto", "20BET": "texto", "SPORTSBETIO": "texto", "STAKECOM": "texto", "THUNDERPICK": "texto", "3ET": "texto", "CLOUDBET": "texto", "COPAWIN": "texto", "GIROCERTO": "texto", "EPICBET": "texto", "VEMCOMSORTE": "texto",
+_MODO_POR_CASA = {"BETANO": "texto", "SUPERBET": "texto", "BET365": "texto", "BETESPORTE": "texto", "BETFAIR": "texto", "PINNACLE": "texto", "KTO": "texto", "TIVO": "texto", "VAIDEBET": "texto", "BETFAST": "texto", "FAZ1BET": "texto", "BETNACIONAL": "texto", "JONBET": "texto", "BETBOOM": "texto", "BLAZE": "texto", "BETPANDA": "texto", "BETFURY": "texto", "DUEL": "texto", "BETCOIN": "texto", "ROOBET": "texto","DEXSPORT": "texto", "SHUFFLE": "texto", "1WIN": "texto", "ESPORTIVA": "texto", "JOGODEOURO": "texto", "STAKE": "texto", "BETPIX365": "texto", "ESTRELABET": "texto", "BETREBELS": "texto", "BETMARTINI": "texto", "VAVADA": "texto", "KIKOBET": "texto", "TORNADOBET": "texto", "SPORTAZA": "texto", "99PLAY": "texto","PITACO": "texto", "NOVIBET": "texto", "SPORTINGBET": "texto", "LOTTU": "texto", "1XBET": "texto", "SAPPHIREBET": "texto", "PARIPESA": "texto", "MEGAPARI": "texto", "1XBIT": "texto", "MELBET": "texto", "MYSTAKE": "texto", "JACK": "texto", "GOLDENBET": "texto", "LOCASBET": "texto","VAVE": "texto", "20BET": "texto", "SPORTSBETIO": "texto", "STAKECOM": "texto", "THUNDERPICK": "texto", "3ET": "texto", "CLOUDBET": "texto", "COPAWIN": "texto", "GIROCERTO": "texto", "EPICBET": "texto", "VEMCOMSORTE": "texto",
                    # Betboo (s372) — espelho da SportingBet: mesmo inject, mesmo formatador,
                    # logo o mesmo modo. So muda a marca.
                    "BETBOO": "texto",
@@ -228,6 +228,10 @@ _HOSTS_POR_CASA = {
     # cluster `altenar2`, `culture=pt-PT`). Espelho NUMERADO: o Feca usa `sportaza-5178.com`
     # (30/10/2026); `sportaza.com` é o domínio da marca no rodapé.
     "SPORTAZA":   ("sportaza.com", "sportaza-5178.com"),
+    # 12ª casa Altenar (s472). SDK na própria página `99play.io/sports` (`integration=24games1`,
+    # que é da plataforma por trás e não da marca; cluster `altenar2`). Recon de 02/12/2026 sem
+    # login: o host da aba de HISTÓRICO não foi visto; a 1ª captura real confirma.
+    "99PLAY":     ("99play.io",),
     # A Betfast serve tanto `betfast.bet.br` quanto `www.betfast.bet.br` (as duas devolvem
     # 200, sem redirecionar). O `casa_de_host` abaixo casa subdomínio, então uma entrada cobre.
     "BETFAST":    ("betfast.bet.br",),
@@ -341,7 +345,7 @@ def casa_tem_captura(casa_key: str) -> bool:
 # (família com adaptador × host fora de `.bet.br` × `_HOSTS_POR_CASA`) e o gate
 # `tests/test_bloqueio_print.py` a refaz: casa nova com adaptador quebra o teste até entrar aqui.
 CASAS_COM_FICHA = frozenset({
-    "1WIN", "1XBIT", "20BET", "3ET", "BETCOIN", "BETFURY", "BETMARTINI", "BETPANDA", "BETREBELS",
+    "1WIN", "99PLAY", "1XBIT", "20BET", "3ET", "BETCOIN", "BETFURY", "BETMARTINI", "BETPANDA", "BETREBELS",
     "CLOUDBET", "COPAWIN", "DEXSPORT", "EPICBET", "GIROCERTO", "DUEL", "GOLDENBET", "JACK", "KIKOBET", "LOCASBET", "MEGAPARI",
     "MELBET", "MYSTAKE", "PARIPESA", "ROOBET", "SAPPHIREBET", "SHUFFLE", "SPORTAZA", "SPORTSBETIO",
     "STAKECOM", "THUNDERPICK", "TORNADOBET", "VAVADA", "VAVE", "VEMCOMSORTE",
@@ -356,7 +360,10 @@ MSG_PRINT_BLOQUEADO = ("Esta casa é extraída pela extensão SharpenUp. Abra a 
 # paginação, e o Jaao26 fazia ~20 por dia por print; o que sai da janela antes de uma captura
 # só entra por print. Se a casa ganhar histórico na API, a exceção pode cair — quem reavaliar
 # precisa saber que ela nasceu da janela de 50.
-PRINT_LIBERADO = frozenset({"GIROCERTO"})
+# 99play (s472, Feca 02/12/2026): entrou na captura SEM conta de teste, e até hoje ela só entrou
+# por print (Jaao26). Bloquear o print antes da 1ª captura real provar o caminho deixaria a
+# casa sem porta nenhuma. Sai daqui quando a captura de um usuário for conferida (BACKLOG).
+PRINT_LIBERADO = frozenset({"GIROCERTO", "99PLAY"})
 
 
 def casa_com_ficha(casa_key: str) -> bool:

@@ -123,6 +123,9 @@ CODIGO_EXEMPLO: dict[str, str] = {
     "TORNADOBET": "5558042202",
     # 11a casa Altenar (s434). Codigo REAL da conta do Feca (simples ganha, 30/10/2026).
     "SPORTAZA":   "5590494619",
+    # 12a casa Altenar (s472). Sem conta de teste, mas o codigo e REAL: um dos 10 bilhetes de
+    # print que a base ja tinha (Jaao26, 25/10/2026), numerico de 10 digitos do motor.
+    "99PLAY":     "5568493385",
     "BET365":     "JR8714690761I",
     # Motor Rogue (s335) — ids reais das três contas, todos `PurchaseTicketId` numérico de
     # 18 dígitos, reconhecidos pela regex GENÉRICA do repository (não há regex por casa).

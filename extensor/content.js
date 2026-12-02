@@ -1643,7 +1643,8 @@
     } else if (casa === "vaidebet" || casa === "esportiva" || casa === "jogodeouro" ||
                casa === "betpix365" || casa === "estrelabet" || casa === "betrebels" ||
                casa === "betmartini" || casa === "vavada" ||
-               casa === "kikobet" || casa === "tornadobet" || casa === "sportaza") {
+               casa === "kikobet" || casa === "tornadobet" || casa === "sportaza" ||
+               casa === "99play") {
       // Passivo + replay paginado (vb_inject). A lista NÃO carrega sozinha (a tela tem
       // "Mostrar mais apostas") e vem de 10 em 10 — o inject pagina por `pageNumber` nas duas
       // abas até `isLastPage`. SEM fallback de texto: os cards da VaideBet ficam colados num
@@ -1691,6 +1692,10 @@
       // `integration=sportaza`, `pt-PT`, conta em USD. A tela "Minhas apostas"
       // (`?page=betHistory`) chama só o COMPACTO, como a Betpix365; o inject aprende dele.
       // Espelho NUMERADO (`sportaza-5178.com`).
+      //
+      // A 99play (s472) é a 12ª: SDK na própria página `99play.io/sports`, `integration=24games1`
+      // (da plataforma, não da marca). Entrou SEM conta: não se sabe se a tela dispara o
+      // expandido ou só o compacto; o inject cobre os dois (`casos/99play.mjs`).
       blocos = await roboVBPassive(ctx);
     } else if (casa === "sportingbet" || casa === "betboo") {
       // Passivo + replay paginado (spb_inject, motor bwin/Entain — o primeiro deste motor
@@ -2035,6 +2040,11 @@
         sportaza:   { nome: "Sportaza",   hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
                       extra: vbRespostas === 0
                         ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
+                        : "" },
+        // 99play: 12ª casa Altenar (s472), mesmo inject/contadores.
+        "99play":   { nome: "99play",     hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
+                      extra: vbRespostas === 0
+                        ? " · abra o histórico de apostas na tela e capture de novo; se persistir, refaça o login"
                         : "" },
         jonbet:     { nome: "Jonbet",     hook: jbHookVivo, resp: jbRespostas, vistos: jbById.size },
         // Espelho da Jonbet: mesmo inject, mesmos contadores. Só o nome muda, para o

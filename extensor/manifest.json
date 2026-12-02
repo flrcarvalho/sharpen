@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SharpenUp",
-  "version": "0.7.96",
+  "version": "0.7.97",
   "description": "A perninha do Sharpen: captura seus bilhetes na casa e sobe pro painel do sharpen.bet via pareamento por código.",
   "action": {
     "default_popup": "popup.html",
@@ -208,6 +208,13 @@
     {
       "matches": ["*://*.sportaza.com/*", "*://sportaza.com/*",
                   "*://*.sportaza-5178.com/*", "*://sportaza-5178.com/*"],
+      "js": ["vb_inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.99play.io/*", "*://99play.io/*"],
       "js": ["vb_inject.js"],
       "run_at": "document_start",
       "world": "MAIN",

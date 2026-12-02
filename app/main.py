@@ -403,6 +403,10 @@ _CASA_DISPLAY: dict[str, str] = {
     # 11ª casa Altenar (s434), espelho da Vavada. Nenhuma linha em `parceiros`, `bilhetes`,
     # `casas_meta`, `correcoes` ou `uso_tokens` (medido em 30/10/2026): grafia da marca.
     "SPORTAZA":       "Sportaza",
+    # 12ª casa Altenar (s472), `integration=24games1`. Grafia da BASE: `99play` em `parceiros`
+    # (1 conta do Jaao26, BRL), `bilhetes` (22: 10 de print do Jaao26 e 12 do bot sohprops),
+    # `casas_meta`, `correcoes` e `uso_tokens`, medido em 02/12/2026. Minúscula, como a marca.
+    "99PLAY":         "99play",
     "JOGODEOURO":     "Jogo de Ouro",
     "JONBET":         "Jonbet",
     "KINGPANDA":      "KingPanda",
@@ -1437,6 +1441,9 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     "TORNADOBET",
     # Sportaza (s434) — 11ª casa Altenar. Numérico de 10 dígitos (`5590494619`, conta do Feca).
     "SPORTAZA",
+    # 99play (s472) — 12ª casa Altenar. Numérico de 10 dígitos (os 10 bilhetes de print do
+    # Jaao26 já gravados têm esse formato, `5568493385`).
+    "99PLAY",
     "PITACO",
     "NOVIBET",
     "SPORTINGBET",

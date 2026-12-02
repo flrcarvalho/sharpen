@@ -2005,6 +2005,25 @@ Entrou na 0.7.69, 11ª Altenar, espelho da Vavada, recon LOGADO na conta do Feca
 - Espelho numerado (`sportaza-5178.com`): domínio novo entra no manifest, `popup.js` e
   `_HOSTS_POR_CASA`, com versão nova.
 
+### 4.0zg 99play: validar a 1ª captura real, sair do print liberado e virar a Ficha (s472). **VIVA, só no harness**
+
+Entrou na 0.7.97, 12ª Altenar, espelho da Kikobet/Tornadobet (`CASA_99PLAY.md`), **sem conta**:
+recon de 02/12/2026 no Chrome sem login (`99play.io/sports`, `altenarWSDK` na página,
+`integration=24games1`, da plataforma e não da marca). O harness serve a fixture da Estrela Bet
+no host dela, pelos dois caminhos de widget. Grafia da base `99play` (1 conta do Jaao26 em BRL,
+22 bilhetes). **Nada provado de ponta a ponta.** A 1ª captura real de um usuário confirma:
+- (a) se a tela dispara o `widgetExpandedBetHistory` ou só o compacto, como a Betpix365;
+- (b) a moeda da conta (cassino cripto: USDT, como a Betrebels?), com o cadastro acertado ANTES;
+- (c) se o host da aba é mesmo `99play.io` (outro domínio exige manifest, `popup.js` e
+  `_HOSTS_POR_CASA`, com versão nova).
+
+Depois dela: fixture da conta no harness, cards lidos na tela, `CODIGO_EXEMPLO` capturado,
+os 10 bilhetes de print do Jaao26 dedupando (Migração B'), `99PLAY` fora do `PRINT_LIBERADO`
+(decisão do Feca, 02/12/2026: só sai quando a captura for conferida) e nas 3 listas da Ficha
+(`FICHA_SOMBRA_CASAS`, `FICHA_CASAS_VIRADAS`, `EXTRACAO_SEM_PENSAMENTO`). Botão Conectar a provar
+em produção quando o deploy voltar (parado desde 27/11, trial da Railway). Aviso ao grupo:
+**só depois da validação**, e com o "pode mandar" do Feca.
+
 ### 4.0zc Roobet: validar ao vivo e trocar a fixture emprestada (s470). **VIVA, só no harness**
 
 Entrou na 0.7.95, 8ª BetBy, espelho da Duel/Betfury (`CASA_ROOBET.md`), **sem conta**. O harness
@@ -2124,8 +2143,8 @@ na conta limitada do Feca (`CASA_COPAWIN.md`). Harness e adaptador com 15 bilhet
   jogo em andamento: **decisão do Feca** (regra × pedir a data na legenda, `25-10 4h35`).
 - **`0.5❌` sem o `u`** não vira linha de stake (`RE_LINHA_STAKE` exige o `u`). Ao vivo vira aviso
   ("assumi 1u"), não perda calada.
-- **Casas sem `CASA_*.md`:** `Win.Bet` e `99play` só existem no bot e nos mapas de
-  favicon (a CopaWin ganhou o dela na s451). Leitura por print na tela de Extração não tem arquivo de tradução.
+- **Casas sem `CASA_*.md`:** `Win.Bet` só existe no bot e nos mapas de favicon (a CopaWin
+  ganhou o dela na s451; a 99play, na s472, item 4.0zg). Leitura por print na tela de Extração não tem arquivo de tradução.
 - **99play cai no globo:** o favicon dela só existe num CDN (`api.koraigaming.com`) que o Google
   S2 não lê. A CopaWin estava em `copawnbr.com`; a s451 passou os mapas a `wncopa.com`, o domínio
   medido no recon, e o ícone **não foi conferido** na tela.
