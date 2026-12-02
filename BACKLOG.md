@@ -2037,22 +2037,21 @@ os 10 bilhetes de print do Jaao26 dedupando (Migração B'), `99PLAY` fora do `P
 em produção quando o deploy voltar (parado desde 27/11, trial da Railway). Aviso ao grupo:
 **só depois da validação**, e com o "pode mandar" do Feca.
 
-### 4.0zc Roobet: validar ao vivo e trocar a fixture emprestada (s470). **VIVA, só no harness**
-
-Entrou na 0.7.95, 8ª BetBy, espelho da Duel/Betfury (`CASA_ROOBET.md`), **sem conta**. O harness
-### 4.0zh Oddsturbo: validar a 1ª captura real (Arruda), sair do print liberado e virar a Ficha (s473). **VIVA, só no harness**
+### 4.0zh Oddsturbo: sair do print liberado e virar a Ficha (s473). **VIVA, captura VALIDADA em 02/12**
 
 Entrou na 0.8.0, plataforma PRÓPRIA (Next.js, rodapé "solutiplay"), família `ot`
 (`CASA_ODDSTURBO.md`), **sem conta**: recon do Arruda em 02/12/2026 por "Copy response" (5
 múltiplas, só a página 1, sem card lido). Grafia da base `Oddsturbo` (14 bilhetes do Gabriel por
-print, 8 caracteres). **Nada provado de ponta a ponta.** A 1ª captura real do Arruda confirma:
-- (a) o **caminho** antes de `apostas?aba=` (provável `/api/conta/apostas`) e que a TELA chama a
-  API ao abrir a aba. Se não chamar, o inject entrega zero com `semUrl` e a busca a frio se reabre;
-- (b) a **paginação**: `temMais:true`, tamanho de página, `page=2` nas Resolvidas e se a Em aberto pagina;
-- (c) **status fora da amostra** (simples, anulada, cashout, super odd, freebet): cada um vira fixture.
+print, 8 caracteres). **1ª captura real do Arruda em 02/12 15:11 ("deu bom", print da grade):**
+14 bilhetes (10 abertos, 3 L, 1 W), JLV7SD36 W @ 10,17315 como no harness.
+- (a) caminho e tela chamando a API: **PROVADO** pela captura (o inject só pede depois de aprender);
+- (b) **paginação**: NÃO medida (14 e 26 códigos por conta; não se sabe se houve `page=2`);
+- (c) **status fora da amostra**: a perna `half_lost` já apareceu nos crus; salvar os crus reais
+  (`captura_crua`, casa `ODDSTURBO`) como fixture no lugar dos clones sintéticos.
 
-Depois dela: fixture real no lugar do sintético, os 14 bilhetes do Gabriel dedupando (Migração
-B'), `ODDSTURBO` fora do `PRINT_LIBERADO` e nas 3 listas da Ficha. Aviso ao grupo: **não sai**
+O Gabriel apagou os 14 bilhetes de print à mão (02/12 15:08, lixeira de 90 dias), então não há
+Migração B' a provar; os 26 crus dele ainda não foram extraídos. Falta: `ODDSTURBO` fora do
+`PRINT_LIBERADO` (decisão do Feca) e nas 3 listas da Ficha. Aviso ao grupo: **não sai**
 (decisão do Feca, 02/12/2026). Nota da 0.8.0 na home: pendente, e sem ela o `test_changelog` segue vermelho.
 
 ### 4.0zi `audit_sharpenup`: o check do autodiagnóstico está cego (s473). **VIVA**
@@ -2062,6 +2061,9 @@ devolve conjunto VAZIO e acusa "sem entrada no mapa de autodiagnóstico" em TODA
 (medido em 02/12/2026: GiroCerto e Oddsturbo, que têm a entrada). É WARN, então ninguém viu.
 Conserto: apontar o regex para o objeto dentro de `_diagRodada` e provar por mutação.
 
+### 4.0zc Roobet: validar ao vivo e trocar a fixture emprestada (s470). **VIVA, só no harness**
+
+Entrou na 0.7.95, 8ª BetBy, espelho da Duel/Betfury (`CASA_ROOBET.md`), **sem conta**. O harness
 serve os bilhetes da Betpanda no host dela (`api-g-c7818b61-607`). Aviso ao grupo: **não sai**,
 pedido do Feca (27/11/2026); nota só na home. Virada da Ficha FEITA (27/11 20:00, redeploy
 `bf2e11c1`) e botão Conectar provado em produção com controle negativo.
