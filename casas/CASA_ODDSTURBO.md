@@ -8,10 +8,10 @@
 > Autoridades globais: `MASTER_OUTPUT_2026`, `MASTER_ESPORTES_2026`, `MASTER_APOSTAS_2026`, `MASTER_DESCRICAO_2026`, `MASTER_RESULTADO_2026`, `MASTER_PIPELINE_2026`.
 > Saída final: **TSV** (ver `MASTER_OUTPUT_2026`).
 
-> ⚠️ **NADA DESTA CASA FOI VALIDADO DE PONTA A PONTA (s473, 02/12/2026).** Não temos conta.
-> O recon veio de um usuário (Arruda), por "Copy response" do DevTools, e ninguém daqui viu
-> o card. **A validação é a 1ª captura real do Arruda**, e ela precisa confirmar o que está
-> em §14. Até lá a casa fica em `captura.PRINT_LIBERADO` (o print continua aceito).
+> **Captura VALIDADA na 1ª captura real do Arruda (02/12/2026, 15:11, SharpenUp 0.8.0).** Não
+> temos conta: o recon e a validação são dele. A captura gravou 14 bilhetes (10 abertos, 3 L,
+> 1 W) e bateu com o harness (JLV7SD36 W @ 10,17315). O que ainda falta está em §14. A casa
+> segue em `captura.PRINT_LIBERADO` até a decisão de tirá-la.
 
 ---
 
@@ -208,17 +208,19 @@ categoria sai do `MASTER_APOSTAS` pelo objeto medido, sem atalho aqui.
 
 ## 14. Validações específicas
 
-**A 1ª captura real do Arruda precisa confirmar:**
+**1ª captura real do Arruda (02/12/2026):**
 
-- [ ] **O caminho da URL** (`/api/conta/apostas`?) e que a TELA chama a API ao abrir a aba. O
-      console da aba mostra `[SharpenUp ot_inject] lista aprendida em <caminho>`.
-- [ ] **A paginação:** uma conta com mais de uma página de Resolvidas (`temMais:true`), o
-      tamanho de página e se `page=2` devolve a página 2. E se a aba Em aberto pagina.
-- [ ] **Status fora da amostra:** simples, anulada, meia em simples, cashout, super odd,
-      freebet. Cada um que aparecer: salvar o JSON como fixture e trocar o clone do harness.
+- [x] **A tela chama a API e o inject aprende o caminho:** 14 bilhetes gravados, iguais ao
+      harness. O caminho exato não foi lido (o console da aba mostra
+      `[SharpenUp ot_inject] lista aprendida em <caminho>`).
+- [ ] **A paginação:** NÃO medida. Falta uma conta com mais de uma página de Resolvidas
+      (`temMais:true`), o tamanho de página, `page=2`, e se a aba Em aberto pagina.
+- [ ] **Status fora da amostra:** a perna `half_lost` já apareceu nos crus. Salvar os crus reais
+      (`captura_crua`, casa `ODDSTURBO`) como fixture e trocar o clone do harness. Falta ver
+      simples, anulada, cashout, super odd e freebet.
 - [ ] Que o `code` é o código do card, e a odd que o card mostra (10,173?).
-- [ ] Que os 14 bilhetes do Gabriel por print foram adotados sem duplicar (Migração B').
-- [ ] Depois de conferida: tirar a casa de `PRINT_LIBERADO` e pedir a virada da Ficha.
+- [x] ~~Migração B' dos 14 de print do Gabriel~~: ele os apagou à mão em 02/12 15:08 (lixeira).
+- [ ] Tirar a casa de `PRINT_LIBERADO` e pedir a virada da Ficha.
 
 ---
 
