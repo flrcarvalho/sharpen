@@ -1298,6 +1298,26 @@ CREATE TABLE IF NOT EXISTS captura_fila (
     entregue_em TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS ix_captura_fila_sessao ON captura_fila (sessao_id, recebido);
+
+-- Ensinar casa nova pelo usuário, F1 (02/12/2026, `app/ensino.py`,
+-- docs/PROPOSTA_ENSINAR_CASA.md). `ensina_casa` é o botão do /admin, no molde do
+-- `bot_habilitado`: nasce FALSE, conta aprovada não ganha gravação de brinde.
+-- `ensino_pacote` guarda o que o usuário gravou na página de apostas da casa. É dado
+-- financeiro pessoal (o histórico dele), por isso: tabela que MAIS NADA lê, só o admin
+-- baixa, e a linha morre em `apagar_em` (purga preguiçosa no próximo envio).
+-- Não confundir com `semente_*`, que é a semente do dicionário da Ficha.
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS ensina_casa BOOLEAN NOT NULL DEFAULT FALSE;
+CREATE TABLE IF NOT EXISTS ensino_pacote (
+    id           BIGSERIAL PRIMARY KEY,
+    criado_em    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    dono         TEXT NOT NULL,
+    host         TEXT NOT NULL,
+    versao_ext   TEXT NOT NULL DEFAULT '',
+    n_capturas   INTEGER NOT NULL,
+    n_suspeitas  INTEGER NOT NULL DEFAULT 0,
+    payload      JSONB NOT NULL,
+    apagar_em    TIMESTAMPTZ NOT NULL
+);
 """
 
 
@@ -1553,7 +1573,7 @@ async def listar_usuarios() -> list[dict]:
             """
             SELECT username, email, status, role, parent_owner,
                    COALESCE(planilha_url, '') <> '' AS planilha_viva,
-                   bot_habilitado, criado_em
+                   bot_habilitado, ensina_casa, criado_em
             FROM usuarios
             ORDER BY (status = 'pendente') DESC, criado_em DESC
             """

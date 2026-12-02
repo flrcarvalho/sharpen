@@ -344,8 +344,61 @@
       return true;
     },
 
-    salvar(nome) {
-      const pacote = {
+    // A FORMA do que foi gravado, para a IA guia do SharpenUp de ensino (`app/ensino.py`).
+    // Não é o dado: de cada lista sai o 1º item e, por campo, até 6 valores DISTINTOS —
+    // é por eles que se vê "Won"/"Lost"/"Open" sem mandar o histórico inteiro a cada
+    // pergunta. Candidatos a histórico (◆) entram primeiro; o total fica abaixo de `teto`.
+    esboco(teto) {
+      teto = teto || 60000;
+      const curto = (s) => (s.length > 40 ? s.slice(0, 40) + "…" : s);
+      function forma(v, prof) {
+        if (v == null || typeof v === "number" || typeof v === "boolean") return v;
+        if (typeof v === "string") return curto(v);
+        if (prof > 6) return "…";
+        if (Array.isArray(v)) {
+          const o = { _n: v.length };
+          if (!v.length) return o;
+          o._item = forma(v[0], prof + 1);
+          if (v[0] && typeof v[0] === "object" && !Array.isArray(v[0])) {
+            const valores = {};
+            for (const it of v.slice(0, 200)) {
+              if (!it || typeof it !== "object") continue;
+              for (const k of Object.keys(it).slice(0, 40)) {
+                const x = it[k];
+                if (x == null || typeof x === "object") continue;
+                const s = curto(String(x));
+                const lista = valores[k] || (valores[k] = []);
+                if (lista.length < 6 && lista.indexOf(s) < 0) lista.push(s);
+              }
+            }
+            o._valores = valores;
+          }
+          return o;
+        }
+        const o = {};
+        for (const k of Object.keys(v).slice(0, 30)) o[k] = forma(v[k], prof + 1);
+        return o;
+      }
+      const ordem = est.capturas.slice().sort((a, b) => (b.suspeito - a.suspeito) || (b.bytes - a.bytes));
+      const saida = [];
+      let usado = 0;
+      for (const c of ordem) {
+        let f = c.formato === "json" ? forma(c.resposta, 0) : c.formato;
+        let txt = JSON.stringify(f);
+        if (txt.length > 8000) { f = txt.slice(0, 8000) + "…"; txt = f; }
+        const item = { n: c.n, metodo: c.metodo, caminho: c.path, params: Object.keys(c.params || {}),
+                       status: c.status, KB: +(c.bytes / 1024).toFixed(1), aposta: !!c.suspeito, forma: f };
+        const tam = JSON.stringify(item).length;
+        if (usado + tam > teto) continue;
+        usado += tam;
+        saida.push(item);
+      }
+      return saida;
+    },
+
+    // O pacote inteiro, sem baixar. É o que o SharpenUp de ensino manda ao servidor.
+    exportar() {
+      return {
         meta: {
           versao: VERSAO,
           casa: nomeCasa(),
@@ -361,6 +414,17 @@
         },
         capturas: est.capturas,
       };
+    },
+
+    // Contagem rápida, para o popup do SharpenUp de ensino.
+    contagem() {
+      return { capturas: est.capturas.length,
+               aposta: est.capturas.filter((c) => c.suspeito).length,
+               MB: +(est.bytes / 1024 / 1024).toFixed(2), ativo: API.__ativo };
+    },
+
+    salvar(nome) {
+      const pacote = API.exportar();
       const txt = JSON.stringify(pacote, null, 1);
       const arq = (nome || "recon-" + nomeCasa() + "-" + new Date().toISOString().slice(0, 10)) + ".json";
       const a = document.createElement("a");

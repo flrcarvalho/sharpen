@@ -1,14 +1,18 @@
 # PROPOSTA: o usuário ensina a casa nova ao Sharpen
 
-> **Estado (02/12/2026): proposta, sem código.** Desenhada com o Feca na conversa de
+> **Estado (02/12/2026): F1 no repo, NÃO no ar.** Desenhada com o Feca na conversa de
 > 02/12, a partir dos pedidos de 99play e OddsTurbo feitos por usuários que têm conta
-> nelas (a gente não tem).
+> nelas (a gente não tem). A F1 (§9) foi implementada no mesmo dia; o servidor só entra
+> no ar quando a Railway voltar a fazer deploy (trial expirado, STATUS s471).
+>
+> **Nome: "ensino", nunca "semente".** `semente_log`/`semente_recusa` já são a semente do
+> dicionário da Ficha; o pacote gravado é um **pacote de ensino** (`ensino_pacote`).
 >
 > **Decisões do Feca (02/12/2026), que não se reabrem sem ele:**
 > 1. Não mexer no SharpenUp de todos. A ferramenta é um **build especial** para poucas
 >    contas liberadas (Gabriel, Arruda, Jonathan, na largada).
 > 2. A casa ensinada **vai direto para produção**, para quem ensinou, no mesmo dia.
-> 3. Cada semente nova gera **aviso no Telegram do Feca**, e ele pede a auditoria aqui.
+> 3. Cada pacote de ensino novo gera **aviso no Telegram do Feca**, e ele pede a auditoria aqui.
 > 4. Custo se avalia **depois de 3 casas**. A IA trabalha uma vez por casa, na montagem.
 
 ---
@@ -32,7 +36,7 @@ pede dele F12, Network e "Copy response", ou o coletor de console
 | Veredito do dinheiro | `repository._veredito_do_retorno` | prova `W/L/V/HW/HL` pelo retorno, sem ler rótulo |
 | Aviso ao Feca | `TELEGRAM_ALERTA_*` (`app/main.py`, `app/aviso_diario.py`) | canal pronto, sem bot nem variável nova |
 | Medição de custo | `repository.registrar_uso(..., caminho=)` | D50: nada gasta sem ser medido |
-| Lixeira | `repository._mover_para_lixeira` | reverter uma semente sem soft-delete |
+| Lixeira | `repository._mover_para_lixeira` | reverter uma casa ensinada sem soft-delete |
 
 ## 3. O fluxo
 
@@ -52,9 +56,9 @@ pede dele F12, Network e "Copy response", ou o coletor de console
    no formato que o `/extrair` já conhece. A IA de sempre traduz. A casa passa a
    capturar só para quem ensinou.
 6. **Avisa.** Chega no Telegram do Feca:
-   > 🌱 Semente nova: **OddsTurbo** (oddsturbo.com), ensinada por Arruda. Plataforma:
-   > própria. 47 bilhetes na amostra, 31 planilhados, 2 rótulos sem mapear. `sem-0007`.
-7. **Audita.** O Feca pede "audita a semente sem-0007" e a skill de auditoria (§6)
+   > 🎓 Casa ensinada: oddsturbo.com. Por: arrudex · 23 respostas gravadas, 2 com cara de
+   > aposta. Pacote #7, com o link de download do admin. (Texto real: `ensino.texto_aviso`.)
+7. **Audita.** O Feca pede "audita o pacote de ensino #7" e a skill de auditoria (§6)
    devolve um de três vereditos.
 
 ## 4. As quatro travas (por que dá para ir direto à produção)
@@ -68,7 +72,7 @@ troca retorno por odd planilha sem erro, e o P/L do usuário fica errado.
 3. **Rótulo desconhecido não vira resultado.** Status que a configuração não mapeou fica
    aberto, com aviso. Vale a rede do `CLAUDE.md`: resolvido, rótulo desconhecido e P/L
    exatamente 0 ⇒ `V`. Nunca `W`/`L` inferido.
-4. **Toda linha leva a etiqueta da semente.** Semente errada sai em bloco (para a
+4. **Toda linha leva a etiqueta do ensino.** Casa ensinada errada sai em bloco (para a
    lixeira) e é recapturada com a configuração corrigida.
 
 ## 5. Onde cada peça mora
@@ -77,16 +81,16 @@ troca retorno por odd planilha sem erro, e o P/L do usuário fica errado.
 |---|---|---|
 | Ensinar + gravar + guia | build especial do SharpenUp | mesmo código, recurso ligado só para conta liberada |
 | Inject genérico | build especial | lê a configuração como **dado**; código remoto é proibido no Manifest V3, configuração não |
-| Configuração da semente | Postgres, servida por rota | uma por casa, versionada |
+| Configuração da casa ensinada | Postgres, servida por rota | uma por casa, versionada |
 | Amostras cruas | tabela isolada, só admin lê | apagadas na auditoria ou em 30 dias |
 | Liberação de conta | `/admin` | o servidor recusa gravação de conta não liberada: o .zip vazado não serve para nada |
-| Chamada da IA guia | servidor | `registrar_uso` com `caminho='semente'` |
+| Chamada da IA guia | servidor | `registrar_uso` com `caminho='ensino'` |
 
-**Uma semente por casa.** Se outro usuário tentar ensinar casa com semente ainda não
-auditada, ele entra na mesma semente. Duas configurações disputando a mesma casa é o
+**Um ensino por casa.** Se outro usuário tentar ensinar casa com pacote ainda não
+auditado, ele entra no mesmo ensino. Duas configurações disputando a mesma casa é o
 caso a evitar.
 
-## 6. A auditoria (`/sharpenup-semente`, skill a criar)
+## 6. A auditoria (`/sharpenup-ensino`, skill a criar)
 
 1. Conferir o mapeamento contra as amostras cruas, campo por campo.
 2. Rodar o veredito do retorno em toda linha já gravada com a etiqueta e listar o que
@@ -98,7 +102,7 @@ caso a evitar.
 
 **Vereditos:** **promover** (vira casa oficial: `CASA_*.md`, inject, harness e gates, via
 `/sharpenup-casa`); **corrigir** (ajusta a configuração e reprocessa só a etiqueta);
-**reverter** (linhas da etiqueta para a lixeira, semente desligada).
+**reverter** (linhas da etiqueta para a lixeira, ensino desligado).
 
 ## 7. O que fica de fora
 
@@ -106,18 +110,18 @@ caso a evitar.
   fura o invariante "mudança = diff revisado + aprovação humana".
 - **Casa que não é REST com JSON** (gRPC-Web como a Pitaco, WebSocket, detalhe do
   bilhete numa segunda chamada). O gancho grava, mas o inject genérico não sabe ler: a
-  semente nasce só como amostra, e a casa segue pelo caminho de sempre.
-- **Liberar para todos.** Só depois de 3 sementes auditadas e limpas.
+  casa ensinada nasce só como amostra, e a casa segue pelo caminho de sempre.
+- **Liberar para todos.** Só depois de 3 casas ensinadas, auditadas e limpas.
 
 ## 8. Decisões em aberto
 
 | # | Pergunta | Proposta |
 |---|---|---|
-| D1 | Onde mora a etiqueta da semente em `bilhetes` | coluna própria. `origem` decide escrita no UPSERT (`_ORIGEM_AUTORITATIVA`) e não deve ganhar um terceiro sentido; medir antes |
-| D2 | A IA guia roda a cada resposta ou por lote | por lote de ~10 s: menos chamadas, e a orientação chega a tempo |
-| D3 | Mascarar PII antes de subir | sim, na extensão, reusando o `PII` do `recon_casa.js` |
+| D1 | Onde mora a etiqueta do ensino em `bilhetes` | coluna própria. `origem` decide escrita no UPSERT (`_ORIGEM_AUTORITATIVA`) e não deve ganhar um terceiro sentido; medir antes |
+| D2 | A IA guia roda a cada resposta ou por lote | **F1: sob demanda**, botão "O que falta gravar?". Uma chamada por clique; lote automático fica para quando houver painel na página |
+| D3 | Mascarar PII antes de subir | **F1: sim, na página**, pelo próprio `recon_casa.js` (credencial e identidade por nome de campo) |
 | D4 | O que o usuário ganha por ensinar | em aberto (só a casa, crédito, prioridade) |
-| D5 | Build especial: distribuição | .zip manual, como o SharpenUp hoje |
+| D5 | Build especial: distribuição | **F1: .zip manual**, gerado por `python tools/build_ensino.py` |
 
 ## 9. Fases
 
@@ -127,12 +131,34 @@ caso a evitar.
 2. **F2. Configuração + inject genérico + as 4 travas + etiqueta.** A casa liga no mesmo
    dia, para quem ensinou.
 3. **F3. Skill de auditoria e os três vereditos.**
-4. **Revisão com o Feca depois de 3 sementes:** custo medido no `uso_tokens`, quantas
+4. **Revisão com o Feca depois de 3 casas ensinadas:** custo medido no `uso_tokens`, quantas
    eram REST simples, quantas viraram espelho, quantas precisaram de correção.
+
+## 10. A F1 como ficou (02/12/2026)
+
+| Peça | Onde |
+|---|---|
+| Rotas `/ensino/status`, `/ensino/guia`, `/ensino/enviar`, `/admin/ensino/{id}`, `/admin/usuarios/{u}/ensino` | `app/ensino.py` (uma linha de registro no `main.py`, isenção de CSRF em `_CAPTURA_ISENTAS`) |
+| `usuarios.ensina_casa` e `ensino_pacote` (retenção de 30 dias, purga no próximo envio) | `app/database.py` |
+| Botão "Liberar ensino" / "Cortar ensino" | `/admin`, ao lado do "Ligar bot" |
+| Gravador: `esboco()`, `exportar()`, `contagem()` | `tools/recon_casa.js` (o roteiro de console segue igual) |
+| Seção "Ensinar esta casa ao Sharpen" no popup | `tools/ensino_popup.js`, só no build especial |
+| Build especial (`dist/sharpenup-ensino-<versão>.zip`, nome "SharpenUp Ensino") | `tools/build_ensino.py` |
+| Gates | `tests/test_ensino.py` + `tests/js/ensino_esboco.mjs` (18 mutações, 18 detectadas) |
+
+**Como usar:** liberar a conta no `/admin` → `python tools/build_ensino.py` → mandar o zip
+com o pedido de **tirar o SharpenUp normal antes** (duas cópias misturam inject) → a pessoa
+pareia numa conta qualquer, abre a casa, clica em "Ensinar", navega, pergunta "O que falta
+gravar?" até a IA dizer que está pronto, e envia. O aviso chega no Telegram com o link do
+pacote; a casa segue por `/sharpenup-recon` → `/sharpenup-casa`.
+
+**O que a F1 não provou:** a extensão rodando de verdade (só a prévia do popup e o gravador
+em VM), a qualidade da orientação da IA (precisa de usuário real) e o DDL num Postgres (só
+no CI com banco ou no 1º deploy).
 
 > Primeiro candidato natural: a **OddsTurbo** (plataforma própria, REST no mesmo
 > domínio, `apostas?aba=aberto` e `apostas?aba=resolvidas&page=N`). Ela está sendo feita
-> à mão em 02/12/2026, o que dá o gabarito para comparar com o que a semente teria
+> à mão em 02/12/2026, o que dá o gabarito para comparar com o que o ensino teria
 > produzido.
 
 ---

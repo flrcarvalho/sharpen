@@ -187,6 +187,27 @@ async function agirBot(username, habilitado) {
   carregar();
 }
 
+// Libera/corta o "ensinar casa nova" (F1, docs/PROPOSTA_ENSINAR_CASA.md): a conta
+// pode gravar a página de apostas de uma casa com o SharpenUp de ensino. Mesmo molde
+// do bot; o estado está no rótulo do botão.
+async function agirEnsino(username, habilitado) {
+  aviso.textContent = '';
+  try {
+    const r = await fetch('/admin/usuarios/' + encodeURIComponent(username) + '/ensino', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ habilitado: habilitado }),
+    });
+    if (!r.ok) {
+      const data = await r.json().catch(() => ({}));
+      aviso.textContent = data.detail || 'Falhou. Tente novamente.';
+    }
+  } catch (_) {
+    aviso.textContent = 'Erro de conexão.';
+  }
+  carregar();
+}
+
 async function carregar() {
   try {
     const r = await fetch('/admin/usuarios');
@@ -225,6 +246,9 @@ async function carregar() {
         box.appendChild(u.bot_habilitado
           ? botao('Desligar bot', false, () => agirBot(u.username, false))
           : botao('Ligar bot', false, () => agirBot(u.username, true)));
+        box.appendChild(u.ensina_casa
+          ? botao('Cortar ensino', false, () => agirEnsino(u.username, false))
+          : botao('Liberar ensino', false, () => agirEnsino(u.username, true)));
         box.appendChild(botao('Suspender', false, () => agir(u.username, 'suspender'), u.username === eu));
       } else {
         box.appendChild(botao('Reativar', true, () => agir(u.username, 'aprovar')));

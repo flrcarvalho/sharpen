@@ -1050,6 +1050,11 @@ app.include_router(_ficha_router)
 from kalshi_rotas import router as _kalshi_router  # noqa: E402
 app.include_router(_kalshi_router)
 
+# Ensinar casa nova pelo usuário, F1 (02/12/2026). Único ponto de registro, no molde da
+# Ficha: tudo mora em `app/ensino.py`. A isenção de CSRF está em `_CAPTURA_ISENTAS`.
+from ensino import router as _ensino_router  # noqa: E402
+app.include_router(_ensino_router)
+
 
 # ── Cabeçalhos de segurança (CSP + hardening) ─────────────────────────────────
 # Defesa em profundidade junto do escaping do frontend. A CSP restringe as origens
@@ -1170,7 +1175,8 @@ _UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 # "Erro ao aplicar (403)" sem nenhuma pista do motivo.
 _CAPTURA_ISENTAS = {"/captura/conectar", "/captura/enviar", "/captura/validar",
                     "/captura/resolver-abertas",
-                    "/captura/ficha"}   # Ficha Sharpen, modo sombra (s409): `app/ficha.py`
+                    "/captura/ficha",   # Ficha Sharpen, modo sombra (s409): `app/ficha.py`
+                    "/ensino/guia", "/ensino/enviar"}   # ensino de casa (02/12): `app/ensino.py`
 _ALLOWED_ORIGIN_HOSTS = {
     h.strip().lower()
     for h in os.environ.get("ALLOWED_ORIGIN_HOSTS", "").split(",")
