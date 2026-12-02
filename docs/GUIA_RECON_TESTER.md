@@ -99,6 +99,33 @@ harness. **Vale mais mandar o que tem do que esperar a amostra perfeita.**
 
 ---
 
+## Com o SharpenUp Ensino (desde 02/12/2026): sem console
+
+Para quem tem a conta liberada no `/admin` ("Liberar ensino"), o coletor vem dentro de um build
+especial da extensão e a IA diz o que falta gravar. O F12 sai da mão dele. Gere o zip com
+`python tools/build_ensino.py` (sai em `dist/`) e mande junto com isto:
+
+> Te liberei para ensinar casa nova ao Sharpen. É uma versão especial do SharpenUp:
+>
+> **1.** Em `chrome://extensions`, **remova o SharpenUp que você tem hoje** (as duas juntas
+> brigam). Descompacte o zip que te mandei e use **"Carregar sem compactação"** na pasta.
+>
+> **2.** Pareie como sempre, em qualquer conta sua.
+>
+> **3.** Abra a casa nova, logado, e clique no SharpenUp: **"Ensinar esta casa ao Sharpen"**.
+> Ele avisa o que vai junto (seu histórico de apostas dessa casa, sem senha nem login).
+> Confirme.
+>
+> **4.** Vá em **"Minhas apostas"**, passe pelas abas (abertas e encerradas) e role a lista até
+> o fim. **Não dê F5**: recarregar desliga a gravação.
+>
+> **5.** Abra o SharpenUp de novo e clique em **"O que falta gravar?"**. Ele diz o próximo
+> passo e o que já tem (aberta, ganha, perdida, múltipla). Repita até ele dizer que está pronto.
+>
+> **6.** Clique em **"Enviar ao Sharpen"**. Pronto: chega pra mim e eu preparo a casa.
+
+Do lado de cá: `/sharpenup-ensino <id> <arquivo baixado>`.
+
 ## Do lado de cá, depois que o arquivo chegar
 
 1. **Ler antes de qualquer coisa.** Conferir que não passou credencial nem identidade

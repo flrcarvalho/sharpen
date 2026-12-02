@@ -1621,18 +1621,18 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 no repo, NÃO no ar**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, falta o 1º uso real**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
-`tools/recon_casa.js`, casa ligada no mesmo dia só para quem ensinou, aviso no `TELEGRAM_ALERTA_*`
-e auditoria aqui com três vereditos (promover, corrigir, reverter). Já decidido pelo Feca: build
-especial, produção direta com as 4 travas, aviso no Telegram, custo revisto depois de 3 casas.
-**F1 implementada em 02/12** (proposta §10): rotas em `app/ensino.py`, botão no `/admin`, build
-especial por `python tools/build_ensino.py`. D2, D3 e D5 resolvidas na F1; **falta decidir D1 (só
-na F2) e D4.** Pendente: (a) deploy (Railway parada, trial); (b) liberar Arruda/Gabriel/Jonathan
-no `/admin` e mandar o zip; (c) a 1ª gravação real, que mede a orientação da IA e o custo
-(`uso_tokens`, `caminho='ensino'`); (d) a skill de auditoria (F3) ainda não existe.
+`tools/recon_casa.js`, aviso no `TELEGRAM_ALERTA_*` e auditoria aqui. Já decidido pelo Feca:
+build especial, produção direta com as 4 travas, aviso no Telegram, custo revisto depois de 3 casas.
+**No ar desde o deploy `161b172` (02/12)**; skill `/sharpenup-ensino` + `tools/auditar_pacote_ensino.py`
+prontos (F3 sem os vereditos, que esperam a F2). **Falta, do Feca:** (a) "Liberar ensino" no
+`/admin` para quem vai ensinar; (b) `python tools/build_ensino.py` e mandar o zip com o roteiro do
+[`GUIA_RECON_TESTER`](docs/GUIA_RECON_TESTER.md); (c) decidir D4. **Falta medir:** a 1ª gravação
+real (a orientação da IA serve? quanto custa em `uso_tokens`, `caminho='ensino'`?) e a seção
+"gravando" do popup, que nunca rodou numa casa.
 
 ## 4. Dívida técnica medida
 

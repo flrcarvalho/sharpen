@@ -1,9 +1,9 @@
 # PROPOSTA: o usuário ensina a casa nova ao Sharpen
 
-> **Estado (02/12/2026): F1 no repo, NÃO no ar.** Desenhada com o Feca na conversa de
+> **Estado (02/12/2026): F1 NO AR (deploy `161b172`), skill de auditoria pronta.** Desenhada com o Feca na conversa de
 > 02/12, a partir dos pedidos de 99play e OddsTurbo feitos por usuários que têm conta
-> nelas (a gente não tem). A F1 (§9) foi implementada no mesmo dia; o servidor só entra
-> no ar quando a Railway voltar a fazer deploy (trial expirado, STATUS s471).
+> nelas (a gente não tem). A F1 (§9) foi implementada e foi ao ar no mesmo dia (`/ensino/status`
+> respondendo em produção às 15h).
 >
 > **Nome: "ensino", nunca "semente".** `semente_log`/`semente_recusa` já são a semente do
 > dicionário da Ficha; o pacote gravado é um **pacote de ensino** (`ensino_pacote`).
@@ -152,9 +152,15 @@ pareia numa conta qualquer, abre a casa, clica em "Ensinar", navega, pergunta "O
 gravar?" até a IA dizer que está pronto, e envia. O aviso chega no Telegram com o link do
 pacote; a casa segue por `/sharpenup-recon` → `/sharpenup-casa`.
 
+**F3, parte que não depende de F2 (02/12/2026):** a skill `/sharpenup-ensino` e o
+`tools/auditar_pacote_ensino.py` (dado pessoal que escapou, pista de plataforma, onde está o
+histórico; `tests/test_auditar_pacote_ensino.py`, 8 mutações, 8 detectadas). Os vereditos
+promover/corrigir/reverter continuam esperando a F2, que é quem grava linha.
+
 **O que a F1 não provou:** a extensão rodando de verdade (só a prévia do popup e o gravador
-em VM), a qualidade da orientação da IA (precisa de usuário real) e o DDL num Postgres (só
-no CI com banco ou no 1º deploy).
+em VM), a qualidade da orientação da IA (precisa de usuário real) a seção "gravando" do popup
+(a prévia mostrou só o estado inicial). O DDL foi provado pelo deploy: o `/healthz` só
+responde depois do `init_db`.
 
 > Primeiro candidato natural: a **OddsTurbo** (plataforma própria, REST no mesmo
 > domínio, `apostas?aba=aberto` e `apostas?aba=resolvidas&page=N`). Ela está sendo feita
