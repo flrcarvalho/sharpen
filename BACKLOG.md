@@ -1621,6 +1621,16 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **PROPOSTA, sem código**
+
+Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
+SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
+`tools/recon_casa.js`, casa ligada no mesmo dia só para quem ensinou, aviso no `TELEGRAM_ALERTA_*`
+e auditoria aqui com três vereditos (promover, corrigir, reverter). Já decidido pelo Feca: build
+especial, produção direta com as 4 travas, aviso no Telegram, custo revisto depois de 3 casas.
+**Falta decidir:** D1 a D5 da §8 da proposta (etiqueta em `bilhetes`, frequência da IA guia, PII
+na extensão, o que o usuário ganha, distribuição). Próximo passo: fechar D1 a D5 e abrir a F1.
+
 ## 4. Dívida técnica medida
 
 ### 4.0zc `_stream_contrato` não registra o uso quando a extração é interrompida (s465, 27/11/2026). **VIVA, lida no código, desligado por padrão**
