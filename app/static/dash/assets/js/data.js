@@ -72,6 +72,7 @@ const CASA_ICONS={
   // (12/11/2026) a mediu em `wncopa.com`.
   'Win.Bet':'https://www.google.com/s2/favicons?sz=128&domain=win.bet',
   'CopaWin':'https://www.google.com/s2/favicons?sz=128&domain=wncopa.com',
+  'Oddsturbo':'https://www.google.com/s2/favicons?sz=128&domain=oddsturbo.com',   // s473
   'GiroCerto':'https://www.google.com/s2/favicons?sz=128&domain=girocerto.fun',   // s455
   'Epicbet':'https://www.google.com/s2/favicons?sz=128&domain=epicbet.com',   // s462
   'Vem com Sorte':'https://www.google.com/s2/favicons?sz=128&domain=vemcomsorte.com',   // s467
@@ -205,6 +206,7 @@ const HOUSE_DOMAIN={
   'Win.Bet':'win.bet',         // Soh Props - Nômade (26/10/2026)
   'CopaWin':'wncopa.com',
   'GiroCerto':'girocerto.fun',   // s455, domínio medido no recon
+  'Oddsturbo':'oddsturbo.com',   // s473, domínio do recon
   'Epicbet':'epicbet.com',       // s462, domínio medido no recon
   'Vem com Sorte':'vemcomsorte.com',   // s467, domínio medido no recon
   '99play':'99play.io',

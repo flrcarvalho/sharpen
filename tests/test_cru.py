@@ -43,6 +43,7 @@ FIXTURES_POR_FAMILIA = {
     "cb": ["cloudbet.recon.json"],
     "cw": ["copawin.my-bets.json"],
     "gc": ["girocerto.bets.json", "girocerto.multiplas.json"],
+    "ot": ["oddsturbo.aberto.json", "oddsturbo.resolvidas.json"],
     "eb": ["epicbet.pending.json", "epicbet.settled.json"],
     "vcs": ["vemcomsorte.bet_history.json"],
     "dx": ["dexsport.tickets.json"],

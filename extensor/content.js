@@ -503,6 +503,32 @@
     }
   });
 
+  // Bilhetes da ODDSTURBO capturados pelo ot_inject.js (mundo MAIN) — `GET …/apostas?aba=…`,
+  // plataforma PRÓPRIA (s473). O inject escuta a lista que a TELA pede, aprende o caminho e
+  // repagina as duas abas até `temMais:false`. Sem requisição aprendida ele não pede nada e
+  // manda `semUrl`. `otById` guarda 1 bilhete por `code`; a versão LIQUIDADA vence a aberta.
+  const otById = new Map();          // code → bilhete
+  let otFimReal = false;
+  let otHookVivo = false, otRespostas = 0, otSemUrl = false;
+  const _ABERTA_OT = new Set(["pending"]);
+  window.addEventListener("message", (ev) => {
+    const d = ev.data;
+    if (d && d.__sharpenupOTData) {
+      if (d.hook) otHookVivo = true;
+      if (typeof d.respostas === "number") otRespostas = d.respostas;
+      otSemUrl = !!d.semUrl;
+      if (Array.isArray(d.bilhetes)) {
+        const aberta = (b) => _ABERTA_OT.has(b.status);
+        for (const b of d.bilhetes) {
+          if (!b || !b.id) continue;
+          const ex = otById.get(b.id);
+          if (!ex || aberta(ex) || !aberta(b)) otById.set(b.id, b);
+        }
+      }
+      if (d.fim) otFimReal = true;
+    }
+  });
+
   // Bilhetes da EPICBET capturados pelo eb_inject.js (mundo MAIN) — API tRPC
   // `ticket.listWithMatchInfo`, plataforma PRÓPRIA (s462). O painel pede 3 por página; o inject
   // pede `pending` e `settled` de 25 em 25 só com o cookie, até o `count`. `ebById` guarda 1
@@ -1778,6 +1804,12 @@
       // casa devolve os 50 mais recentes de uma vez. SEM fallback de texto: o card da perdida
       // estampa o "Ganho potencial" e o da meia derrota diz só "PERDEU".
       blocos = await roboGCPassive(ctx);
+    } else if (casa === "oddsturbo") {
+      // Passivo + replay (ot_inject, plataforma PRÓPRIA — s473). O inject aprende o caminho da
+      // lista quando a TELA pede `apostas?aba=…` e repagina as duas abas até `temMais:false`.
+      // SEM fallback de texto: o card da aberta estampa um potencial que não muda com perna
+      // meia ou devolvida, e a IA leria o potencial como dinheiro.
+      blocos = await roboOTPassive(ctx);
     } else if (casa === "epicbet") {
       // Busca ativa (eb_inject, plataforma PRÓPRIA, tRPC — s462). O painel "My Bets" pede 3 por
       // página e anda por botões: o inject pede `pending` e `settled` de 25 em 25 só com o
@@ -2066,6 +2098,11 @@
         // GiroCerto (s455): só o cookie. Zero respostas = sessão caída (a API não devolve lista).
         girocerto:  { nome: "GiroCerto",  hook: gcHookVivo, resp: gcRespostas, vistos: gcById.size,
                       extra: gcRespostas === 0 ? " · faça login em girocerto.fun, abra Minhas apostas e rode de novo" : "" },
+        // Oddsturbo (s473): o inject só pede a lista depois de VER a tela pedi-la (`semUrl`
+        // até lá). Zero respostas com a URL aprendida = sessão caída.
+        oddsturbo:  { nome: "Oddsturbo",  hook: otHookVivo, resp: otRespostas, vistos: otById.size,
+                      extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em oddsturbo.com e rode de novo"
+                           : (otRespostas === 0 ? " · faça login em oddsturbo.com, abra Minhas apostas e rode de novo" : "") },
         // EpicBet (s462): só o cookie. Zero respostas = sessão caída (a API devolve erro tRPC).
         epicbet:    { nome: "Epicbet",    hook: ebHookVivo, resp: ebRespostas, vistos: ebById.size,
                       extra: ebRespostas === 0 ? " · faça login em epicbet.com, abra My Bets e rode de novo" : "" },
@@ -5667,6 +5704,208 @@
     console.log("[SharpenUp] GiroCerto: " + blocos.length + " bilhete(s) · gcById=" + gcById.size +
                 " · recusadas=" + recusadas + " · hook=" + gcHookVivo + " · respostas=" + gcRespostas +
                 " · fimReal=" + gcFimReal);
+    return blocos;
+  }
+
+  // ── Oddsturbo (plataforma própria, `oddsturbo.com` — s473) ──────────────────────
+  // Formata 1 bilhete de `GET …/apostas?aba=…` (normalizado pelo ot_inject) no bloco que a IA
+  // lê. Leituras do recon de 02/12/2026 (Copy response de um usuário; 5 múltiplas: 1 aberta,
+  // 1 ganha, 3 perdidas). NÃO HÁ leitura de card: o valor esperado sai do dinheiro.
+  //   • dinheiro em REAL, texto com ponto (o inject já converteu). `retorno` (actual_payout) é o
+  //     dinheiro que voltou (0 na perdida, null na aberta); `potencial` é o da colocação e NÃO
+  //     muda com perna meia ou devolvida (TF2R67GZ: half_won e potencial ainda 150 × 6,435).
+  //   • `odd` (total_odds) é o produto das pernas ARREDONDADO a 3 casas (2,35 × 1,95 × 2,22 =
+  //     10,17315 → "10.173"), e o pagamento usa o produto CHEIO (1.525,97, não 1.525,95). Por
+  //     isso a ganha confere stake × produto antes de stake × odd da casa.
+  //   • `total_odds` NÃO é refeita com perna devolvida (CB5U6FB2: 14,124 inclui o 2,2 da perna
+  //     `refunded`). Múltipla ganha com perna devolvida ou meia fecha pelo fator de cada perna
+  //     (devolvida 1, meia vitória (odd+1)/2, meia derrota 0,5) e vira W @ retorno ÷ stake.
+  //   • datas em ISO UTC; aqui saem em São Paulo pelo `_dhJB`.
+  // O que NÃO se decide aqui: status desconhecido sobe cru, "a conferir", com a rede do dinheiro
+  // (retorno = stake ⇒ V). O de-para vive na CASA_ODDSTURBO.md. Sem amostra (a conferir):
+  // simples, sistema (`combos`), freebet, bônus de stake, cashout e pagamento antecipado.
+  const _abertaOT = (b) => _ABERTA_OT.has(b.status);
+  const _PERNA_OT = { pending: "em aberto", won: "ganha", lost: "perdida", half_won: "meia vitória",
+                      half_lost: "meia derrota", refunded: "devolvida" };
+
+  function _dataEventoOT(b) {
+    let max = null;
+    for (const s of (b.sels || [])) {
+      if (s.inicio != null && isFinite(s.inicio) && (max == null || s.inicio > max)) max = s.inicio;
+    }
+    return max;
+  }
+
+  // Quanto cada perna multiplica o retorno, pelo status que a casa deu. null = não se sabe.
+  function _fatorPernaOT(s) {
+    const o = s.odd;
+    if (s.status === "won") return o > 1 ? o : null;
+    if (s.status === "refunded") return 1;
+    if (s.status === "half_won") return o > 1 ? (o + 1) / 2 : null;
+    if (s.status === "half_lost") return 0.5;
+    if (s.status === "lost") return 0;
+    return null;
+  }
+  function _produtoOT(sels, f) {
+    if (!sels.length) return null;
+    let p = 1;
+    for (const s of sels) { const x = f(s); if (x == null) return null; p *= x; }
+    return p;
+  }
+
+  // Meia vitória/derrota numa SIMPLES: as DUAS provas, a perna (`half_won`/`half_lost`) e o
+  // retorno fechando a fórmula do `calcular_pl` ao contrário, no centavo. Sem amostra de
+  // simples nesta casa: vale a regra da GiroCerto, que foi medida.
+  function _meiaOT(b) {
+    const sels = b.sels || [];
+    if (sels.length !== 1 || !(b.stake > 0) || b.retorno == null || !(b.odd > 1)) return null;
+    const st = b.stake, pay = b.retorno, perna = sels[0].status;
+    if (perna === "half_won" && b.status === "won" && Math.abs(pay - (st / 2 * b.odd + st / 2)) <= 0.01) return "HW";
+    if (perna === "half_lost" && b.status === "lost" && Math.abs(pay - st / 2) <= 0.01) return "HL";
+    return null;
+  }
+
+  // Ganha, e por qual conta o retorno fecha (1 centavo). null = não fecha ou não é `won`.
+  //   "produto": todas as pernas ganhas e stake × produto CHEIO (o que a casa paga);
+  //   "casa":    stake × total_odds (boost ou arredondamento que coincide);
+  //   "pernas":  múltipla com perna devolvida ou meia, stake × produto dos fatores.
+  function _ganhaOT(b) {
+    const st = b.stake, pay = b.retorno, sels = b.sels || [];
+    if (b.status !== "won" || !(st > 0) || !(pay > 0) || Math.abs(pay - st) < 0.005) return null;
+    const fecha = (o) => o != null && Math.abs(pay - st * o) <= 0.01;
+    const todasGanhas = sels.length > 0 && sels.every((s) => s.status === "won");
+    if (todasGanhas && fecha(_produtoOT(sels, (s) => (s.odd > 1 ? s.odd : null)))) return "produto";
+    if (b.odd > 0 && fecha(b.odd)) return "casa";
+    if (sels.length >= 2 && !todasGanhas && fecha(_produtoOT(sels, _fatorPernaOT))) return "pernas";
+    return null;
+  }
+
+  // Odd da GANHA: a que fecha o retorno, na MESMA ordem e na mesma régua de meio centavo do
+  // `ficha._odd` (casa, produto das pernas, retorno ÷ stake), para a Ficha e o texto gravarem a
+  // mesma odd (JLV7SD36: 10,17315, o produto; a da casa, 10,173, erra 2 centavos). O resto
+  // (L, V, HW, HL, aberta) → a da casa na COLOCAÇÃO.
+  function _oddOT(b) {
+    const g = _meiaOT(b) ? null : _ganhaOT(b);
+    if (!g) return b.odd > 0 ? b.odd : null;
+    const fecha = (o) => o != null && Math.abs(b.retorno - b.stake * o) <= 0.005;
+    if (fecha(b.odd)) return b.odd;
+    const p = _produtoOT(b.sels, (s) => (s.odd > 1 ? s.odd : null));
+    if (fecha(p)) return p;
+    return b.retorno / b.stake;
+  }
+
+  function _resultadoOT(b) {
+    const cru = "status \"" + b.status + "\"";
+    if (_abertaOT(b)) return "em aberto (aguardando resultado — NÃO liquidar; sem resultado)";
+    const st = b.stake, pay = b.retorno;
+    if (b.freebet || b.stakeBonus > 0) return cru + " com freebet ou bônus de stake, sem amostra medida desta casa (a conferir — não liquidar automaticamente)";
+    if (b.sistema) return cru + " de SISTEMA (combos), sem amostra medida desta casa (a conferir — não liquidar automaticamente)";
+    if (pay == null || !(st > 0)) return cru + " sem stake ou retorno (a conferir — não liquidar automaticamente)";
+    const meia = _meiaOT(b);
+    if (meia === "HW") return "Meia vitória → HW (retorno R$ " + _brl(pay) + " = stake ÷ 2 × odd + stake ÷ 2; perna half_won)";
+    if (meia === "HL") return "Meia derrota → HL (retorno R$ " + _brl(pay) + " = stake ÷ 2; perna half_lost)";
+    if (pay === 0) return b.status === "lost" ? "Perdeu → L" : "retorno zero com " + cru + " (a conferir — não liquidar automaticamente)";
+    // Rede do dinheiro (CLAUDE.md): liquidada com retorno = stake é V, qualquer que seja o rótulo.
+    if (Math.abs(pay - st) < 0.005) return "Devolvida (retorno = stake, " + cru + ") → V";
+    const g = _ganhaOT(b);
+    if (g === "produto" || g === "casa") return "Ganhou → W (retorno R$ " + _brl(pay) + ")";
+    if (g === "pernas") return "Ganhou → W (retorno R$ " + _brl(pay) + "; múltipla com perna devolvida ou meia, odd = retorno ÷ stake)";
+    return "Retorno R$ " + _brl(pay) + " com " + cru + " (não fecha stake × odd: boost, cashout ou status não medido; a conferir — não liquidar automaticamente)";
+  }
+
+  function _tipoOT(b) {
+    const n = (b.sels || []).length;
+    if (b.tipo === "single" && n === 1) return "Simples";
+    if (n >= 2) return "Múltipla (" + n + " seleções)";
+    return b.tipo ? "tipo \"" + b.tipo + "\"" : "";
+  }
+
+  function formatTicketOT(b) {
+    const L = [];
+    L.push("[Código: " + b.id + "]");
+    const dev = _dhJB(_dataEventoOT(b));
+    if (dev) L.push("Data (evento mais recente): " + dev);
+    const dh = _dhJB(b.ts);
+    if (dh) L.push("Data (colocação): " + dh);
+    L.push("Stake: " + _brl(b.stake));
+    L.push("Status: " + _resultadoOT(b));
+    const extra = [];
+    if (b.freebet) extra.push("freebet");
+    if (b.stakeBonus > 0) extra.push("bônus de stake " + _brl(b.stakeBonus));
+    if (b.superOdd) extra.push("super odd" + (b.oddNormal > 0 ? " (odd normal " + _odd(b.oddNormal) + ")" : ""));
+    if (b.aoVivo) extra.push("ao vivo");
+    L.push("Status (API): status " + b.status + " · slip_type " + (b.tipo || "?") + (extra.length ? " · " + extra.join(" · ") : ""));
+    const odd = _oddOT(b);
+    if (odd != null) L.push("Odd: " + _odd(odd));
+    const tipo = _tipoOT(b);
+    if (tipo) L.push("Tipo: " + tipo);
+    if (_abertaOT(b) && b.potencial > 0) L.push("Retorno potencial: R$ " + _brl(b.potencial));
+    L.push("Seleções:");
+    const sels = b.sels || [];
+    for (const s of sels) {
+      const bits = [];
+      if (s.mercado) bits.push(s.mercado + ":");
+      bits.push(s.label || "");
+      bits.push("[perna " + (_PERNA_OT[s.status] || "status " + s.status) + "]");
+      L.push("- " + bits.join(" ").trim());
+      const ctx2 = [];
+      if (s.jogo) ctx2.push("Jogo: " + s.jogo);
+      if (s.liga) ctx2.push("Liga: " + s.liga);
+      if (s.esporte) ctx2.push("Esporte: " + s.esporte);
+      if (s.inicio) ctx2.push("Início: " + _dhJB(s.inicio));
+      if (s.placar) ctx2.push("Placar: " + s.placar);
+      if (s.antecipado) ctx2.push("pagamento antecipado");
+      if (ctx2.length) L.push("    " + ctx2.join(" · "));
+      if (s.odd != null && sels.length > 1) L.push("    Odd da seleção: " + _odd(s.odd));
+    }
+    return L.join("\n");
+  }
+
+  async function roboOTPassive(ctx) {
+    const blocos = [], usados = new Set();
+    let travado = false;
+
+    const processar = () => {
+      const todos = Array.from(otById.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      for (const b of todos) {
+        const cod = String(b.id || "").toUpperCase();
+        if (!cod || usados.has(cod)) continue;
+        if (ctx.stopId && cod === ctx.stopId) { travado = true; return; }
+        usados.add(cod);
+        // Janela de dias corta só as LIQUIDADAS (pela colocação); aberta nunca.
+        const dt = (b.ts != null && isFinite(b.ts)) ? b.ts * 1000 : NaN;
+        const passou = !_abertaOT(b) && !isNaN(dt) && dt < ctx.cutoff && dt > ctx.pisoSanidade;
+        blocos.push(formatTicketOT(b));
+        ctx.painel.contador.textContent = blocos.length + " bilhete" + (blocos.length === 1 ? "" : "s");
+        if (passou) { travado = true; return; }
+      }
+    };
+
+    // Rodada nova começa do zero (lição da s393, DEX Sport): o inject zera o lado dele no
+    // mesmo pedido e repagina de novo.
+    otById.clear();
+    otFimReal = false;
+    try { window.postMessage({ __sharpenupOTReq: true }, "*"); } catch (e) {}
+    await sleep(400);
+    processar();
+
+    // Sem URL aprendida o inject espera a TELA pedir a lista: dá 60 s para o operador abrir
+    // "Minhas apostas", e o contador diz isso. Com a URL, o teto é o de inatividade (15 s).
+    let voltas = 0, ultTotal = -1, ultCresceu = Date.now();
+    while (!ctx.parar() && !travado && !otFimReal && voltas < 600) {
+      voltas++;
+      await sleep(500);
+      processar();
+      if (travado) break;
+      if (otSemUrl && !blocos.length) ctx.painel.contador.textContent = "abra Minhas apostas na casa…";
+      if (otById.size > ultTotal) { ultTotal = otById.size; ultCresceu = Date.now(); }
+      else if (Date.now() - ultCresceu > (otSemUrl ? 60000 : 15000)) break;
+    }
+    await sleep(400);
+    processar();
+    console.log("[SharpenUp] Oddsturbo: " + blocos.length + " bilhete(s) · otById=" + otById.size +
+                " · hook=" + otHookVivo + " · respostas=" + otRespostas + " · semUrl=" + otSemUrl +
+                " · fimReal=" + otFimReal);
     return blocos;
   }
 

@@ -2037,6 +2037,28 @@ em produção quando o deploy voltar (parado desde 27/11, trial da Railway). Avi
 ### 4.0zc Roobet: validar ao vivo e trocar a fixture emprestada (s470). **VIVA, só no harness**
 
 Entrou na 0.7.95, 8ª BetBy, espelho da Duel/Betfury (`CASA_ROOBET.md`), **sem conta**. O harness
+### 4.0zh Oddsturbo: validar a 1ª captura real (Arruda), sair do print liberado e virar a Ficha (s473). **VIVA, só no harness**
+
+Entrou na 0.8.0, plataforma PRÓPRIA (Next.js, rodapé "solutiplay"), família `ot`
+(`CASA_ODDSTURBO.md`), **sem conta**: recon do Arruda em 02/12/2026 por "Copy response" (5
+múltiplas, só a página 1, sem card lido). Grafia da base `Oddsturbo` (14 bilhetes do Gabriel por
+print, 8 caracteres). **Nada provado de ponta a ponta.** A 1ª captura real do Arruda confirma:
+- (a) o **caminho** antes de `apostas?aba=` (provável `/api/conta/apostas`) e que a TELA chama a
+  API ao abrir a aba. Se não chamar, o inject entrega zero com `semUrl` e a busca a frio se reabre;
+- (b) a **paginação**: `temMais:true`, tamanho de página, `page=2` nas Resolvidas e se a Em aberto pagina;
+- (c) **status fora da amostra** (simples, anulada, cashout, super odd, freebet): cada um vira fixture.
+
+Depois dela: fixture real no lugar do sintético, os 14 bilhetes do Gabriel dedupando (Migração
+B'), `ODDSTURBO` fora do `PRINT_LIBERADO` e nas 3 listas da Ficha. Aviso ao grupo: **só depois da
+validação**, com o "pode mandar" do Feca (mensagem pronta no STATUS da s473).
+
+### 4.0zi `audit_sharpenup`: o check do autodiagnóstico está cego (s473). **VIVA**
+
+`content_diag()` procura `const diag = {…}[casa]`, e o mapa virou o retorno de `_diagRodada()`:
+devolve conjunto VAZIO e acusa "sem entrada no mapa de autodiagnóstico" em TODA casa de robô
+(medido em 02/12/2026: GiroCerto e Oddsturbo, que têm a entrada). É WARN, então ninguém viu.
+Conserto: apontar o regex para o objeto dentro de `_diagRodada` e provar por mutação.
+
 serve os bilhetes da Betpanda no host dela (`api-g-c7818b61-607`). Aviso ao grupo: **não sai**,
 pedido do Feca (27/11/2026); nota só na home. Virada da Ficha FEITA (27/11 20:00, redeploy
 `bf2e11c1`) e botão Conectar provado em produção com controle negativo.
