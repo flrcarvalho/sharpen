@@ -1621,7 +1621,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, falta o 1º uso real**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 1º pacote em 04/12 (VelvetSpin, 3.24)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1630,12 +1630,27 @@ build especial, produção direta com as 4 travas, aviso no Telegram, custo revi
 **No ar desde o deploy `161b172` (02/12)**; skill `/sharpenup-ensino` + `tools/auditar_pacote_ensino.py`
 prontos (F3 sem os vereditos, que esperam a F2). **Desde 03/12 é uma extensão à parte, o New Bookies [Sharpenup]**
 (`newbookies/`, conta pelo login do sharpen.bet, convive com o SharpenUp; decisão 5 da proposta).
-**Falta, do Feca:** (a) "Liberar ensino" no `/admin` para quem vai ensinar (em 03/12 ninguém
-estava liberado, nem o Gabriel); (b) `python tools/build_newbookies.py` e mandar o zip com o
-roteiro do [`GUIA_RECON_TESTER`](docs/GUIA_RECON_TESTER.md); (c) decidir D4. **Falta provar:** o
-Chrome mandando o cookie do sharpen.bet para a extensão (só instalando). **Falta medir:** a 1ª gravação
-real (a orientação da IA serve? quanto custa em `uso_tokens`, `caminho='ensino'`?) e a seção
-"gravando" do popup, que nunca rodou numa casa.
+**Liberados em 04/12:** Gabriel, Jonathan e arrudex (pedido do Feca). **Provado em 04/12** (Gabriel,
+New Bookies 1.0.0): o Chrome manda o cookie do sharpen.bet para a extensão, a seção "gravando"
+roda numa casa e o envio chega com o aviso no Telegram.
+**Régua das 3 casas:** pacote #1 (VelvetSpin, Gabriel, 40 respostas): espelho Altenar, amostra
+suficiente para REGISTRO; a IA guia **não foi chamada** (US$ 0,00 em `uso_tokens`,
+`caminho='ensino'`), ele enviou direto. Achado: o gravador apaga todo campo `name` (nome da
+seleção e dos times também, não só da pessoa); para espelho não pesa, para plataforma nova tira
+o texto do mercado da amostra. **Falta, do Feca:** decidir D4. **Falta medir:** a orientação da
+IA numa gravação em que ela seja usada.
+
+### 3.24 VelvetSpin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **Espelho Altenar, espera o ok para `/sharpenup-casa`**
+
+Veio pelo New Bookies (3.23). Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou; o
+histórico é o `POST /api/WidgetReports/widgetExpandedBetHistory` do gateway
+`sb2bethistory-gateway-altenar2.biahosted.com`, `integration=apuesterapido4` (é da plataforma, não
+da marca, como o `24games1` da 99play), paginado por `pageNumber`/`pageSize` com fim em
+`isLastPage`. Sport frontend em `api.velvetspin.live`. **É REGISTRO, não implementação**: o
+`vb_inject.js` reconhece a casa pelo caminho e aprende o `integration` (`CASA_99PLAY` §1.1); o
+molde é o commit `42a24c4` (99play, 12ª Altenar). A amostra só tem 3 apostas ABERTAS (2 triplas e
+1 dupla, `status 0`): basta para o espelho, cujo adaptador já cobre ganha/perdida. A validação é
+a 1ª captura real do Gabriel. Pacote some em 30 dias (`ensino_pacote.apagar_em`).
 
 ## 4. Dívida técnica medida
 
