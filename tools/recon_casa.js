@@ -344,7 +344,7 @@
       return true;
     },
 
-    // A FORMA do que foi gravado, para a IA guia do SharpenUp de ensino (`app/ensino.py`).
+    // A FORMA do que foi gravado, para a IA guia do New Bookies [Sharpenup] (`app/ensino.py`).
     // Não é o dado: de cada lista sai o 1º item e, por campo, até 6 valores DISTINTOS —
     // é por eles que se vê "Won"/"Lost"/"Open" sem mandar o histórico inteiro a cada
     // pergunta. Candidatos a histórico (◆) entram primeiro; o total fica abaixo de `teto`.
@@ -396,7 +396,7 @@
       return saida;
     },
 
-    // O pacote inteiro, sem baixar. É o que o SharpenUp de ensino manda ao servidor.
+    // O pacote inteiro, sem baixar. É o que o New Bookies manda ao servidor.
     exportar() {
       return {
         meta: {
@@ -416,7 +416,7 @@
       };
     },
 
-    // Contagem rápida, para o popup do SharpenUp de ensino.
+    // Contagem rápida, para o popup do New Bookies.
     contagem() {
       return { capturas: est.capturas.length,
                aposta: est.capturas.filter((c) => c.suspeito).length,

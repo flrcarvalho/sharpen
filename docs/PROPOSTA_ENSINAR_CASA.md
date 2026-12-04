@@ -1,6 +1,7 @@
 # PROPOSTA: o usuário ensina a casa nova ao Sharpen
 
-> **Estado (02/12/2026): F1 NO AR (deploy `161b172`), skill de auditoria pronta.** Desenhada com o Feca na conversa de
+> **Estado (03/12/2026): F1 NO AR, agora como extensão À PARTE: o New Bookies [Sharpenup]** (§10).
+> **Estado anterior (02/12/2026): F1 no ar (deploy `161b172`), skill de auditoria pronta.** Desenhada com o Feca na conversa de
 > 02/12, a partir dos pedidos de 99play e OddsTurbo feitos por usuários que têm conta
 > nelas (a gente não tem). A F1 (§9) foi implementada e foi ao ar no mesmo dia (`/ensino/status`
 > respondendo em produção às 15h).
@@ -14,6 +15,10 @@
 > 2. A casa ensinada **vai direto para produção**, para quem ensinou, no mesmo dia.
 > 3. Cada pacote de ensino novo gera **aviso no Telegram do Feca**, e ele pede a auditoria aqui.
 > 4. Custo se avalia **depois de 3 casas**. A IA trabalha uma vez por casa, na montagem.
+> 5. (03/12/2026) **Nada no SharpenUp normal, e ninguém desinstala nada.** A ferramenta é
+>    uma extensão separada, com nome próprio, **New Bookies [Sharpenup]**: *"esse modelo é só
+>    para algumas pessoas, é especial"*. O build especial do dia 02 (o SharpenUp inteiro com o
+>    gravador em cima) pedia para tirar o SharpenUp antes, porque duas cópias misturam inject.
 
 ---
 
@@ -40,7 +45,7 @@ pede dele F12, Network e "Copy response", ou o coletor de console
 
 ## 3. O fluxo
 
-1. **Ensina.** Numa casa que o SharpenUp não reconhece, o build especial mostra
+1. **Ensina.** Numa casa que o SharpenUp não reconhece, o New Bookies mostra
    "Ensinar esta casa". O usuário lê o que vai ser gravado (as três frases do
    `GUIA_RECON_TESTER`) e liga.
 2. **Grava, guiado.** O gancho do `recon_casa.js` grava. A cada resposta nova, a IA olha
@@ -79,8 +84,8 @@ troca retorno por odd planilha sem erro, e o P/L do usuário fica errado.
 
 | Peça | Onde | Observação |
 |---|---|---|
-| Ensinar + gravar + guia | build especial do SharpenUp | mesmo código, recurso ligado só para conta liberada |
-| Inject genérico | build especial | lê a configuração como **dado**; código remoto é proibido no Manifest V3, configuração não |
+| Ensinar + gravar + guia | New Bookies [Sharpenup], extensão à parte | só o gravador; sem captura, por isso convive com o SharpenUp |
+| Inject genérico | a decidir na F2 | o New Bookies não captura; a casa ensinada roda no SharpenUp | lê a configuração como **dado**; código remoto é proibido no Manifest V3, configuração não |
 | Configuração da casa ensinada | Postgres, servida por rota | uma por casa, versionada |
 | Amostras cruas | tabela isolada, só admin lê | apagadas na auditoria ou em 30 dias |
 | Liberação de conta | `/admin` | o servidor recusa gravação de conta não liberada: o .zip vazado não serve para nada |
@@ -121,7 +126,7 @@ caso a evitar.
 | D2 | A IA guia roda a cada resposta ou por lote | **F1: sob demanda**, botão "O que falta gravar?". Uma chamada por clique; lote automático fica para quando houver painel na página |
 | D3 | Mascarar PII antes de subir | **F1: sim, na página**, pelo próprio `recon_casa.js` (credencial e identidade por nome de campo) |
 | D4 | O que o usuário ganha por ensinar | em aberto (só a casa, crédito, prioridade) |
-| D5 | Build especial: distribuição | **F1: .zip manual**, gerado por `python tools/build_ensino.py` |
+| D5 | Distribuição | **F1: .zip manual** do New Bookies, gerado por `python tools/build_newbookies.py` |
 
 ## 9. Fases
 
@@ -138,18 +143,19 @@ caso a evitar.
 
 | Peça | Onde |
 |---|---|
-| Rotas `/ensino/status`, `/ensino/guia`, `/ensino/enviar`, `/admin/ensino/{id}`, `/admin/usuarios/{u}/ensino` | `app/ensino.py` (uma linha de registro no `main.py`, isenção de CSRF em `_CAPTURA_ISENTAS`) |
+| Rotas `/ensino/status`, `/ensino/guia`, `/ensino/enviar`, `/admin/ensino/{id}`, `/admin/usuarios/{u}/ensino` | `app/ensino.py` (uma linha de registro no `main.py`; isenção de CSRF em `_CAPTURA_ISENTAS`, com a origem conferida na própria rota: só `chrome-extension://` ou o site) |
+| Conta | o **login do sharpen.bet** no mesmo Chrome (cookie de sessão), desde 03/12. Sem pareamento: o código é de uma conta de casa, e parear de novo derrubaria o SharpenUp dela |
 | `usuarios.ensina_casa` e `ensino_pacote` (retenção de 30 dias, purga no próximo envio) | `app/database.py` |
 | Botão "Liberar ensino" / "Cortar ensino" | `/admin`, ao lado do "Ligar bot" |
 | Gravador: `esboco()`, `exportar()`, `contagem()` | `tools/recon_casa.js` (o roteiro de console segue igual) |
-| Seção "Ensinar esta casa ao Sharpen" no popup | `tools/ensino_popup.js`, só no build especial |
-| Build especial (`dist/sharpenup-ensino-<versão>.zip`, nome "SharpenUp Ensino") | `tools/build_ensino.py` |
-| Gates | `tests/test_ensino.py` + `tests/js/ensino_esboco.mjs` (18 mutações, 18 detectadas) |
+| Extensão New Bookies [Sharpenup] (manifest, popup) | `newbookies/`; permissões só `activeTab`, `scripting` e host no `www.sharpen.bet` |
+| Zip (`dist/newbookies-<versão>.zip` e a pasta `dist/newbookies/`) | `tools/build_newbookies.py`, que junta `newbookies/` + `tools/recon_casa.js` + a marca do `extensor/` (css e ícones) e recusa content script, background, inject e host além do site |
+| Gates | `tests/test_ensino.py` + `tests/js/ensino_esboco.mjs` (18 mutações em 02/12; 9 em 03/12 no login e no build; todas detectadas) |
 
-**Como usar:** liberar a conta no `/admin` → `python tools/build_ensino.py` → mandar o zip
-com o pedido de **tirar o SharpenUp normal antes** (duas cópias misturam inject) → a pessoa
-pareia numa conta qualquer, abre a casa, clica em "Ensinar", navega, pergunta "O que falta
-gravar?" até a IA dizer que está pronto, e envia. O aviso chega no Telegram com o link do
+**Como usar:** liberar a conta no `/admin` → `python tools/build_newbookies.py` → mandar o zip
+com o roteiro do `GUIA_RECON_TESTER` → a pessoa instala **ao lado** do SharpenUp, entra no
+sharpen.bet no mesmo Chrome, abre a casa, clica em "Ensinar esta casa", navega, pergunta "O que
+falta gravar?" até a IA dizer que está pronto, e envia. O aviso chega no Telegram com o link do
 pacote; a casa segue por `/sharpenup-recon` → `/sharpenup-casa`.
 
 **F3, parte que não depende de F2 (02/12/2026):** a skill `/sharpenup-ensino` e o

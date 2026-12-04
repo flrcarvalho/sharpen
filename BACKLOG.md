@@ -1628,9 +1628,12 @@ SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada p
 `tools/recon_casa.js`, aviso no `TELEGRAM_ALERTA_*` e auditoria aqui. Já decidido pelo Feca:
 build especial, produção direta com as 4 travas, aviso no Telegram, custo revisto depois de 3 casas.
 **No ar desde o deploy `161b172` (02/12)**; skill `/sharpenup-ensino` + `tools/auditar_pacote_ensino.py`
-prontos (F3 sem os vereditos, que esperam a F2). **Falta, do Feca:** (a) "Liberar ensino" no
-`/admin` para quem vai ensinar; (b) `python tools/build_ensino.py` e mandar o zip com o roteiro do
-[`GUIA_RECON_TESTER`](docs/GUIA_RECON_TESTER.md); (c) decidir D4. **Falta medir:** a 1ª gravação
+prontos (F3 sem os vereditos, que esperam a F2). **Desde 03/12 é uma extensão à parte, o New Bookies [Sharpenup]**
+(`newbookies/`, conta pelo login do sharpen.bet, convive com o SharpenUp; decisão 5 da proposta).
+**Falta, do Feca:** (a) "Liberar ensino" no `/admin` para quem vai ensinar (em 03/12 ninguém
+estava liberado, nem o Gabriel); (b) `python tools/build_newbookies.py` e mandar o zip com o
+roteiro do [`GUIA_RECON_TESTER`](docs/GUIA_RECON_TESTER.md); (c) decidir D4. **Falta provar:** o
+Chrome mandando o cookie do sharpen.bet para a extensão (só instalando). **Falta medir:** a 1ª gravação
 real (a orientação da IA serve? quanto custa em `uso_tokens`, `caminho='ensino'`?) e a seção
 "gravando" do popup, que nunca rodou numa casa.
 

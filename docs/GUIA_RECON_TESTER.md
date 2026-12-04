@@ -99,30 +99,35 @@ harness. **Vale mais mandar o que tem do que esperar a amostra perfeita.**
 
 ---
 
-## Com o SharpenUp Ensino (desde 02/12/2026): sem console
+## Com o New Bookies [Sharpenup] (desde 03/12/2026): sem console
 
-Para quem tem a conta liberada no `/admin` ("Liberar ensino"), o coletor vem dentro de um build
-especial da extensão e a IA diz o que falta gravar. O F12 sai da mão dele. Gere o zip com
-`python tools/build_ensino.py` (sai em `dist/`) e mande junto com isto:
+Para quem tem a conta liberada no `/admin` ("Liberar ensino"), o coletor vem numa extensão À
+PARTE, o **New Bookies [Sharpenup]**, e a IA diz o que falta gravar. O F12 sai da mão dele, e
+o SharpenUp dele fica como está: o New Bookies não captura nada, então os dois convivem. Gere o
+zip com `python tools/build_newbookies.py` (sai em `dist/`) e mande junto com isto:
 
-> Te liberei para ensinar casa nova ao Sharpen. É uma versão especial do SharpenUp:
+> Te liberei para ensinar casa nova ao Sharpen. É uma extensão separada, o **New Bookies**.
+> Seu SharpenUp continua instalado e funcionando normal, não precisa mexer nele.
 >
-> **1.** Em `chrome://extensions`, **remova o SharpenUp que você tem hoje** (as duas juntas
-> brigam). Descompacte o zip que te mandei e use **"Carregar sem compactação"** na pasta.
+> **1. Instalar.** Descompacte o zip. Em `chrome://extensions`, ligue o **"Modo do
+> desenvolvedor"** (canto de cima), clique em **"Carregar sem compactação"** e escolha a pasta.
 >
-> **2.** Pareie como sempre, em qualquer conta sua.
+> **2. Entrar.** Esteja logado no **sharpen.bet** nesse mesmo Chrome. É por ele que o New
+> Bookies sabe quem é você (não tem código de pareamento).
 >
-> **3.** Abra a casa nova, logado, e clique no SharpenUp: **"Ensinar esta casa ao Sharpen"**.
-> Ele avisa o que vai junto (seu histórico de apostas dessa casa, sem senha nem login).
-> Confirme.
+> **3. Começar.** Abra a casa nova, logado nela, e clique no ícone do New Bookies: **"Ensinar
+> esta casa"**. Ele avisa o que vai junto (seu histórico de apostas dessa casa, sem senha nem
+> login). Clique em **"Entendi, começar a gravar"**.
 >
-> **4.** Vá em **"Minhas apostas"**, passe pelas abas (abertas e encerradas) e role a lista até
-> o fim. **Não dê F5**: recarregar desliga a gravação.
+> **4. Navegar.** Vá em **"Minhas apostas"**, passe pelas abas (abertas e encerradas) e role
+> cada lista até o fim. Se der, abra uma múltipla. **Não dê F5**: recarregar apaga a gravação.
 >
-> **5.** Abra o SharpenUp de novo e clique em **"O que falta gravar?"**. Ele diz o próximo
-> passo e o que já tem (aberta, ganha, perdida, múltipla). Repita até ele dizer que está pronto.
+> **5. Perguntar.** Clique no New Bookies de novo e em **"O que falta gravar?"**. Ele diz o
+> próximo passo e o que já tem (aberta, ganha, perdida, múltipla). Repita até ele dizer que
+> está pronto.
 >
-> **6.** Clique em **"Enviar ao Sharpen"**. Pronto: chega pra mim e eu preparo a casa.
+> **6. Enviar.** Clique em **"Enviar ao Sharpen"**. Quando aparecer "Enviado (pacote #…)",
+> chegou pra mim e eu preparo a casa.
 
 Do lado de cá: `/sharpenup-ensino <id> <arquivo baixado>`.
 

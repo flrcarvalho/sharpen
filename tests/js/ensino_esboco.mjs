@@ -6,7 +6,7 @@
 // identidade apagadas).
 //
 // Não cobre: XHR (o hook é o mesmo de sempre, coberto pela medição da s298 na 1xBet), corpo
-// binário, nem o popup (`tools/ensino_popup.js`), que fala com `chrome.*`.
+// binário, nem o popup (`newbookies/popup.js`), que fala com `chrome.*`.
 //
 // Uso: node tests/js/ensino_esboco.mjs [caminho-alternativo-do-recon]  (o 2º é para mutação)
 import fs from "node:fs";

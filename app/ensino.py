@@ -1,7 +1,9 @@
 """Ensinar casa nova pelo usuário: F1 (docs/PROPOSTA_ENSINAR_CASA.md).
 
-O usuário liberado grava a página de apostas da casa com o build especial do SharpenUp (o
-gravador é o `tools/recon_casa.js`, injetado pela extensão). Daqui saem três coisas:
+O usuário liberado grava a página de apostas da casa com o **New Bookies [Sharpenup]**, uma
+extensão À PARTE do SharpenUp (`newbookies/`, montada por `tools/build_newbookies.py`): só o
+gravador (`tools/recon_casa.js`), sem captura nenhuma, e por isso convive com o SharpenUp no
+mesmo Chrome. Daqui saem três coisas:
 
   * `GET  /ensino/status`  a extensão pergunta se a conta pode ensinar.
   * `POST /ensino/guia`    a IA lê o ESBOÇO do que foi gravado (forma + amostra curta, nunca o
@@ -15,9 +17,15 @@ E duas do admin: baixar um pacote (`GET /admin/ensino/{id}`) e liberar a conta
 **F1 NÃO liga casa nenhuma.** O pacote vira casa por uma sessão nossa (`/sharpenup-casa`),
 como sempre. Configuração, inject genérico e etiqueta nas linhas são da F2.
 
-Autenticação: o token da sessão de captura que a extensão já guarda (de qualquer casa). Ele
-prova o DONO; a liberação é a coluna `usuarios.ensina_casa`, lida direto do banco a cada
+Autenticação: o LOGIN do sharpen.bet no mesmo Chrome (cookie de sessão; a extensão tem
+permissão de host no www.sharpen.bet, e o Chrome manda o cookie junto). Não há pareamento: o
+código de pareamento é de uma conta de casa, e parear de novo derrubaria o SharpenUp dela. O
+cookie prova o DONO; a liberação é a coluna `usuarios.ensina_casa`, lida direto do banco a cada
 chamada (sem cache: desligar no /admin vale na próxima chamada).
+
+Origem (POST): as rotas estão em `main._CAPTURA_ISENTAS` desde o tempo do token, e agora valem
+por cookie. O cookie é `SameSite=Lax` (POST de outro site não o leva), e `_origem_ok` fecha a
+porta de novo: só a própria extensão (`chrome-extension://`) ou o próprio site.
 
 Custo (D50): toda chamada da IA guia grava em `uso_tokens` com `caminho='ensino'`.
 
@@ -31,12 +39,13 @@ import logging
 import os
 
 from anthropic import AsyncAnthropic
-from fastapi import APIRouter, Depends, HTTPException
+from urllib.parse import urlsplit
+
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
-import captura as _captura
-from auth import eh_admin, usuario_atual
+from auth import eh_admin, usuario_atual, usuario_do_request
 from config import DEFAULT_MODEL
 from database import get_pool
 from repository import registrar_uso
@@ -65,28 +74,45 @@ def _ia() -> AsyncAnthropic:
 
 # ── Quem pode ─────────────────────────────────────────────────────────────────
 
-async def _dono_liberado(token: str) -> str:
-    """Dono do token, se a conta está ativa E liberada para ensinar. Senão, 401/403."""
-    sess = await _captura.sessao_por_token_dur(token or "")
-    if not sess:
-        raise HTTPException(401, "Conecte o SharpenUp numa conta antes de ensinar uma casa.")
+SEM_LOGIN = "Entre no sharpen.bet neste Chrome para ensinar uma casa."
+
+
+def _origem_ok(request: Request) -> bool:
+    """POST só da extensão ou do próprio site. Sem Origin (cliente fora do navegador) passa:
+    ele não tem o cookie de ninguém."""
+    origem = request.headers.get("origin") or ""
+    if not origem or origem.startswith("chrome-extension://"):
+        return True
+    proprio = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "")
+    return (urlsplit(origem).hostname or "").lower() == proprio.split(":")[0].strip().lower()
+
+
+async def _dono_liberado(request: Request) -> str:
+    """Usuário logado, se a conta está ativa E liberada para ensinar. Senão, 401/403."""
+    if request.method != "GET" and not _origem_ok(request):
+        raise HTTPException(403, "Origem não autorizada.")
+    dono = usuario_do_request(request)
+    if not dono:
+        raise HTTPException(401, SEM_LOGIN)
     pool = await get_pool()
     async with pool.acquire() as conn:
         linha = await conn.fetchrow(
-            "SELECT status, ensina_casa FROM usuarios WHERE username = $1", sess.dono)
+            "SELECT status, ensina_casa FROM usuarios WHERE username = $1", dono)
     if not linha or linha["status"] != "ativo" or not linha["ensina_casa"]:
         raise HTTPException(403, "Sua conta não está liberada para ensinar casa nova. "
                                  "Fale com o Sharpen.")
-    return sess.dono
+    return dono
 
 
 @router.get("/ensino/status")
-async def ensino_status(token: str = ""):
+async def ensino_status(request: Request):
+    """`logado` separa "entre no site" de "conta não liberada": a extensão mostra um botão
+    para abrir o sharpen.bet só no primeiro caso."""
     try:
-        dono = await _dono_liberado(token)
+        dono = await _dono_liberado(request)
     except HTTPException as e:
-        return {"liberado": False, "motivo": e.detail}
-    return {"liberado": True, "dono": dono}
+        return {"liberado": False, "logado": e.status_code != 401, "motivo": e.detail}
+    return {"liberado": True, "logado": True, "dono": dono}
 
 
 # ── A IA guia ─────────────────────────────────────────────────────────────────
@@ -147,17 +173,16 @@ def tokens_do_uso(u) -> dict:
 
 
 class GuiaRequest(BaseModel):
-    token: str
     host: str = Field(max_length=200)
     esboco: list = Field(default_factory=list)
 
 
 @router.post("/ensino/guia")
-async def ensino_guia(body: GuiaRequest):
-    dono = await _dono_liberado(body.token)
+async def ensino_guia(body: GuiaRequest, request: Request):
+    dono = await _dono_liberado(request)
     texto = json.dumps(body.esboco, ensure_ascii=False)
     if len(texto) > TETO_ESBOCO:
-        raise HTTPException(413, "O esboço veio grande demais. Atualize o SharpenUp de ensino.")
+        raise HTTPException(413, "O esboço veio grande demais. Atualize o New Bookies.")
     if not body.esboco:
         return {"mensagem": "Ainda não gravei nada. Abra a página \"Minhas apostas\" da casa.",
                 "rota_historico": "", "pronto": False,
@@ -195,7 +220,6 @@ async def ensino_guia(body: GuiaRequest):
 # ── O pacote ──────────────────────────────────────────────────────────────────
 
 class EnviarRequest(BaseModel):
-    token: str
     host: str = Field(max_length=200)
     versao: str = Field(default="", max_length=40)
     pacote: dict
@@ -209,8 +233,8 @@ def texto_aviso(pid: int, dono: str, host: str, n: int, suspeitas: int) -> str:
 
 
 @router.post("/ensino/enviar")
-async def ensino_enviar(body: EnviarRequest):
-    dono = await _dono_liberado(body.token)
+async def ensino_enviar(body: EnviarRequest, request: Request):
+    dono = await _dono_liberado(request)
     capturas = body.pacote.get("capturas")
     if not isinstance(capturas, list) or not capturas:
         raise HTTPException(400, "Nada gravado ainda. Navegue pelas apostas e tente de novo.")

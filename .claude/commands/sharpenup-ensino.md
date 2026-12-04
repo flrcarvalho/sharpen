@@ -1,5 +1,5 @@
 ---
-description: Auditar um pacote de ensino de casa (o usuário gravou a página de apostas pelo SharpenUp Ensino) e decidir o próximo passo
+description: Auditar um pacote de ensino de casa (o usuário gravou a página de apostas pelo New Bookies [Sharpenup]) e decidir o próximo passo
 argument-hint: "<id do pacote> <caminho do .json baixado>  (ex.: 7 C:\Users\Fernando\Downloads\ensino-7-oddsturbo.com.json)"
 allowed-tools: Read, Grep, Glob, Bash(python:*), Bash(node:*)
 ---
