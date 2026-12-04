@@ -28,7 +28,9 @@ de produção.
 python tools/auditar_pacote_ensino.py "<caminho>"
 ```
 
-Saída em três blocos: dado pessoal que escapou, pista de plataforma, onde está o histórico.
+Saída em quatro blocos: dado pessoal que escapou, pista de plataforma, onde está o histórico e
+o **rascunho do recon** (paginação e cursor, a conta do dinheiro com retorno real ou potencial,
+candidatos a código, múltiplas). O rascunho responde quase todo o passo 3: confira, não refaça.
 **Exit 2 = vazou dado pessoal.** Pare e diga ao Feca o que vazou e em qual captura. O pacote
 some sozinho em 30 dias (`ensino_pacote.apagar_em`); se ele quiser apagar antes, é
 `DELETE FROM ensino_pacote WHERE id = <id>` com o aval dele, nunca por conta própria. E o

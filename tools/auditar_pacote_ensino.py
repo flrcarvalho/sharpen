@@ -14,6 +14,16 @@ O script não decide nada sozinho. Ele faz a parte mecânica, para a skill `/sha
      BetConstruct). É PISTA: casa espelho se confirma no `CASA_*.md` da família.
   3. **Onde está o histórico**: as listas de objetos com cara de bilhete, com os campos do 1º
      item e os valores DISTINTOS dos campos de estado (é por eles que se vê ganha/perdida/aberta).
+  4. **Rascunho do recon** (s473, o passo rumo à automação): o que nas duas primeiras casas
+     ensinadas (Velvetspin, Chute da Sorte) foi deduzido À MÃO sai daqui sozinho:
+       - paginação: chave de fim na resposta (`next`, `isLastPage`, `temMais`…) e CURSOR, quando
+         o valor de um parâmetro é o id do último item de outra resposta (`antes=19141557`);
+       - dinheiro: o trio de campos numéricos em que retorno = stake × odd no centavo, e em
+         quantos itens fecha (prova a escala: real ou centavo);
+       - código: campos de texto curto `[A-Z0-9]` únicos por item, e ids numéricos (o card
+         decide qual é o código; isto só lista os candidatos);
+       - múltipla: quantos itens têm mais de uma seleção nas listas internas.
+     É RASCUNHO para o `/sharpenup-ensino`: não decide nada, aponta onde olhar.
 
 Gate: `tests/test_auditar_pacote_ensino.py`.
 """
@@ -43,6 +53,9 @@ HEADER_SEGREDO = re.compile(r"^(authorization|cookie|set-cookie|x-[\w-]*(auth|to
 CHAVE_BILHETE = re.compile(r"stake|odd|amount|valor|status|state|result|ticket|bet|aposta|retorno|"
                            r"payout|win|ganho|selec|leg|perna", re.I)
 CHAVE_ESTADO = re.compile(r"status|state|result|resultado|situa", re.I)
+CHAVE_FIM = re.compile(r"^(next|nextCursor|cursor|isLastPage|lastPage|temMais|hasMore|hasNext|"
+                       r"total|totalCount|count|pages|totalPages|pagina|page|pageNumber)$", re.I)
+CODIGO_TEXTO = re.compile(r"^[A-Z0-9]{6,14}$")
 
 
 def _textos(v, caminho="$"):
@@ -119,6 +132,115 @@ def historicos(pacote: dict) -> list[dict]:
     return sorted(saida, key=lambda h: (-h["pontos"], -h["itens"]))
 
 
+def _num(v):
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str) and re.fullmatch(r"-?\d+(\.\d+)?", v.strip()):
+        return float(v)
+    return None
+
+
+def paginacao(pacote: dict, rota: str) -> dict:
+    """Chaves de fim nas respostas da rota e o parâmetro que é CURSOR (o valor dele é o id do
+    último item de outra resposta da mesma rota)."""
+    caps = [c for c in pacote.get("capturas", []) if c.get("path") == rota and isinstance(c.get("resposta"), dict)]
+    fim = sorted({k for c in caps for k in c["resposta"] if CHAVE_FIM.match(k)})
+    ultimos = set()
+    for c in caps:
+        for _, lista in _listas(c["resposta"]):
+            it = lista[-1]
+            for k in ("id", "Id", "ID", "betId", "uuid"):
+                if it.get(k) is not None:
+                    ultimos.add(str(it[k]))
+            break
+    cursor = sorted({k for c in caps for k, v in (c.get("params") or {}).items() if str(v) in ultimos})
+    params = sorted({k for c in caps for k in (c.get("params") or {})})
+    return {"fim": fim, "cursor": cursor, "params": params}
+
+
+def dinheiro(lista: list) -> list[tuple]:
+    """(stake, retorno, odd, n, tipo) dos trios de campos numéricos do 1º nível em que retorno =
+    stake × odd no centavo, do que fecha em mais itens para o que fecha em menos.
+
+    Quatro cortes, todos nascidos dos dois primeiros pacotes: a ODD tem de ter algum valor com
+    decimal (contagem inteira, como `linesCount × selectionsCount`, fecha a conta e não é
+    dinheiro); campo que vale 1 em todo item fica fora (é a identidade da multiplicação);
+    stake × odd e odd × stake são o mesmo trio; e o retorno é `real` quando zera ou
+    falta em algum item (perdida, aberta) e `potencial` quando fecha em TODOS (a casa o calcula
+    na colocação, então ele não prova o que foi pago). O real vem primeiro."""
+    campos = sorted({k for it in lista for k, v in it.items() if _num(v) is not None})
+    # Campo que vale 1 em todo item (`linesCount` numa simples) multiplica qualquer conta.
+    campos = [k for k in campos if any(_num(it.get(k)) not in (None, 1.0) for it in lista)]
+    decimais = {k for k in campos if any((_num(it.get(k)) or 0) % 1 for it in lista)}
+    achados, vistos = [], set()
+    for s in campos:
+        for r in campos:
+            for o in sorted(decimais):
+                if len({s, r, o}) < 3 or (r, frozenset((s, o))) in vistos:
+                    continue
+                n = 0
+                for it in lista:
+                    vs, vr, vo = _num(it.get(s)), _num(it.get(r)), _num(it.get(o))
+                    if vs and vr and vo and vo > 1 and vs > 0 and abs(vr - vs * vo) <= 0.011:
+                        n += 1
+                if n:
+                    vistos.add((r, frozenset((s, o))))
+                    real = any(not _num(it.get(r)) for it in lista)
+                    achados.append((s, r, o, n, "real" if real else "potencial"))
+    return sorted(achados, key=lambda a: (a[4] != "real", -a[3]))
+
+
+def codigos(lista: list) -> dict:
+    """Candidatos a código: texto curto [A-Z0-9] e id numérico, únicos e presentes em todo item."""
+    texto, numero = [], []
+    for k in sorted({k for it in lista for k in it}):
+        vals = [it.get(k) for it in lista]
+        if any(v is None for v in vals) or len(set(map(str, vals))) != len(vals):
+            continue
+        if all(isinstance(v, str) and CODIGO_TEXTO.match(v) and not v.isdigit() for v in vals):
+            texto.append(f"{k} (ex. {vals[0]})")
+        elif all(isinstance(v, int) and not isinstance(v, bool) for v in vals) or \
+                all(isinstance(v, str) and v.isdigit() for v in vals):
+            numero.append(f"{k} (ex. {vals[0]})")
+    return {"texto": texto, "numero": numero}
+
+
+def multiplas(lista: list) -> int:
+    """Itens com alguma lista interna de objetos com mais de um elemento (seleções/pernas/grupos)."""
+    def tem(v):
+        if isinstance(v, list):
+            if len(v) > 1 and all(isinstance(x, dict) for x in v):
+                return True
+            return any(tem(x) for x in v)
+        if isinstance(v, dict):
+            return any(tem(x) for x in v.values())
+        return False
+    return sum(1 for it in lista if any(tem(v) for v in it.values()))
+
+
+def rascunho(pacote: dict) -> dict | None:
+    """O recon que a skill escrevia à mão, sobre a lista de histórico mais provável."""
+    hs = historicos(pacote)
+    if not hs:
+        return None
+    h = hs[0]
+    itens = {}
+    for c in pacote.get("capturas", []):
+        if c.get("path") != h["rota"] or not isinstance(c.get("resposta"), (dict, list)):
+            continue
+        for caminho, lista in _listas(c["resposta"]):
+            if caminho == h["onde"]:
+                for it in lista:
+                    chave = json.dumps(it, sort_keys=True, ensure_ascii=False)
+                    itens[chave] = it
+    lista = list(itens.values())
+    return {"rota": h["rota"], "metodo": h["metodo"], "itens": len(lista),
+            "paginacao": paginacao(pacote, h["rota"]), "dinheiro": dinheiro(lista)[:3],
+            "codigos": codigos(lista), "multiplas": multiplas(lista)}
+
+
 def relatorio(pacote: dict) -> tuple[str, int]:
     meta = pacote.get("meta") or {}
     linhas = [f"# Pacote de ensino: {meta.get('host', '?')}",
@@ -139,6 +261,24 @@ def relatorio(pacote: dict) -> tuple[str, int]:
         linhas.append(f"  campos: {', '.join(h['campos'])}")
         for k, vals in h["estados"].items():
             linhas.append(f"  {k}: {vals}")
+    r = rascunho(pacote)
+    linhas += ["", "## 4. Rascunho do recon (automático, confira)"]
+    if not r:
+        linhas.append("- sem histórico, sem rascunho.")
+    else:
+        pg = r["paginacao"]
+        linhas.append(f"- lista: {r['metodo']} {r['rota']} · {r['itens']} bilhete(s) distintos na gravação")
+        linhas.append(f"- paginação: fim por {pg['fim'] or 'nenhuma chave conhecida'}; "
+                      f"cursor {pg['cursor'] or 'não visto'}; parâmetros {pg['params']}")
+        if r["dinheiro"]:
+            for s_, r_, o_, n, tipo in r["dinheiro"]:
+                linhas.append(f"- dinheiro: {r_} = {s_} × {o_} fecha em {n} item(ns) (retorno {tipo})")
+        else:
+            linhas.append("- dinheiro: nenhum trio fecha retorno = stake × odd (sem ganha na amostra, "
+                          "dinheiro em centavo ou em texto: confira à mão)")
+        cd = r["codigos"]
+        linhas.append(f"- código (o card decide): texto {cd['texto'] or '-'}; numérico {cd['numero'] or '-'}")
+        linhas.append(f"- múltipla: {r['multiplas']} item(ns) com mais de uma seleção")
     return "\n".join(linhas), (2 if vaz else 0)
 
 

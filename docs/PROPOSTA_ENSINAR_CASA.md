@@ -177,3 +177,32 @@ responde depois do `init_db`.
 
 VERSÃO: 2026
 ATUALIZADO: 2026-12-02 (proposta inicial, conversa com o Feca)
+
+## 11. Rumo à automação total (decisão do Feca, 04/12/2026)
+
+> *"A ideia é a cada nova bookie aprender e se preparar pra uma full automatização futura."*
+
+Cada casa ensinada deixa duas coisas: a casa no ar e **um passo a menos de trabalho manual** na
+próxima. A régua é o que a sessão ainda deduz à mão a partir do pacote.
+
+| # | Casa (pacote) | Tipo | O que foi manual | O que virou automático |
+|---|---|---|---|---|
+| 1 | Velvetspin (#1, Gabriel) | espelho Altenar | reconhecer a família pelo gateway | pista de plataforma no auditor (já existia) |
+| 2 | Chute da Sorte (#2, Gabriel) | plataforma própria, REST + cursor | paginação, conta do dinheiro, candidatos a código, múltipla | **rascunho do recon** no `tools/auditar_pacote_ensino.py` (§4 da saída, 6 mutações) |
+
+**Os próximos degraus**, na ordem em que o trabalho manual aparece:
+
+1. **Código no card.** O pacote não mostra a TELA, então o código do card é sempre pergunta ao
+   usuário. Próximo: o New Bookies pede, no fim da gravação, para abrir um bilhete, e grava o
+   texto visível do card junto (sem print); o auditor casa o candidato a código com o texto.
+2. **Espelho registrado sozinho.** Família conhecida (Altenar, BetBy, BetConstruct, Kambi) custa
+   só registro: os 12 pontos são mecânicos e já têm molde (`42a24c4`, `7f0cce3`). Próximo: um
+   script que gera o diff do registro a partir do host e da grafia da base.
+3. **Inject genérico REST + cursor/página.** A Chute da Sorte é o 1º caso de lista REST no
+   mesmo domínio, só cookie, com cursor. Com mais um ou dois iguais, o inject vira configuração
+   (rota, parâmetro de cursor, chave de fim, campo de código) lida como DADO, que é a F2.
+4. **Adaptador da Ficha a partir da conta do dinheiro.** O rascunho já acha `retorno = stake ×
+   odd`; com o de-para de status e as datas, o adaptador simples sai de um molde.
+
+**O que não se automatiza:** a decisão de pôr no ar (ok do Feca) e a 1ª captura real conferida
+contra a tela. É ela que prova a casa; o resto é preparação.
