@@ -1640,7 +1640,7 @@ seleção e dos times também, não só da pessoa); para espelho não pesa, para
 o texto do mercado da amostra. **Falta, do Feca:** decidir D4. **Falta medir:** a orientação da
 IA numa gravação em que ela seja usada.
 
-### 3.24 VelvetSpin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **Espelho Altenar, espera o ok para `/sharpenup-casa`**
+### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
 Veio pelo New Bookies (3.23). Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou; o
 histórico é o `POST /api/WidgetReports/widgetExpandedBetHistory` do gateway
@@ -1651,6 +1651,12 @@ da marca, como o `24games1` da 99play), paginado por `pageNumber`/`pageSize` com
 molde é o commit `42a24c4` (99play, 12ª Altenar). A amostra só tem 3 apostas ABERTAS (2 triplas e
 1 dupla, `status 0`): basta para o espelho, cujo adaptador já cobre ganha/perdida. A validação é
 a 1ª captura real do Gabriel. Pacote some em 30 dias (`ensino_pacote.apagar_em`).
+**Registrada no SharpenUp 0.8.1 (s473, 04/12)**, grafia da base `Velvetspin`, versão mínima 0.8.1,
+em `CASAS_COM_FICHA` e em `PRINT_LIBERADO` (como 99play e Oddsturbo). **Falta:** (a) a 1ª captura
+do Gabriel, com ganha e perdida lidas na tela; (b) `_casaConectavel('Velvetspin')` provado em
+produção; (c) sair do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_VELVETSPIN §14`).
+Achado de passagem: o aviso "sem entrada no mapa de autodiagnóstico" do `audit_sharpenup` sai para
+TODA casa: ele procura `const diag = {` e o `content.js` monta o mapa no `_diagRodada()`.
 
 ## 4. Dívida técnica medida
 

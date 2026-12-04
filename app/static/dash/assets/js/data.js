@@ -77,6 +77,7 @@ const CASA_ICONS={
   'Epicbet':'https://www.google.com/s2/favicons?sz=128&domain=epicbet.com',   // s462
   'Vem com Sorte':'https://www.google.com/s2/favicons?sz=128&domain=vemcomsorte.com',   // s467
   '99play':'https://www.google.com/s2/favicons?sz=128&domain=99play.io',
+  'Velvetspin':'https://www.google.com/s2/favicons?sz=128&domain=velvetspin.io',   // s473, veio pelo ensino
   'Faz1bet':'https://www.google.com/s2/favicons?sz=128&domain=faz1.bet.br',
   'MyStake':'https://www.google.com/s2/favicons?sz=128&domain=mystake.bet',
   'Jack':'https://www.google.com/s2/favicons?sz=128&domain=jack.com',
@@ -210,6 +211,7 @@ const HOUSE_DOMAIN={
   'Epicbet':'epicbet.com',       // s462, domínio medido no recon
   'Vem com Sorte':'vemcomsorte.com',   // s467, domínio medido no recon
   '99play':'99play.io',
+  'Velvetspin':'velvetspin.io',   // s473, domínio da gravação de ensino
   'Faz1bet':'faz1.bet.br',   // grafia unificada no banco (s284); a s204 elegera 'Faz1Bet',
                              // mas imports posteriores viraram a maioria e a marca escreve minúsculo
   'MyStake':'mystake.bet',     // 4ª casa BetConstruct (s392)

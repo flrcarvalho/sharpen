@@ -1670,7 +1670,7 @@
                casa === "betpix365" || casa === "estrelabet" || casa === "betrebels" ||
                casa === "betmartini" || casa === "vavada" ||
                casa === "kikobet" || casa === "tornadobet" || casa === "sportaza" ||
-               casa === "99play") {
+               casa === "99play" || casa === "velvetspin") {
       // Passivo + replay paginado (vb_inject). A lista NÃO carrega sozinha (a tela tem
       // "Mostrar mais apostas") e vem de 10 em 10 — o inject pagina por `pageNumber` nas duas
       // abas até `isLastPage`. SEM fallback de texto: os cards da VaideBet ficam colados num
@@ -1722,6 +1722,9 @@
       // A 99play (s472) é a 12ª: SDK na própria página `99play.io/sports`, `integration=24games1`
       // (da plataforma, não da marca). Entrou SEM conta: não se sabe se a tela dispara o
       // expandido ou só o compacto; o inject cobre os dois (`casos/99play.mjs`).
+      //
+      // A Velvetspin (s473) é a 13ª e a 1ª que veio pelo ENSINO (New Bookies, pacote #1):
+      // `integration=apuesterapido4`, e a tela dela dispara o EXPANDIDO (`casos/velvetspin.mjs`).
       blocos = await roboVBPassive(ctx);
     } else if (casa === "sportingbet" || casa === "betboo") {
       // Passivo + replay paginado (spb_inject, motor bwin/Entain — o primeiro deste motor
@@ -2070,6 +2073,11 @@
                         : "" },
         // Sportaza: 11ª casa Altenar (s434), mesmo inject/contadores.
         sportaza:   { nome: "Sportaza",   hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
+                      extra: vbRespostas === 0
+                        ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
+                        : "" },
+        // Velvetspin: 13ª casa Altenar (s473), mesmo inject/contadores.
+        "velvetspin": { nome: "Velvetspin", hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
                       extra: vbRespostas === 0
                         ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
                         : "" },

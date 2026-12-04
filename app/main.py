@@ -412,6 +412,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # (1 conta do Jaao26, BRL), `bilhetes` (22: 10 de print do Jaao26 e 12 do bot sohprops),
     # `casas_meta`, `correcoes` e `uso_tokens`, medido em 02/12/2026. Minúscula, como a marca.
     "99PLAY":         "99play",
+    # 13ª casa Altenar (s473), a 1ª que veio pelo ENSINO (pacote #1, Gabriel). Grafia da BASE:
+    # `Velvetspin` em `parceiros` e `casas_meta` (1 linha cada, 04/12/2026); nenhum bilhete.
+    "VELVETSPIN":     "Velvetspin",
     "JOGODEOURO":     "Jogo de Ouro",
     "JONBET":         "Jonbet",
     "KINGPANDA":      "KingPanda",
@@ -1458,6 +1461,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # 99play (s472) — 12ª casa Altenar. Numérico de 10 dígitos (os 10 bilhetes de print do
     # Jaao26 já gravados têm esse formato, `5568493385`).
     "99PLAY",
+    # Velvetspin (s473) — 13ª casa Altenar. Numérico de 10 dígitos (`5735682361`, pacote de ensino #1).
+    "VELVETSPIN",
     "PITACO",
     "NOVIBET",
     "SPORTINGBET",
@@ -3509,7 +3514,9 @@ def _versao_tupla(v: str) -> tuple:
 #   · VEMCOMSORTE 0.7.93 — idem: antes não há inject nem ramo da casa.
 # `EXT_VERSAO_MINIMA` (env) vale para todas as casas, para o dia em que o contrato geral mudar.
 _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPICBET": "0.7.91", "VEMCOMSORTE": "0.7.93",
-                           "ODDSTURBO": "0.8.0"}
+                           "ODDSTURBO": "0.8.0",
+                           # VELVETSPIN 0.8.1 (s473): antes não há host no manifest nem ramo da casa.
+                           "VELVETSPIN": "0.8.1"}
 
 
 def _versao_minima(casa_key: str) -> str:
