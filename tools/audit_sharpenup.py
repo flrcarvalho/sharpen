@@ -201,6 +201,8 @@ CODIGO_EXEMPLO: dict[str, str] = {
     "GIROCERTO":  "ZHUUMZ423Z",
     # Oddsturbo (s473): a múltipla ganha do recon de 02/12/2026 (R$ 150, pagou R$ 1.525,97).
     "ODDSTURBO":  "JLV7SD36",
+    # Chute da Sorte (s473): a simples ganha da gravação de ensino #2 (R$ 310 @ 2,81, pagou 871,10).
+    "CHUTEDASORTE": "V5A8NSCQ",
     # Epicbet (s462): a ganha de 20/11/2026 (40 USDT @7,14, payout 285,6), conta do recon.
     # `sequence` (o "ID" do card), nunca o `bet.id` (39939822).
     "EPICBET":    "11",

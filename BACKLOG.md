@@ -1660,7 +1660,7 @@ produção; (c) sair do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_V
 Achado de passagem: o aviso "sem entrada no mapa de autodiagnóstico" do `audit_sharpenup` sai para
 TODA casa: ele procura `const diag = {` e o `content.js` monta o mapa no `_diagRodada()`.
 
-### 3.25 Chute da Sorte (`br-chutedasorte.com`), ensinada pelo Gabriel em 04/12/2026 (pacote #2). **Plataforma própria; plano pronto, espera o ok e 2 respostas do Gabriel**
+### 3.25 Chute da Sorte (`br-chutedasorte.com`), ensinada pelo Gabriel em 04/12/2026 (pacote #2). **No SharpenUp 0.8.2, falta a 1ª captura real**
 
 Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (o `/api/conta` veio com nome, CPF,
 e-mail e telefone redigidos). Grafia da base `Chute da Sorte` (1 conta em `parceiros` e
@@ -1672,8 +1672,14 @@ em 2 páginas de 10). Filtros da tela: `abertos`, `ganhou`, `perdeu`, `cashout`,
 caracteres; `result` `open`/`won`/`lost`; `stake`, `payout`, `payoutPotential` em REAIS com
 decimal (310 × 2,81 = 871,1); odd `priceFinal` (há `pricePre`); `groups[].legs[]` com `market`,
 `label`, `result`; data do evento em `groups[].startsAt`; `turbo`, `freeBet`, `bonusStake`,
-`earlyPayout` e `cashoutValue` existem e vieram nulos. **Falta:** múltipla (só `kind: simples` na
-amostra) e qual código o card mostra (`id` ou `code`).
+`earlyPayout` e `cashoutValue` existem e vieram nulos. A conta só tem simples (Gabriel, 04/12).
+**Implementada no SharpenUp 0.8.2 (s473, 04/12)**: `cds_inject.js` (busca a frio só com o cookie,
+cursor `antes=` até `next: null`), `formatTicketCDS`/`roboCDSPassive`, adaptador `cds` da Ficha
+(12 crus reais aceitos, 10 mutações detectadas), harness `casos/chutedasorte.mjs` com as 3
+respostas reais (7 mutações, 6 detectadas, a 7ª inócua), versão mínima 0.8.2, `CASAS_COM_FICHA` e
+`PRINT_LIBERADO`. **Falta:** (a) a 1ª captura do Gabriel, conferindo no card que o código é o
+`code` (assumido, como a Oddsturbo); (b) `_casaConectavel('Chute da Sorte')` em produção; (c) sair
+do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_CHUTEDASORTE §14`).
 
 ## 4. Dívida técnica medida
 

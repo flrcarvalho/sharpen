@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SharpenUp",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "A perninha do Sharpen: captura seus bilhetes na casa e sobe pro painel do sharpen.bet via pareamento por código.",
   "action": {
     "default_popup": "popup.html",
@@ -316,6 +316,12 @@
     {
       "matches": ["*://*.oddsturbo.com/*", "*://oddsturbo.com/*"],
       "js": ["ot_inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.br-chutedasorte.com/*", "*://br-chutedasorte.com/*"],
+      "js": ["cds_inject.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },

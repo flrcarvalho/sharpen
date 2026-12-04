@@ -41,6 +41,7 @@ FIX = Path(__file__).resolve().parent.parent / "extensor" / "harness" / "fixture
 # Família → fixtures da bancada. Adaptador novo entra aqui junto (test_todo_adaptador_tem_fixture).
 FIXTURES_POR_FAMILIA = {
     "cb": ["cloudbet.recon.json"],
+    "cds": ["chutedasorte.todos.json", "chutedasorte.todos-antes.json"],
     "cw": ["copawin.my-bets.json"],
     "gc": ["girocerto.bets.json", "girocerto.multiplas.json"],
     "ot": ["oddsturbo.aberto.json", "oddsturbo.resolvidas.json"],

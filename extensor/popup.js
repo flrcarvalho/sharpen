@@ -126,6 +126,8 @@ const CASA_HOSTS = {
   "GiroCerto":   ["girocerto.fun"],
   // Oddsturbo (s473): plataforma própria, API `…/apostas?aba=` no MESMO domínio da aba.
   "Oddsturbo":   ["oddsturbo.com"],
+  // Chute da Sorte (s473, veio pelo ensino): plataforma própria, API `/api/my-slips` no MESMO domínio.
+  "Chute da Sorte": ["br-chutedasorte.com"],
   // Epicbet (s462): plataforma própria, API tRPC `/s/sport-bet/...` no MESMO domínio da aba.
   "Epicbet":     ["epicbet.com"],
   // Vem com Sorte (s467): plataforma própria, API `/api/bettor/bet:history` no MESMO domínio da aba.
@@ -495,6 +497,8 @@ async function capturar() {
                 : casa === "GiroCerto" ? "gc_inject.js"
                 // Oddsturbo: plataforma própria (s473). `ot_`, das letras da marca.
                 : casa === "Oddsturbo" ? "ot_inject.js"
+                // Chute da Sorte: plataforma própria (s473). `cds_`, das iniciais da marca.
+                : casa === "Chute da Sorte" ? "cds_inject.js"
                 // Epicbet: plataforma própria, tRPC (s462). `eb_`, das letras da marca.
                 : casa === "Epicbet" ? "eb_inject.js"
                 // Vem com Sorte: plataforma própria (s467). `vcs_`, das iniciais da marca.

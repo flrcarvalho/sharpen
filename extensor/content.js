@@ -529,6 +529,32 @@
     }
   });
 
+  // Bilhetes da CHUTE DA SORTE capturados pelo cds_inject.js (mundo MAIN) — `GET /api/my-slips`,
+  // plataforma PRÓPRIA (s473, a 2ª casa que veio pelo ensino). O inject busca a frio, só com o
+  // cookie, a lista `filtro=todos` até `next: null`. `cdsById` guarda 1 bilhete por `code`; a
+  // versão LIQUIDADA vence a aberta.
+  const cdsById = new Map();         // code → bilhete
+  let cdsFimReal = false;
+  let cdsHookVivo = false, cdsRespostas = 0, cdsSemLogin = false;
+  const _ABERTA_CDS = new Set(["open"]);
+  window.addEventListener("message", (ev) => {
+    const d = ev.data;
+    if (d && d.__sharpenupCDSData) {
+      if (d.hook) cdsHookVivo = true;
+      if (typeof d.respostas === "number") cdsRespostas = d.respostas;
+      cdsSemLogin = !!d.semLogin;
+      if (Array.isArray(d.bilhetes)) {
+        const aberta = (b) => _ABERTA_CDS.has(b.status);
+        for (const b of d.bilhetes) {
+          if (!b || !b.id) continue;
+          const ex = cdsById.get(b.id);
+          if (!ex || aberta(ex) || !aberta(b)) cdsById.set(b.id, b);
+        }
+      }
+      if (d.fim) cdsFimReal = true;
+    }
+  });
+
   // Bilhetes da EPICBET capturados pelo eb_inject.js (mundo MAIN) — API tRPC
   // `ticket.listWithMatchInfo`, plataforma PRÓPRIA (s462). O painel pede 3 por página; o inject
   // pede `pending` e `settled` de 25 em 25 só com o cookie, até o `count`. `ebById` guarda 1
@@ -1813,6 +1839,11 @@
       // SEM fallback de texto: o card da aberta estampa um potencial que não muda com perna
       // meia ou devolvida, e a IA leria o potencial como dinheiro.
       blocos = await roboOTPassive(ctx);
+    } else if (casa === "chutedasorte") {
+      // Busca ativa (cds_inject, plataforma PRÓPRIA — s473, veio pelo ensino). O inject pede
+      // `GET /api/my-slips?filtro=todos` só com o cookie e anda pelo cursor `antes=` até
+      // `next: null`. SEM fallback de texto: a casa entrou sem leitura de card.
+      blocos = await roboCDSPassive(ctx);
     } else if (casa === "epicbet") {
       // Busca ativa (eb_inject, plataforma PRÓPRIA, tRPC — s462). O painel "My Bets" pede 3 por
       // página e anda por botões: o inject pede `pending` e `settled` de 25 em 25 só com o
@@ -2108,6 +2139,9 @@
                       extra: gcRespostas === 0 ? " · faça login em girocerto.fun, abra Minhas apostas e rode de novo" : "" },
         // Oddsturbo (s473): o inject só pede a lista depois de VER a tela pedi-la (`semUrl`
         // até lá). Zero respostas com a URL aprendida = sessão caída.
+        chutedasorte: { nome: "Chute da Sorte", hook: cdsHookVivo, resp: cdsRespostas, vistos: cdsById.size,
+                      extra: cdsSemLogin ? " · faça login em br-chutedasorte.com e rode de novo"
+                           : (cdsRespostas === 0 ? " · abra br-chutedasorte.com logado e rode de novo" : "") },
         oddsturbo:  { nome: "Oddsturbo",  hook: otHookVivo, resp: otRespostas, vistos: otById.size,
                       extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em oddsturbo.com e rode de novo"
                            : (otRespostas === 0 ? " · faça login em oddsturbo.com, abra Minhas apostas e rode de novo" : "") },
@@ -5914,6 +5948,134 @@
     console.log("[SharpenUp] Oddsturbo: " + blocos.length + " bilhete(s) · otById=" + otById.size +
                 " · hook=" + otHookVivo + " · respostas=" + otRespostas + " · semUrl=" + otSemUrl +
                 " · fimReal=" + otFimReal);
+    return blocos;
+  }
+
+  // ── Chute da Sorte (plataforma própria, `br-chutedasorte.com` — s473) ─────────────
+  // Formata 1 bilhete de `GET /api/my-slips` (normalizado pelo cds_inject) no bloco que a IA lê.
+  // Leituras da gravação de ensino #2 (04/12/2026, conta do Gabriel: 12 SIMPLES de futebol,
+  // 2 abertas, 5 ganhas, 5 perdidas). NÃO HÁ leitura de card: o valor esperado sai do dinheiro.
+  //   • dinheiro em REAL, número com decimal: `stake`, `payout` (o que voltou: 0 na perdida,
+  //     null na aberta) e `payoutPotential` (o da colocação). Nas 5 ganhas `payout` = stake ×
+  //     `priceFinal` no centavo (310 × 2,81 = 871,10).
+  //   • `priceFinal` = `pricePre` em todas; a odd gravada é a `priceFinal`.
+  //   • datas em ISO UTC; aqui saem em São Paulo pelo `_dhJB`. O evento é `groups[].startsAt`.
+  // O que NÃO se decide aqui: status desconhecido sobe cru, "a conferir", com a rede do dinheiro
+  // (retorno = stake ⇒ V). Sem amostra (a conferir): múltipla, turbo, freebet, bônus de stake,
+  // cashout, encerrada, boost e pagamento antecipado.
+  const _abertaCDS = (b) => _ABERTA_CDS.has(b.status);
+  const _PERNA_CDS = { won: "ganha", lost: "perdida", open: "em aberto", "": "sem resultado" };
+
+  function _dataEventoCDS(b) {
+    let max = null;
+    for (const s of (b.sels || [])) {
+      if (s.inicio != null && isFinite(s.inicio) && (max == null || s.inicio > max)) max = s.inicio;
+    }
+    return max;
+  }
+
+  function _semAmostraCDS(b) {
+    const out = [];
+    if ((b.sels || []).length !== 1) out.push("múltipla");
+    if (b.turbo) out.push("turbo");
+    if (b.freebet) out.push("freebet");
+    if (b.stakeBonus > 0) out.push("bônus de stake");
+    if (b.cashout > 0) out.push("cashout");
+    if (b.encerrada) out.push("encerrada (" + b.encerrada + ")");
+    if ((b.sels || []).some((s) => s.boost)) out.push("boost");
+    if ((b.sels || []).some((s) => s.antecipado)) out.push("pagamento antecipado");
+    return out;
+  }
+
+  function _resultadoCDS(b) {
+    const cru = "result \"" + b.status + "\"";
+    if (_abertaCDS(b)) return "em aberto (aguardando resultado — NÃO liquidar; sem resultado)";
+    const st = b.stake, pay = b.retorno;
+    const sem = _semAmostraCDS(b);
+    if (sem.length) return cru + " com " + sem.join(", ") + ", sem amostra medida desta casa (a conferir — não liquidar automaticamente)";
+    if (pay == null || !(st > 0)) return cru + " sem stake ou retorno (a conferir — não liquidar automaticamente)";
+    if (pay === 0) return b.status === "lost" ? "Perdeu → L" : "retorno zero com " + cru + " (a conferir — não liquidar automaticamente)";
+    // Rede do dinheiro (CLAUDE.md): liquidada com retorno = stake é V, qualquer que seja o rótulo.
+    if (Math.abs(pay - st) < 0.005) return "Devolvida (retorno = stake, " + cru + ") → V";
+    if (b.status === "won" && b.odd > 1 && Math.abs(pay - st * b.odd) <= 0.01) return "Ganhou → W (retorno R$ " + _brl(pay) + ")";
+    return "Retorno R$ " + _brl(pay) + " com " + cru + " (não fecha stake × odd: cashout, boost ou status não medido; a conferir — não liquidar automaticamente)";
+  }
+
+  function formatTicketCDS(b) {
+    const L = [];
+    L.push("[Código: " + b.id + "]");
+    const dev = _dhJB(_dataEventoCDS(b));
+    if (dev) L.push("Data (evento mais recente): " + dev);
+    const dh = _dhJB(b.ts);
+    if (dh) L.push("Data (colocação): " + dh);
+    L.push("Stake: " + _brl(b.stake));
+    L.push("Status: " + _resultadoCDS(b));
+    L.push("Status (API): result " + (b.status || "?") + " · status " + (b.situacao || "?") + " · kind " + (b.tipo || "?") +
+           (b.numero ? " · id interno " + b.numero : ""));
+    if (b.odd != null) L.push("Odd: " + _odd(b.odd));
+    const n = (b.sels || []).length;
+    L.push("Tipo: " + (n === 1 ? "Simples" : n >= 2 ? "Múltipla (" + n + " seleções)" : "kind \"" + b.tipo + "\""));
+    if (_abertaCDS(b) && b.potencial > 0) L.push("Retorno potencial: R$ " + _brl(b.potencial));
+    L.push("Seleções:");
+    for (const s of (b.sels || [])) {
+      const bits = [];
+      if (s.mercado) bits.push(s.mercado + ":");
+      bits.push(s.label || "");
+      bits.push("[perna " + (_PERNA_CDS[s.status] || "status " + s.status) + "]");
+      L.push("- " + bits.join(" ").trim());
+      const ctx2 = [];
+      if (s.jogo) ctx2.push("Jogo: " + s.jogo);
+      if (s.esporte) ctx2.push("Esporte: " + s.esporte);
+      if (s.inicio) ctx2.push("Início: " + _dhJB(s.inicio));
+      if (s.aoVivo) ctx2.push("ao vivo");
+      if (ctx2.length) L.push("    " + ctx2.join(" · "));
+      if (s.odd != null && n > 1) L.push("    Odd da seleção: " + _odd(s.odd));
+    }
+    return L.join("\n");
+  }
+
+  async function roboCDSPassive(ctx) {
+    const blocos = [], usados = new Set();
+    let travado = false;
+
+    const processar = () => {
+      const todos = Array.from(cdsById.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      for (const b of todos) {
+        const cod = String(b.id || "").toUpperCase();
+        if (!cod || usados.has(cod)) continue;
+        if (ctx.stopId && cod === ctx.stopId) { travado = true; return; }
+        usados.add(cod);
+        // Janela de dias corta só as LIQUIDADAS (pela colocação); aberta nunca.
+        const dt = (b.ts != null && isFinite(b.ts)) ? b.ts * 1000 : NaN;
+        const passou = !_abertaCDS(b) && !isNaN(dt) && dt < ctx.cutoff && dt > ctx.pisoSanidade;
+        blocos.push(formatTicketCDS(b));
+        ctx.painel.contador.textContent = blocos.length + " bilhete" + (blocos.length === 1 ? "" : "s");
+        if (passou) { travado = true; return; }
+      }
+    };
+
+    // Rodada nova começa do zero (lição da s393, DEX Sport): o inject zera o lado dele no
+    // mesmo pedido e busca de novo.
+    cdsById.clear();
+    cdsFimReal = false;
+    try { window.postMessage({ __sharpenupCDSReq: true }, "*"); } catch (e) {}
+    await sleep(400);
+    processar();
+
+    let voltas = 0, ultTotal = -1, ultCresceu = Date.now();
+    while (!ctx.parar() && !travado && !cdsFimReal && voltas < 600) {
+      voltas++;
+      await sleep(500);
+      processar();
+      if (travado) break;
+      if (cdsById.size > ultTotal) { ultTotal = cdsById.size; ultCresceu = Date.now(); }
+      else if (Date.now() - ultCresceu > 15000) break;
+    }
+    await sleep(400);
+    processar();
+    console.log("[SharpenUp] Chute da Sorte: " + blocos.length + " bilhete(s) · cdsById=" + cdsById.size +
+                " · hook=" + cdsHookVivo + " · respostas=" + cdsRespostas + " · semLogin=" + cdsSemLogin +
+                " · fimReal=" + cdsFimReal);
     return blocos;
   }
 

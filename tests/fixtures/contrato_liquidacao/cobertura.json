@@ -37,11 +37,6 @@
   "W",
   "aberta"
  ],
- "velvetspin": [
-  "L",
-  "W",
-  "aberta"
- ],
  "BETBOO": [
   "L",
   "W",
@@ -370,6 +365,13 @@
   "a_conferir",
   "aberta"
  ],
+ "chutedasorte": [
+  "L",
+  "V",
+  "W",
+  "a_conferir",
+  "aberta"
+ ],
  "cloudbet": [
   "L",
   "V",
@@ -377,5 +379,10 @@
   "a_conferir",
   "aberta",
   "cashout"
+ ],
+ "velvetspin": [
+  "L",
+  "W",
+  "aberta"
  ]
 }
