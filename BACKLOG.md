@@ -1621,7 +1621,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 1º pacote em 04/12 (VelvetSpin, 3.24)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 2 pacotes em 04/12 (3.24 e 3.25)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1638,7 +1638,9 @@ suficiente para REGISTRO; a IA guia **não foi chamada** (US$ 0,00 em `uso_token
 `caminho='ensino'`), ele enviou direto. Achado: o gravador apaga todo campo `name` (nome da
 seleção e dos times também, não só da pessoa); para espelho não pesa, para plataforma nova tira
 o texto do mercado da amostra. **Falta, do Feca:** decidir D4. **Falta medir:** a orientação da
-IA numa gravação em que ela seja usada.
+IA numa gravação em que ela seja usada. Pacote #2 (Chute da Sorte, Gabriel, 13 respostas):
+plataforma própria, amostra com aberta, ganha e perdida mas sem múltipla; a IA guia de novo **não
+foi chamada** (US$ 0,00).
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1657,6 +1659,21 @@ do Gabriel, com ganha e perdida lidas na tela; (b) `_casaConectavel('Velvetspin'
 produção; (c) sair do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_VELVETSPIN §14`).
 Achado de passagem: o aviso "sem entrada no mapa de autodiagnóstico" do `audit_sharpenup` sai para
 TODA casa: ele procura `const diag = {` e o `content.js` monta o mapa no `_diagRodada()`.
+
+### 3.25 Chute da Sorte (`br-chutedasorte.com`), ensinada pelo Gabriel em 04/12/2026 (pacote #2). **Plataforma própria; plano pronto, espera o ok e 2 respostas do Gabriel**
+
+Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (o `/api/conta` veio com nome, CPF,
+e-mail e telefone redigidos). Grafia da base `Chute da Sorte` (1 conta em `parceiros` e
+`casas_meta`, nenhum bilhete): nome com espaço, então confira a chave de runtime do `content.js`
+(o caso da Jogo de Ouro, s256). Histórico: `GET /api/my-slips?filtro=todos` no próprio domínio,
+`{next, items}`, paginado por cursor `antes=<id do último>` até `next: null` (12 bilhetes da conta
+em 2 páginas de 10). Filtros da tela: `abertos`, `ganhou`, `perdeu`, `cashout`, `cancelado`,
+`devolvido` (os três últimos vazios na conta). Bilhete: `id` numérico (8 díg.) e `code` de 8
+caracteres; `result` `open`/`won`/`lost`; `stake`, `payout`, `payoutPotential` em REAIS com
+decimal (310 × 2,81 = 871,1); odd `priceFinal` (há `pricePre`); `groups[].legs[]` com `market`,
+`label`, `result`; data do evento em `groups[].startsAt`; `turbo`, `freeBet`, `bonusStake`,
+`earlyPayout` e `cashoutValue` existem e vieram nulos. **Falta:** múltipla (só `kind: simples` na
+amostra) e qual código o card mostra (`id` ou `code`).
 
 ## 4. Dívida técnica medida
 
