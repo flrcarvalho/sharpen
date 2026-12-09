@@ -1621,7 +1621,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 2 pacotes em 04/12 (3.24 e 3.25)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 3 pacotes (3.24, 3.25 e 3.26)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1640,7 +1640,10 @@ seleção e dos times também, não só da pessoa); para espelho não pesa, para
 o texto do mercado da amostra. **Falta, do Feca:** decidir D4. **Falta medir:** a orientação da
 IA numa gravação em que ela seja usada. Pacote #2 (Chute da Sorte, Gabriel, 13 respostas):
 plataforma própria, amostra com aberta, ganha e perdida mas sem múltipla; a IA guia de novo **não
-foi chamada** (US$ 0,00).
+foi chamada** (US$ 0,00). Pacote #3 (Superscore, Gabriel, 8 respostas, 09/12): **espelho da Chute
+da Sorte** (3.26), então a amostra mínima (2 ganhas) bastou para REGISTRO; o gravador passou
+pelos 7 filtros da tela, que é o roteiro certo. **Custo não medido:** `GET /uso/tokens` devolveu
+500 em produção para `dias=1`, `7` e `30` (09/12), então o `caminho='ensino'` ficou sem leitura.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1680,6 +1683,21 @@ respostas reais (7 mutações, 6 detectadas, a 7ª inócua), versão mínima 0.8
 `PRINT_LIBERADO`. **Falta:** (a) a 1ª captura do Gabriel, conferindo no card que o código é o
 `code` (assumido, como a Oddsturbo); (b) `_casaConectavel('Chute da Sorte')` em produção; (c) sair
 do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_CHUTEDASORTE §14`).
+
+### 3.26 Superscore (`superscore.pro`), ensinada pelo Gabriel em 09/12/2026 (pacote #3). **Espelho da Chute da Sorte, falta registrar**
+
+Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (o `/api/conta` veio com nome, CPF,
+e-mail, telefone, username e nascimento redigidos; o saldo e o `id` UUID da conta vieram, mas
+ficam fora da lista). **Mesma API da Chute da Sorte** (3.25): `GET /api/my-slips?filtro=…` no
+próprio domínio, `{next, items}`, os mesmos 7 filtros e o mesmo `/api/conta`. Das 47 chaves da
+lista, **nenhuma nova** contra as fixtures `chutedasorte.*`; as 5 que faltam são `groups[].now`
+(placar ao vivo, só na aberta). Amostra: 2 simples ganhas (`79KGCXX8` basquete, `EB33QKRV`
+futebol), `payout` = stake × `priceFinal` no centavo; conta criada em 07/12, sem aberta, perdida,
+múltipla ou cashout. **É REGISTRO, não implementação:** `/sharpenup-casa Superscore` em modo
+espelho, ensinando o host ao `cds_inject.js` e ao `content.js`, com a fixture
+`superscore.todos.json` tirada do pacote. A validação é a 1ª captura real do Gabriel. Pacote
+some em 30 dias (`ensino_pacote.apagar_em`). **Risco herdado:** a Chute da Sorte também não tem
+captura real ainda, e o código assumido (`code`, não o `id`) vale para as duas.
 
 ## 4. Dívida técnica medida
 
