@@ -1621,7 +1621,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 3 pacotes (3.24, 3.25 e 3.26)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 4 pacotes (3.24 a 3.27)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1644,6 +1644,12 @@ foi chamada** (US$ 0,00). Pacote #3 (Superscore, Gabriel, 8 respostas, 09/12): *
 da Sorte** (3.26), então a amostra mínima (2 ganhas) bastou para REGISTRO; o gravador passou
 pelos 7 filtros da tela, que é o roteiro certo. **Custo não medido:** `GET /uso/tokens` devolveu
 500 em produção para `dias=1`, `7` e `30` (09/12), então o `caminho='ensino'` ficou sem leitura.
+Pacote #4 (Super Beteiros, Gabriel, 4 respostas, 09/12): plataforma nova (OddsIQ, 3.27), e a conta
+tem **1 aposta só** (Gabriel confirmou): a gravação já era o histórico inteiro, e pedir outra não
+traria nada. O que faltava (fim da lista, vocabulário de aberta e perdida) saiu do **JS público do
+site**, sem conta: para conta nova, ler o bundle é o caminho quando a amostra não cresce. Custo da
+IA guia também não medido (mesmo 500). **Atrito medido:** o Feca precisa baixar o pacote à mão,
+logado como admin; o Chrome do Claude estava deslogado e a auditoria parou até ele entrar.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1698,6 +1704,31 @@ espelho, ensinando o host ao `cds_inject.js` e ao `content.js`, com a fixture
 `superscore.todos.json` tirada do pacote. A validação é a 1ª captura real do Gabriel. Pacote
 some em 30 dias (`ensino_pacote.apagar_em`). **Risco herdado:** a Chute da Sorte também não tem
 captura real ainda, e o código assumido (`code`, não o `id`) vale para as duas.
+
+### 3.27 Super Beteiros (`superbeteiros.com`), ensinada pelo Gabriel em 09/12/2026 (pacote #4). **Plataforma nova (OddsIQ), plano pronto, falta implementar**
+
+Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (a lista não traz identidade; o
+gravador apagou os `name` de time e seleção, de novo). **Plataforma OddsIQ** (`oddsiq.com.br`, que
+hospeda logos e é o "portal"): rotas `/bets/c/_api/<portal>/…` com portal `tUuW9kA9YkC-`, código
+`OQ-XXXX-XXXX`. Nada no repo a conhecia. Outra casa OddsIQ tende a virar REGISTRO pelo `<portal>`.
+Histórico: `GET /bets/c/_api/<portal>/v2/apostas?limite=50`, `{apostas: [...]}`. **Não pagina:** o
+JS do site (`chunks/0qirxk_s5wyi-.js`, `let $=50`) pede uma vez só e pagina na TELA, 10 por vez
+(`SETTLED_PAGE`). Sem sinal de fim; o inject pede `limite` alto e acusa na Ficha quando volta
+cheio (teto do servidor não medido). Bilhete (schema zod do bundle): `id` UUID, `ref` (o código
+provável, falta conferir no card), `odd`, `valor`, `retorno` (potencial), `pago` (nullable, o que
+pagou), `status` (`settled` ou outro = aberta), `resultado` (`won`/`void`/outro = perdida), `em`
+(instante da APOSTA, não do evento), `pernas[]` (`sel`, `mercado`, `evento`, `odd`, `jogo`, `tipo`,
+`pa` = pagamento antecipado, `sub[]` = criar aposta), `legs{"v2:<jogo>#<i>"}` com o resultado da
+perna em `outcome` (`won`/`lost`/`void`/`half_won`/`half_lost`), `turbo`, `vale`; há `/encerrar`
+(cashout). Amostra: 1 dupla ganha, 400 × 4,83 = 1932 = `pago`. Fixture
+`extensor/harness/fixtures/superbeteiros.apostas.json` (sem commit até a implementação).
+**Armadilhas:** (1) a perna da aposta liquidada continua `status: open`: o resultado dela mora no
+`legs`, pela chave `v2:<jogo>#<índice>`; (2) resultado pelo DINHEIRO (`pago` contra `valor` e
+`odd`, régua do `_veredito_do_retorno`), não pelo rótulo, porque cashout e meia não têm rótulo
+próprio no bilhete; (3) DATA: a lista só traz `em`. O `fixture_id` começa por `AAAAMMDD`, mas
+deduzir a data dele é inferência (fuso desconhecido); decidir antes de implementar.
+**Falta:** (a) print do Gabriel com o código e o valor do card (`ref`? `400` em reais?);
+(b) decisão da data; (c) `/sharpenup-casa Super Beteiros` com ok do Feca; (d) a 1ª captura real.
 
 ## 4. Dívida técnica medida
 
