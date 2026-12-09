@@ -300,6 +300,16 @@
   ],
   "sharpenup": [
     {
+      "id": "su-085",
+      "v": "v0.8.5",
+      "data": "2026-12-09",
+      "texto": "Agora captura a **Betbluff** (betbluff10.io) e a **Super Beteiros**.",
+      "itens": [
+        "Atualize a extensão e recarregue o painel do sharpen.bet.",
+        "Na Betbluff, cadastre a conta em **USD** antes de capturar."
+      ]
+    },
+    {
       "id": "su-0796",
       "v": "v0.7.96",
       "data": "2026-12-01",
