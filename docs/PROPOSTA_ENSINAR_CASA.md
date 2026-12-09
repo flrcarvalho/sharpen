@@ -206,3 +206,13 @@ próxima. A régua é o que a sessão ainda deduz à mão a partir do pacote.
 
 **O que não se automatiza:** a decisão de pôr no ar (ok do Feca) e a 1ª captura real conferida
 contra a tela. É ela que prova a casa; o resto é preparação.
+
+## Atualização de 09/12/2026 (s474): o pacote se lê do banco, e o fluxo vai até produção
+
+Decisão do Feca: "user exportou, já vai pra nossa base; aqui eu aviso pra processar e
+processa até colocar a casa em produção se tiver material suficiente, se não volto no
+usuário". O download por `/admin/ensino/<id>` deixou de ser passo do fluxo (a rota
+continua, como cópia para humano): `tools/auditar_pacote_ensino.py <id>` lê o pacote do
+banco e audita, e o aviso do Telegram diz "processa o pacote de ensino #N". Da
+auditoria ao push e à prova no ar, `/sharpenup-ensino` → `/sharpenup-casa` correm sem
+pausa; material insuficiente vira pergunta pronta ao usuário.

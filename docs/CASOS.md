@@ -1127,6 +1127,16 @@ decimal); o `_c2num` da tela Custos tinha régua própria, apagava o ponto e lia
 duas linhas assim na base, o total de custo do sistema mudava de **R$ 30.884 para R$ 66.504**
 conforme a tela que lia. Hoje o `_c2num` delega ao `parseNum` (`app.js`).
 
+## O Ativar da Caixa que falhou duas vezes
+
+Movido do `CLAUDE.md` (seção "O asyncpg não converte tipo") na s474, quando o arquivo bateu
+o teto; a regra ficou lá. O "Ativar" da Caixa não fez nada **duas vezes seguidas**, com dois
+argumentos diferentes do mesmo INSERT: cada vez um tipo errado para o driver, e o 500 nascia
+dentro do asyncpg antes de qualquer SQL. Olhar um argumento por vez foi o que deixou o segundo
+passar, e daí veio o gate que percorre os oito de uma vez. O 500 ia para o `#status-msg` da
+barra de captura, longe do modal: da cadeira de quem clicou, "não acontece nada". Por isso a
+regra de o erro aparecer no formulário que falhou.
+
 ## Casos de captura da bet365 → [`casos/CASOS_BET365.md`](casos/CASOS_BET365.md)
 
 O muro do histórico do navegador (a travada que o "reconectar" não curava) e a memória

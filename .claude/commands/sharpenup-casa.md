@@ -6,9 +6,17 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash(node:*), Bash(python:*), Bash
 
 # Casa nova no SharpenUp: $ARGUMENTS
 
-Segue `docs/GUIA_CASA_SHARPENUP.md` (Fases 2 a 7). Uma fase por vez:
-**propor -> aguardar confirmacao -> executar**. Tudo em pt-BR. Terminal = PowerShell
+Segue `docs/GUIA_CASA_SHARPENUP.md` (Fases 2 a 7), **em sequencia e ate producao, sem parar
+para pedir ok entre fases** (decisao do Feca, 09/12/2026: "segue sempre ate producao").
+A ordem das fases continua obrigatoria e cada uma so comeca com a anterior verde; o que
+mudou e que ninguem espera comando no meio. Tudo em pt-BR. Terminal = PowerShell
 (sem heredoc bash, sem `&&`).
+
+**So para (e diz por que) quando:** vazou dado pessoal; falta um dado que nem o pacote,
+nem o JS publico do site, nem o banco dao (ai volta ao usuario com a pergunta pronta);
+um gate fica vermelho por causa DESTA casa e a correcao nao e obvia; ou o passo e
+irreversivel e externo (aviso ao grupo de testers: mensagem pronta, so com "pode mandar").
+Gate vermelho por trabalho de OUTRA sessao nao para: registre no commit e siga.
 
 **Pre-requisitos (se faltar, pare e peca):**
 - `/sharpenup-recon` feito: modo decidido + tabela de campos respondida;

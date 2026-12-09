@@ -246,6 +246,8 @@ def test_enviar_grava_o_pacote_purga_antes_e_avisa_o_feca(ambiente):
     (aviso,) = ambiente.avisos
     assert "oddsturbo.com" in aviso and "arrudex" in aviso and "#41" in aviso
     assert "/admin/ensino/41" in aviso
+    # s474: o aviso manda PROCESSAR (até produção), e a sessão lê o pacote do banco.
+    assert '"processa o pacote de ensino #41"' in aviso
 
 
 def test_pacote_acima_do_teto_nao_grava(ambiente, monkeypatch):

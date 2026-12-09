@@ -73,6 +73,8 @@ cobertura automatizada e portanto seguem dependendo de teste ao vivo.
 
 ## Ao final
 
-Resuma: N gates verdes, N FAIL, N itens do checklist pendentes. Se houver FAIL, **nao
-sugira commitar** — proponha a correcao e aguarde. Se tudo verde, diga o que ainda
+Resuma: N gates verdes, N FAIL, N itens do checklist pendentes. Se houver FAIL **desta
+mudanca**, **nao commite**: corrija e rode de novo (no fluxo de casa nova, sem esperar ok;
+decisao do Feca, 09/12/2026). FAIL de trabalho em andamento de outra sessao nao bloqueia:
+diga qual e no commit. Se a correcao nao for obvia, pare e explique. Se tudo verde, diga o que ainda
 depende de validacao ao vivo (recarregar extensao + Ctrl+Shift+R na aba da casa).

@@ -229,7 +229,9 @@ def texto_aviso(pid: int, dono: str, host: str, n: int, suspeitas: int) -> str:
     return (f"🎓 Casa ensinada: {host}\n"
             f"Por: {dono} · {n} respostas gravadas, {suspeitas} com cara de aposta\n"
             f"Pacote #{pid}: https://www.sharpen.bet/admin/ensino/{pid}\n"
-            f"Peça aqui: \"audita o pacote de ensino #{pid}\"")
+            # O pacote já está no banco: a sessão o lê por `tools/baixar_pacote_ensino.py` e vai
+            # até produção (decisão do Feca, 09/12/2026). O link fica só como cópia para humano.
+            f"Peça aqui: \"processa o pacote de ensino #{pid}\"")
 
 
 @router.post("/ensino/enviar")

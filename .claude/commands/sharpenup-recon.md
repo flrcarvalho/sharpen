@@ -77,5 +77,6 @@ armadilhas ja identificadas.
 sozinho para montar a Ficha (nomes de mercado, time e esporte no proprio bilhete, ou em
 tabela/dicionario a parte que o cru tera de levar). Casa de captura nasce fora da IA.
 
-**Nao avance para a implementacao nesta sessao.** Ao final, diga que o proximo passo e
-`/sharpenup-casa <Casa>` e aguarde o Feca confirmar.
+**Siga direto para a implementacao** (`/sharpenup-casa <Casa>`), sem esperar ok (decisao do
+Feca, 09/12/2026: casa nova vai ate producao). So pare se a tabela de decisao ficar com
+lacuna que nenhuma fonte responde: ai a pergunta ao usuario sai pronta e e o fim da sessao.

@@ -34,6 +34,8 @@ casa que parou → `/sharpenup-diagnostico`.
 4. Backup em `Planilhador/Backups/<nome-descritivo>/` antes de qualquer edição. Nunca usar `FDC Capital/Backups/`. **Copie só os arquivos que serão editados** — nunca `STATUS.md`, nunca `docs/HISTORICO.md` (o git já os versiona), nunca diretórios inteiros. `Backups/` é gitignored/manual; podar além de ~últimas sessões / 90 dias. Gate: `python tools/check_docs.py`.
 5. Arquivos completos, nunca diffs parciais.
 6. Uma mudança por vez. Propor → aguardar confirmação → executar.
+   **Exceção (Feca, 09/12/2026): casa nova vai até produção sem pausa** →
+   [`sharpenup-casa`](.claude/commands/sharpenup-casa.md).
 7. Atualizar `STATUS.md` ao fim de cada mudança aplicada.
 8. **Commit e push sempre juntos.** Após cada mudança aprovada: `git add` → `git commit` → `git push`. Deploy automático via Railway. Nunca deixar commit sem push.
    - **Com mais de uma sessão aberta, `add` e `commit` vão no MESMO comando**, e faça `add`
@@ -961,21 +963,17 @@ Máscara do dinheiro: `fmtSaldo` (2 casas, sem cor) — `UI_REFERENCE §5.1`.
 `NUMERIC` exige `Decimal` (float levanta `DataError`), `DATE` exige `datetime.date`
 (string levanta `'str' object has no attribute 'toordinal'`), `INTEGER[]` exige
 `list[int]`. O erro nasce **dentro do driver**, antes de qualquer SQL rodar, e vira
-500 na rota. Foi assim que o "Ativar" da Caixa não fez nada **duas vezes seguidas**,
-com dois argumentos diferentes do mesmo INSERT.
+500 na rota. → [o caso](docs/CASOS.md#o-ativar-da-caixa-que-falhou-duas-vezes)
 
-Três coisas que a segunda vez ensinou:
 
 - **`Decimal(str(v))`, nunca `Decimal(v)`** — o float carrega lixo binário.
 - **Sem `::date` no SQL.** Com o cast, o tipo do parâmetro fica ambíguo; sem ele vem
   da coluna e não há dúvida sobre o que o driver espera.
-- **Gate por LISTA, não por lembrança.** Olhar um argumento por vez foi o que deixou o
-  segundo passar; `test_cada_argumento_do_insert_vai_no_tipo_da_coluna` percorre os
-  oito de uma vez e quebra se o INSERT mudar de forma.
+- **Gate por LISTA, não por lembrança:** `test_cada_argumento_do_insert_vai_no_tipo_da_coluna`
+  percorre os oito de uma vez e quebra se o INSERT mudar de forma.
 
-> **E o erro precisa aparecer onde o clique foi dado.** O 500 ia para o `#status-msg`
-> da barra de captura, longe do modal: da cadeira de quem clicou, "não acontece nada".
-> Falha de servidor aparece no formulário que falhou.
+> **E o erro precisa aparecer onde o clique foi dado:** falha de servidor aparece no
+> formulário que falhou.
 >
 > ⚠️ **`display:flex` vence o atributo `hidden`** (que só vale pela folha do agente), e
 > a faixa de erro nascia vermelha e vazia. Todo elemento escondido por `hidden` que

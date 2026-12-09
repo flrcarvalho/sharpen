@@ -8,8 +8,11 @@
 > **Mapa do sistema:** [`SHARPENUP_ARQUITETURA.md`](SHARPENUP_ARQUITETURA.md).
 > **Skill guiada:** `/sharpenup-casa` (e `/sharpenup-recon` para a Fase 0).
 
-**Ordem obrigatória. Uma fase por vez: propor → aguardar confirmação → executar.**
-Nenhuma fase começa antes de a anterior estar verde.
+**Ordem obrigatória, em sequência, até produção.** Nenhuma fase começa antes de a anterior
+estar verde, e nenhuma espera comando para começar (decisão do Feca, 09/12/2026: "segue sempre até
+produção"). Para só por dado pessoal vazado, dado que nenhuma fonte dá (volta ao usuário),
+gate vermelho desta casa sem correção óbvia, ou aviso ao grupo de testers (mensagem pronta,
+só com "pode mandar").
 
 ---
 

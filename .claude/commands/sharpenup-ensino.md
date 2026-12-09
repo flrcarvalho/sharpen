@@ -1,14 +1,14 @@
 ---
 description: Auditar um pacote de ensino de casa (o usuário gravou a página de apostas pelo New Bookies [Sharpenup]) e levar a casa até produção
-argument-hint: "<id do pacote> [caminho do .json baixado]  (ex.: 7  ou  7 C:\Users\Fernando\Downloads\ensino-7-oddsturbo.com.json)"
+argument-hint: "<id do pacote>  (o #N do aviso no Telegram; ex.: 7)"
 allowed-tools: Read, Grep, Glob, Bash(python:*), Bash(node:*)
 ---
 
 # Auditoria do pacote de ensino: $ARGUMENTS
 
 Contexto: `docs/PROPOSTA_ENSINAR_CASA.md` (§6 e §10). Um usuário liberado gravou a página de
-apostas de uma casa que o Sharpen não captura, e o aviso chegou no Telegram com o link
-`/admin/ensino/<id>`.
+apostas de uma casa que o Sharpen não captura e enviou: o pacote foi para o banco, e o aviso
+chegou no Telegram com "processa o pacote de ensino #N". O Feca só repassa o número.
 
 **Vai até produção, sem parar para pedir ok** (decisão do Feca, 09/12/2026: "segue sempre até
 produção"). Auditoria → fixture → `/sharpenup-casa <Casa>` → gates → commit + push. Só para
@@ -20,16 +20,17 @@ Promover/corrigir/reverter linha JÁ gravada continua sendo da F2.
 É o histórico de apostas de uma pessoa. **Fica fora do repo** (Downloads). Nunca copie para
 `extensor/`, `tests/` nem `Backups/`. Fixture só sai daqui ANONIMIZADA (passo 4).
 
-**Baixe você mesmo** se o caminho não veio: no Chrome (`claude-in-chrome`), na origem
-`https://www.sharpen.bet`, `fetch('/admin/ensino/<id>', {credentials:'include'})` e salve o blob
-como `ensino-<id>-<host>.json` em Downloads (âncora com `download`). `401` = o Chrome está
-deslogado: peça ao Feca para entrar no sharpen.bet naquela aba e siga. Nunca digite senha. Não
-leia o banco de produção.
+**O pacote já está no banco** (`ensino_pacote`, gravado quando o usuário envia). Não abra
+o site nem peça download: `python tools/auditar_pacote_ensino.py <id>` busca o pacote pelo
+`#N` do aviso (só leitura, URL do Postgres pela Railway CLI), grava
+`~/Downloads/ensino-<id>-<host>.json` e audita no mesmo comando. Sem número na mão,
+`python tools/baixar_pacote_ensino.py` lista os pacotes recentes. Caminho de arquivo
+também é aceito, para o que já estiver em Downloads.
 
 ## 1. Leitura mecânica
 
 ```
-python tools/auditar_pacote_ensino.py "<caminho>"
+python tools/auditar_pacote_ensino.py <id>          # ou "<caminho>"
 ```
 
 Saída em quatro blocos: dado pessoal que escapou, pista de plataforma, onde está o histórico e

@@ -1,8 +1,10 @@
 """Primeira leitura de um pacote de ensino de casa (F3 do docs/PROPOSTA_ENSINAR_CASA.md).
 
-    python tools/auditar_pacote_ensino.py <ensino-N-host.json>
+    python tools/auditar_pacote_ensino.py 5                       # o #N do aviso: lido do BANCO
+    python tools/auditar_pacote_ensino.py <ensino-N-host.json>    # ou um arquivo já baixado
 
-O arquivo é o que o admin baixa em `/admin/ensino/<id>` (link do aviso no Telegram). Ele é o
+Com o número, o pacote vem do banco (`tools/baixar_pacote_ensino.py`, s474) e é gravado em
+Downloads: ninguém precisa abrir `/admin/ensino/<id>` no navegador. Ele é o
 histórico de apostas de uma pessoa: **fica fora do repo** (Downloads), nunca em `extensor/` nem
 em `tests/`. A fixture que vai para o harness sai daqui só DEPOIS de anonimizada.
 
@@ -284,8 +286,24 @@ def relatorio(pacote: dict) -> tuple[str, int]:
 
 def main() -> None:
     if len(sys.argv) != 2:
-        sys.exit("uso: python tools/auditar_pacote_ensino.py <ensino-N-host.json>")
-    arq = Path(sys.argv[1])
+        sys.exit("uso: python tools/auditar_pacote_ensino.py <id do pacote | ensino-N-host.json>")
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    alvo = sys.argv[1].lstrip("#")
+    if alvo.isdigit():
+        # O número do aviso (#N): busca NO BANCO, sem navegador (`tools/baixar_pacote_ensino.py`).
+        import contextlib, io  # noqa: E401, PLC0415
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import baixar_pacote_ensino as baixar  # noqa: PLC0415
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            if baixar.main([alvo]) != 0:
+                sys.exit(saida.getvalue().strip() or f"pacote #{alvo} não encontrado")
+        caminho = saida.getvalue().strip().splitlines()[-1]
+        print(f"pacote #{alvo} lido do banco → {caminho}\n")
+        arq = Path(caminho)
+    else:
+        arq = Path(sys.argv[1])
     raiz = Path(__file__).resolve().parent.parent
     try:
         arq.resolve().relative_to(raiz)
@@ -293,7 +311,6 @@ def main() -> None:
     except ValueError:
         pass
     texto, codigo = relatorio(json.loads(arq.read_text(encoding="utf-8")))
-    sys.stdout.reconfigure(encoding="utf-8")
     print(texto)
     sys.exit(codigo)
 
