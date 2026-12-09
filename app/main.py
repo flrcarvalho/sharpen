@@ -334,6 +334,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # Plataforma própria (s473), a 2ª que veio pelo ENSINO (pacote #2, Gabriel). Grafia da BASE:
     # `Chute da Sorte` em `parceiros` e `casas_meta` (1 linha cada, 04/12/2026); nenhum bilhete.
     "CHUTEDASORTE":   "Chute da Sorte",
+    # Espelho da Chute da Sorte (s474, ensino #3, Gabriel). Grafia da BASE: `Superscore` em
+    # `parceiros`, `casas_meta`, `correcoes` e nos 2 bilhetes por print (09/12/2026), uma só.
+    "SUPERSCORE":     "Superscore",
     # Plataforma PRÓPRIA (s462, `epicbet.com`, API tRPC `ticket.listWithMatchInfo`). A base JÁ
     # tinha a casa, por print, como `Epicbet` (medido em 21/11/2026: 10 bilhetes, 1 conta, 10
     # correcoes, 4 uso_tokens, uma grafia só em bilhetes/parceiros), então vale a da base.
@@ -1447,6 +1450,9 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # Chute da Sorte (s473) — plataforma própria. ID = `code`, 8 caracteres [A-Z0-9] (`V5A8NSCQ`).
     # O `id` numérico (8 dígitos) é o cursor da lista, interno.
     "CHUTEDASORTE",
+    # Superscore (s474) — espelho da Chute da Sorte: mesmo `code` de 8 caracteres (`79KGCXX8`).
+    # O card mostra com hífen no meio (`79KG-CXX8`, os 2 prints de 09/12); a API manda sem.
+    "SUPERSCORE",
     "BETPIX365",
     # Estrela Bet (s303) — 5ª casa Altenar. Mesmo espaço de IDs do motor: numérico de 10
     # dígitos, o mesmo número que o rodapé do card estampa como `ID:`.
@@ -3524,7 +3530,9 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            # VELVETSPIN 0.8.1 (s473): antes não há host no manifest nem ramo da casa.
                            "VELVETSPIN": "0.8.1",
                            # CHUTEDASORTE 0.8.2 (s473): antes não há inject nem ramo da casa.
-                           "CHUTEDASORTE": "0.8.2"}
+                           "CHUTEDASORTE": "0.8.2",
+                           # SUPERSCORE 0.8.3 (s474): antes o manifest não injeta o cds_inject no host.
+                           "SUPERSCORE": "0.8.3"}
 
 
 def _versao_minima(casa_key: str) -> str:

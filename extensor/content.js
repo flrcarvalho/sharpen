@@ -1839,10 +1839,12 @@
       // SEM fallback de texto: o card da aberta estampa um potencial que não muda com perna
       // meia ou devolvida, e a IA leria o potencial como dinheiro.
       blocos = await roboOTPassive(ctx);
-    } else if (casa === "chutedasorte") {
+    } else if (casa === "chutedasorte" || casa === "superscore") {
       // Busca ativa (cds_inject, plataforma PRÓPRIA — s473, veio pelo ensino). O inject pede
       // `GET /api/my-slips?filtro=todos` só com o cookie e anda pelo cursor `antes=` até
       // `next: null`. SEM fallback de texto: a casa entrou sem leitura de card.
+      // A Superscore (s474, `superscore.pro`, ensino #3) é ESPELHO: mesma API, mesmas chaves;
+      // o inject só aceita o host da aba, então não há nada da casa a trocar aqui.
       blocos = await roboCDSPassive(ctx);
     } else if (casa === "epicbet") {
       // Busca ativa (eb_inject, plataforma PRÓPRIA, tRPC — s462). O painel "My Bets" pede 3 por
@@ -2142,6 +2144,10 @@
         chutedasorte: { nome: "Chute da Sorte", hook: cdsHookVivo, resp: cdsRespostas, vistos: cdsById.size,
                       extra: cdsSemLogin ? " · faça login em br-chutedasorte.com e rode de novo"
                            : (cdsRespostas === 0 ? " · abra br-chutedasorte.com logado e rode de novo" : "") },
+        // Superscore (s474): espelho da Chute da Sorte, mesmo inject/contadores.
+        superscore: { nome: "Superscore", hook: cdsHookVivo, resp: cdsRespostas, vistos: cdsById.size,
+                      extra: cdsSemLogin ? " · faça login em superscore.pro e rode de novo"
+                           : (cdsRespostas === 0 ? " · abra superscore.pro logado e rode de novo" : "") },
         oddsturbo:  { nome: "Oddsturbo",  hook: otHookVivo, resp: otRespostas, vistos: otById.size,
                       extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em oddsturbo.com e rode de novo"
                            : (otRespostas === 0 ? " · faça login em oddsturbo.com, abra Minhas apostas e rode de novo" : "") },

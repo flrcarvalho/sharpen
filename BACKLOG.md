@@ -1690,7 +1690,7 @@ respostas reais (7 mutações, 6 detectadas, a 7ª inócua), versão mínima 0.8
 `code` (assumido, como a Oddsturbo); (b) `_casaConectavel('Chute da Sorte')` em produção; (c) sair
 do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_CHUTEDASORTE §14`).
 
-### 3.26 Superscore (`superscore.pro`), ensinada pelo Gabriel em 09/12/2026 (pacote #3). **Espelho da Chute da Sorte, falta registrar**
+### 3.26 Superscore (`superscore.pro`), ensinada pelo Gabriel em 09/12/2026 (pacote #3). **No SharpenUp 0.8.3, falta a 1ª captura real**
 
 Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (o `/api/conta` veio com nome, CPF,
 e-mail, telefone, username e nascimento redigidos; o saldo e o `id` UUID da conta vieram, mas
@@ -1702,8 +1702,16 @@ futebol), `payout` = stake × `priceFinal` no centavo; conta criada em 07/12, se
 múltipla ou cashout. **É REGISTRO, não implementação:** `/sharpenup-casa Superscore` em modo
 espelho, ensinando o host ao `cds_inject.js` e ao `content.js`, com a fixture
 `superscore.todos.json` tirada do pacote. A validação é a 1ª captura real do Gabriel. Pacote
-some em 30 dias (`ensino_pacote.apagar_em`). **Risco herdado:** a Chute da Sorte também não tem
-captura real ainda, e o código assumido (`code`, não o `id`) vale para as duas.
+some em 30 dias (`ensino_pacote.apagar_em`).
+**Registrada no SharpenUp 0.8.3 (s474, 09/12)**: grafia da base `Superscore`, mesmo `cds_inject`,
+`formatTicketCDS` e adaptador `cds`; `CASAS_COM_FICHA` e `PRINT_LIBERADO`; versão mínima 0.8.3;
+harness `casos/superscore.mjs` (fixture real + 1 perdida SINTÉTICA declarada, porque o contrato
+cobra W e L; mutação do host do inject detectada). **O card mostra o código com hífen**
+(`79KG-CXX8`, os 2 prints de 09/12) e a API sem: a captura grava sem, como a Chute da Sorte (que
+já tem ~30 bilhetes capturados assim, logo a irmã está VIVA e o `code` é o do card). **Falta:**
+(a) a 1ª captura do Gabriel; (b) o par da `EB33-QKRV`: a Migração B' não a adota (print em 08/12,
+evento em 09/12), reparo por `scripts/reparar_duplicatas_codigo_ocr.py` com olho humano; (c)
+`_casaConectavel('Superscore')` em produção; (d) sair do `PRINT_LIBERADO` (`CASA_SUPERSCORE §14`).
 
 ### 3.27 Super Beteiros (`superbeteiros.com`), ensinada pelo Gabriel em 09/12/2026 (pacote #4). **Plataforma nova (OddsIQ), plano pronto, falta implementar**
 

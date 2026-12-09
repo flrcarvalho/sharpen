@@ -128,6 +128,8 @@ const CASA_HOSTS = {
   "Oddsturbo":   ["oddsturbo.com"],
   // Chute da Sorte (s473, veio pelo ensino): plataforma própria, API `/api/my-slips` no MESMO domínio.
   "Chute da Sorte": ["br-chutedasorte.com"],
+  // Superscore (s474, veio pelo ensino): ESPELHO da Chute da Sorte, mesma API `/api/my-slips`.
+  "Superscore":  ["superscore.pro"],
   // Epicbet (s462): plataforma própria, API tRPC `/s/sport-bet/...` no MESMO domínio da aba.
   "Epicbet":     ["epicbet.com"],
   // Vem com Sorte (s467): plataforma própria, API `/api/bettor/bet:history` no MESMO domínio da aba.
@@ -499,6 +501,8 @@ async function capturar() {
                 : casa === "Oddsturbo" ? "ot_inject.js"
                 // Chute da Sorte: plataforma própria (s473). `cds_`, das iniciais da marca.
                 : casa === "Chute da Sorte" ? "cds_inject.js"
+                // Superscore: espelho da Chute da Sorte (s474), o mesmo inject.
+                : casa === "Superscore" ? "cds_inject.js"
                 // Epicbet: plataforma própria, tRPC (s462). `eb_`, das letras da marca.
                 : casa === "Epicbet" ? "eb_inject.js"
                 // Vem com Sorte: plataforma própria (s467). `vcs_`, das iniciais da marca.

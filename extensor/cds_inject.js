@@ -1,4 +1,5 @@
-// Mundo MAIN (só na Chute da Sorte, `br-chutedasorte.com`): BUSCA a lista de apostas só com o
+// Mundo MAIN (na Chute da Sorte, `br-chutedasorte.com`, e no espelho Superscore, `superscore.pro`,
+// s474, ensino #3: mesma API, nenhuma chave nova). BUSCA a lista de apostas só com o
 // cookie e repassa ao content script. Plataforma PRÓPRIA (s473). A 2ª casa que chegou pelo
 // ENSINO: o Gabriel gravou a página com o New Bookies [Sharpenup] em 04/12/2026 (pacote #2),
 // e tudo abaixo foi MEDIDO nessa gravação (conta dele, logado):
