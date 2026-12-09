@@ -1718,7 +1718,11 @@ cobra W e L; mutação do host do inject detectada). **O card mostra o código c
 já tem ~30 bilhetes capturados assim, logo a irmã está VIVA e o `code` é o do card). **Falta:**
 (a) a 1ª captura do Gabriel; (b) o par da `EB33-QKRV`: a Migração B' não a adota (print em 08/12,
 evento em 09/12), reparo por `scripts/reparar_duplicatas_codigo_ocr.py` com olho humano; (c)
-`_casaConectavel('Superscore')` em produção; (d) sair do `PRINT_LIBERADO` (`CASA_SUPERSCORE §14`).
+sair do `PRINT_LIBERADO` (`CASA_SUPERSCORE §14`).
+**No ar (09/12, `00f805a`):** `_casaConectavel('Superscore')` true, controle negativo false, `/casas`
+com a casa em `captura`. **Aviso ao grupo publicado** (09/12, mensagem 5448, `589adcb`, com o
+"pode mandar" do Feca): Superscore, Chute da Sorte, Velvetspin e Oddsturbo, como nota da 0.8.5
+(a Betbluff e a Superbeteiros já tinham saído no aviso da outra sessão, `a8e7153`).
 
 ### 3.27 Superbeteiros (`superbeteiros.com`), ensinada pelo Gabriel em 09/12/2026 (pacote #4). **No SharpenUp 0.8.5, falta a 1ª captura real**
 
