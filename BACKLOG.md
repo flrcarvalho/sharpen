@@ -1750,7 +1750,7 @@ invisível): `oq_inject.js` (família pela PLATAFORMA, outra casa OddsIQ vira re
 mutações), `CASA_SUPERBETEIROS.md`, versão mínima 0.8.5, `CASAS_COM_FICHA` e `PRINT_LIBERADO`.
 **Falta:** (a) a 1ª captura do Gabriel conferindo no card o código (`ref`) e os reais; (b) o bilhete
 de print já gravado: adotado pela Migração B' (`codigo_ocr`) ou duplicado (medir antes, só leitura);
-(c) `_casaConectavel('Superbeteiros')` em produção; (d) sair do `PRINT_LIBERADO` e entrar nas 3
+(c) ~~`_casaConectavel` em produção~~ provado em 09/12 (true, e false no controle negativo); (d) sair do `PRINT_LIBERADO` e entrar nas 3
 listas da Ficha; (e) teto real do `limite` no servidor, se a conta passar de 50 apostas.
 
 ### 3.28 Betbluff (`betbluff10.io`), ensinada pelo Feca em 09/12/2026 (pacote #5). **No SharpenUp 0.8.4, falta a 1ª captura real**
