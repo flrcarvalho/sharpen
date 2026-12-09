@@ -300,6 +300,16 @@
   ],
   "sharpenup": [
     {
+      "id": "su-085-casas",
+      "v": "v0.8.5",
+      "data": "2026-12-09",
+      "texto": "Agora captura também a **Superscore**, a **Chute da Sorte**, a **Velvetspin** e a **Oddsturbo**.",
+      "itens": [
+        "Atualize a extensão e recarregue o painel do sharpen.bet com Ctrl+Shift+R.",
+        "Conecte a conta da casa antes de capturar."
+      ]
+    },
+    {
       "id": "su-085",
       "v": "v0.8.5",
       "data": "2026-12-09",
