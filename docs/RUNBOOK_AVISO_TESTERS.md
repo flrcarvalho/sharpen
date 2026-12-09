@@ -58,6 +58,11 @@ bilhete, arquivo, commit. O nível é o de nota de release curta, não o do `STA
   on-the-fly a partir do `extensor/` **que está no ar**, então avisar antes manda o tester
   baixar a versão anterior pelo link — e o link é o único canal. Confira
   `GET /extensao/versao` antes de `--enviar`.
+- **Com mais de uma sessão aberta, só UMA publica a versão.** O script não sabe do envio da
+  outra: na s474 duas sessões tinham o "pode mandar" do Feca para a mesma 0.8.5 e o grupo
+  recebeu duas notas (5446 e 5447) com a mesma casa nas duas. A home não duplicou (o `id`
+  `su-085` era o mesmo e ficou o texto da segunda), o grupo sim. Antes de `--enviar`, combine
+  pelo `SendMessage` quem publica e junte as casas numa nota só.
 
 ---
 
