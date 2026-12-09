@@ -1621,7 +1621,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 4 pacotes (3.24 a 3.27)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 5 pacotes (3.24 a 3.28)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1630,7 +1630,8 @@ build especial, produção direta com as 4 travas, aviso no Telegram, custo revi
 **No ar desde o deploy `161b172` (02/12)**; skill `/sharpenup-ensino` + `tools/auditar_pacote_ensino.py`
 prontos (F3 sem os vereditos, que esperam a F2). **Desde 03/12 é uma extensão à parte, o New Bookies [Sharpenup]**
 (`newbookies/`, conta pelo login do sharpen.bet, convive com o SharpenUp; decisão 5 da proposta).
-**Liberados em 04/12:** Gabriel, Jonathan e arrudex (pedido do Feca). **Provado em 04/12** (Gabriel,
+**Liberados em 04/12:** Gabriel, Jonathan e arrudex (pedido do Feca); **o Feca em 09/12** (tinha
+ficado de fora). **Provado em 04/12** (Gabriel,
 New Bookies 1.0.0): o Chrome manda o cookie do sharpen.bet para a extensão, a seção "gravando"
 roda numa casa e o envio chega com o aviso no Telegram.
 **Régua das 3 casas:** pacote #1 (VelvetSpin, Gabriel, 40 respostas): espelho Altenar, amostra
@@ -1650,6 +1651,12 @@ traria nada. O que faltava (fim da lista, vocabulário de aberta e perdida) saiu
 site**, sem conta: para conta nova, ler o bundle é o caminho quando a amostra não cresce. Custo da
 IA guia também não medido (mesmo 500). **Atrito medido:** o Feca precisa baixar o pacote à mão,
 logado como admin; o Chrome do Claude estava deslogado e a auditoria parou até ele entrar.
+Pacote #5 (Betbluff, **Feca**, 18 respostas, 09/12): espelho Altenar (3.28), e a 1ª amostra com
+ganha, perdida e aberta liquidadas de verdade (17 triplas), que virou a fixture do harness sem
+bilhete de irmã. Baixado pelo Chrome do Claude, logado (`/admin/ensino/5`): o atrito acima
+sumiu quando a sessão do navegador estava ativa. **Custo da IA guia MEDIDO no banco** (09/12,
+leitura direta, contornando o 500 do `/uso/tokens`): **nenhuma linha** com `caminho='ensino'` em
+`uso_tokens`, para dono nenhum. Nos 5 pacotes a IA guia nunca foi chamada: US$ 0,00.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1737,6 +1744,24 @@ próprio no bilhete; (3) DATA: a lista só traz `em`. O `fixture_id` começa por
 deduzir a data dele é inferência (fuso desconhecido); decidir antes de implementar.
 **Falta:** (a) print do Gabriel com o código e o valor do card (`ref`? `400` em reais?);
 (b) decisão da data; (c) `/sharpenup-casa Super Beteiros` com ok do Feca; (d) a 1ª captura real.
+
+### 3.28 Betbluff (`betbluff10.io`), ensinada pelo Feca em 09/12/2026 (pacote #5). **No SharpenUp 0.8.4, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (token redigido, `name` de seleção e
+time redigidos, sem saldo nem id de usuário). **Espelho Altenar**, 14ª casa: mesma rota
+`widgetExpandedBetHistory` no gateway `altenar2`, `integration=betbluff.io`, `culture=en-AU`
+(mercados em **inglês**, 1ª Altenar assim), conta em **USD**, espelho **numerado**. Amostra: 17
+triplas (2 ganhas, 10 perdidas, 5 abertas); o adaptador `vb` aceitou 17 de 17. Registrada no
+SharpenUp 0.8.4 (s474): mesmo `vb_inject`, `formatTicketVB`, `roboVBPassive`; hosts
+`betbluff10.io` e `betbluff.io`; `CASAS_COM_FICHA` + `PRINT_LIBERADO`; versão mínima 0.8.4;
+harness `casos/betbluff.mjs` com as respostas REAIS (27 conferências; mutação 2/2 no inject).
+**Falta:** (a) cadastrar a conta Betbluff em **USD** no Sharpen antes da 1ª captura (não havia
+conta nem bilhete com `bluff` em 09/12); (b) a 1ª captura do Feca, conferindo a paginação das
+perdidas (`isLastPage:false` na gravação) e o nome da seleção (redigido no pacote);
+(c) `_casaConectavel('Betbluff')` em produção; (d) sair do `PRINT_LIBERADO` e entrar nas 3 listas
+da Ficha (`CASA_BETBLUFF §14`). **Achado de passagem:** o `content_diag()` do
+`tools/audit_sharpenup.py` procura `const diag = {` e acha 0 entradas: o WARN "sem entrada no
+mapa de autodiagnóstico" sai para TODA casa de robô, com a entrada presente.
 
 ## 4. Dívida técnica medida
 

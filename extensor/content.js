@@ -1696,7 +1696,8 @@
                casa === "betpix365" || casa === "estrelabet" || casa === "betrebels" ||
                casa === "betmartini" || casa === "vavada" ||
                casa === "kikobet" || casa === "tornadobet" || casa === "sportaza" ||
-               casa === "99play" || casa === "velvetspin") {
+               casa === "99play" || casa === "velvetspin" ||
+               casa === "betbluff") {
       // Passivo + replay paginado (vb_inject). A lista NÃO carrega sozinha (a tela tem
       // "Mostrar mais apostas") e vem de 10 em 10 — o inject pagina por `pageNumber` nas duas
       // abas até `isLastPage`. SEM fallback de texto: os cards da VaideBet ficam colados num
@@ -1751,6 +1752,9 @@
       //
       // A Velvetspin (s473) é a 13ª e a 1ª que veio pelo ENSINO (New Bookies, pacote #1):
       // `integration=apuesterapido4`, e a tela dela dispara o EXPANDIDO (`casos/velvetspin.mjs`).
+      //
+      // A Betbluff (s474) é a 14ª e a 2ª do ENSINO (pacote #5): `integration=betbluff.io`, espelho
+      // NUMERADO (`betbluff10.io`), conta em USD, mercados em inglês (`culture=en-AU`).
       blocos = await roboVBPassive(ctx);
     } else if (casa === "sportingbet" || casa === "betboo") {
       // Passivo + replay paginado (spb_inject, motor bwin/Entain — o primeiro deste motor
@@ -2108,6 +2112,11 @@
         sportaza:   { nome: "Sportaza",   hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
                       extra: vbRespostas === 0
                         ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
+                        : "" },
+        // Betbluff: 14ª casa Altenar (s474), mesmo inject/contadores.
+        "betbluff": { nome: "Betbluff", hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
+                      extra: vbRespostas === 0
+                        ? " · abra My bets na tela e capture de novo; se persistir, refaça o login"
                         : "" },
         // Velvetspin: 13ª casa Altenar (s473), mesmo inject/contadores.
         "velvetspin": { nome: "Velvetspin", hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,

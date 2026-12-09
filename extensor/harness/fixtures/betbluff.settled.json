@@ -1,0 +1,1635 @@
+{
+ "isLastPage": true,
+ "bets": [
+  {
+   "id": 5757202546,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 17,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4948644884,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"133.0\"}",
+     "catId": 522,
+     "price": 2,
+     "isLive": false,
+     "status": 0,
+     "champId": 2979,
+     "eventId": 18386711,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878966283,
+     "eventDate": "2026-12-10T01:30:00Z",
+     "eventName": "Duquesne Dukes vs. Robert Morris Colonials",
+     "isVirtual": false,
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44510,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45331,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4935156820,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"19.5\",\"29\":\"sa:player:nba-1177001\",\"86\":\"MEM\"}",
+     "catId": 522,
+     "price": 3.4,
+     "isLive": false,
+     "status": 2,
+     "champId": 2980,
+     "eventId": 18619694,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1874578150,
+     "eventDate": "2026-12-09T02:30:00Z",
+     "eventName": "Memphis Grizzlies vs. San Antonio Spurs",
+     "isVirtual": false,
+     "eventScore": "91:109",
+     "marketName": "Points (incl. OT)",
+     "competitors": [
+      {
+       "id": 44378,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44367,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 18625,
+     "extraEventInfo": "NBA Cup - Semi-Final",
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4947509155,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 607,
+     "price": 2.5,
+     "isLive": false,
+     "status": 0,
+     "champId": 51202,
+     "eventId": 18650346,
+     "sportId": 68,
+     "isBanker": false,
+     "marketId": 1878535397,
+     "eventDate": "2026-12-09T10:30:00Z",
+     "eventName": "Cindy Langlais vs. Lavinia Luciano",
+     "isVirtual": false,
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 421131,
+       "name": "(omitido)"
+      },
+      {
+       "id": 677546,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 4,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-09T02:14:10.29Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5757196931,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 12.96,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4938196835,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"8.5\"}",
+     "catId": 501,
+     "price": 2.4,
+     "isLive": false,
+     "status": 0,
+     "champId": 3111,
+     "eventId": 18459732,
+     "sportId": 66,
+     "isBanker": false,
+     "marketId": 1875673428,
+     "eventDate": "2026-12-09T20:00:00Z",
+     "eventName": "Granada vs. Tenerife",
+     "isVirtual": false,
+     "marketName": "Total corners",
+     "competitors": [
+      {
+       "id": 43616,
+       "name": "(omitido)"
+      },
+      {
+       "id": 47425,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 1,
+     "isBetBuilder": false,
+     "marketTypeId": 166,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4947237903,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"88.5\"}",
+     "catId": 1061,
+     "price": 2,
+     "isLive": false,
+     "status": 0,
+     "champId": 7417,
+     "eventId": 18564304,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878424730,
+     "eventDate": "2026-12-09T19:00:00Z",
+     "eventName": "Generazione Vincente Cuore Napoli vs. Buducnost",
+     "isVirtual": false,
+     "marketName": "1st half - total",
+     "competitors": [
+      {
+       "id": 139363,
+       "name": "(omitido)"
+      },
+      {
+       "id": 46118,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 68,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944330117,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"146.5\"}",
+     "catId": 522,
+     "price": 2.7,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376499,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877622661,
+     "eventDate": "2026-12-09T03:00:00Z",
+     "eventName": "Arizona State Sun Devils vs. Mercer Bears",
+     "isVirtual": false,
+     "eventScore": "88:63",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 45271,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45330,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-09T02:12:03.14Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5757184622,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 13.536,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4948611218,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"153.5\"}",
+     "catId": 522,
+     "price": 2.35,
+     "isLive": false,
+     "status": 0,
+     "champId": 2979,
+     "eventId": 18386707,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878961401,
+     "eventDate": "2026-12-10T00:00:00Z",
+     "eventName": "Georgia Tech Yellow Jackets vs. Citadel Bulldogs",
+     "isVirtual": false,
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44520,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45315,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4943502693,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"3.5\"}",
+     "catId": 497,
+     "price": 2.4,
+     "isLive": false,
+     "status": 0,
+     "champId": 2937,
+     "eventId": 17666915,
+     "sportId": 66,
+     "isBanker": false,
+     "marketId": 1877371237,
+     "eventDate": "2026-12-09T20:00:00Z",
+     "eventName": "Southampton vs. Burnley",
+     "isVirtual": false,
+     "marketName": "Total bookings",
+     "competitors": [
+      {
+       "id": 43695,
+       "name": "(omitido)"
+      },
+      {
+       "id": 43701,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 1,
+     "isBetBuilder": false,
+     "marketTypeId": 139,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4935157064,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"4.5\",\"29\":\"sa:player:nba-1231166\",\"86\":\"MEM\"}",
+     "catId": 522,
+     "price": 2.4,
+     "isLive": false,
+     "status": 2,
+     "champId": 2980,
+     "eventId": 18619694,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1874578272,
+     "eventDate": "2026-12-09T02:30:00Z",
+     "eventName": "Memphis Grizzlies vs. San Antonio Spurs",
+     "isVirtual": false,
+     "eventScore": "91:109",
+     "marketName": "Rebounds (incl. OT)",
+     "competitors": [
+      {
+       "id": 44378,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44367,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 18628,
+     "extraEventInfo": "NBA Cup - Semi-Final",
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-09T02:07:31.26Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5757181504,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 8.925179,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4945787105,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 1.6667,
+     "isLive": false,
+     "status": 2,
+     "champId": 35507,
+     "eventId": 18630902,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1878009558,
+     "eventDate": "2026-12-09T02:25:00Z",
+     "eventName": "Lukasz Oracz vs. Marek Tkocz",
+     "isVirtual": false,
+     "eventScore": "3:1",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 281165,
+       "name": "(omitido)"
+      },
+      {
+       "id": 2283930,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4935159522,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"3.5\",\"29\":\"sa:player:nba-1423140\",\"86\":\"MEM\"}",
+     "catId": 522,
+     "price": 2.55,
+     "isLive": false,
+     "status": 1,
+     "champId": 2980,
+     "eventId": 18619694,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1874579501,
+     "eventDate": "2026-12-09T02:30:00Z",
+     "eventName": "Memphis Grizzlies vs. San Antonio Spurs",
+     "isVirtual": false,
+     "eventScore": "91:109",
+     "marketName": "Rebounds (incl. OT)",
+     "competitors": [
+      {
+       "id": 44378,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44367,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 18628,
+     "extraEventInfo": "NBA Cup - Semi-Final",
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4933780512,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"4.5\",\"29\":\"sa:player:cbb-1659021\",\"86\":\"USC\"}",
+     "catId": 522,
+     "price": 2.1,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18376483,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1874116596,
+     "eventDate": "2026-12-09T02:30:00Z",
+     "eventName": "San Diego Toreros vs. USC Trojans",
+     "isVirtual": false,
+     "eventScore": "59:66",
+     "marketName": "Rebounds O/U (incl. OT)",
+     "competitors": [
+      {
+       "id": 45256,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45243,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 772,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2502,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-09T02:06:02.35Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5756791190,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 14.910071,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4942297472,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 962,
+     "price": 2.2,
+     "isLive": false,
+     "status": 2,
+     "champId": 35402,
+     "eventId": 18630168,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1876888489,
+     "eventDate": "2026-12-09T01:00:00Z",
+     "eventName": "Marek Chlebecek vs. Vitek Dvorak",
+     "isVirtual": false,
+     "eventScore": "1:3",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 948754,
+       "name": "(omitido)"
+      },
+      {
+       "id": 1607439,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4935155286,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"14.5\",\"29\":\"sa:player:nba-1132051\",\"86\":\"SAS\"}",
+     "catId": 522,
+     "price": 3.55,
+     "isLive": false,
+     "status": 1,
+     "champId": 2980,
+     "eventId": 18619694,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1874577383,
+     "eventDate": "2026-12-09T02:30:00Z",
+     "eventName": "Memphis Grizzlies vs. San Antonio Spurs",
+     "isVirtual": false,
+     "eventScore": "91:109",
+     "marketName": "Points (incl. OT)",
+     "competitors": [
+      {
+       "id": 44378,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44367,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 18625,
+     "extraEventInfo": "NBA Cup - Semi-Final",
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4947119030,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"64.5\"}",
+     "catId": 522,
+     "price": 1.9091,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18587021,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878375991,
+     "eventDate": "2026-12-09T01:00:00Z",
+     "eventName": "Bradley Braves vs. Wisconsin Green Bay Phoenix",
+     "isVirtual": false,
+     "eventScore": "60:70",
+     "marketName": "1st half - total",
+     "competitors": [
+      {
+       "id": 45206,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45053,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 68,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T23:33:57.21Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5756782554,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 12.825,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4944102054,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"145.5\"}",
+     "catId": 522,
+     "price": 2.25,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376484,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877559997,
+     "eventDate": "2026-12-09T00:30:00Z",
+     "eventName": "Texas Tech Red Raiders vs. Nebraska-Omaha Mavericks",
+     "isVirtual": false,
+     "eventScore": "79:38",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44545,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45359,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944838113,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"161.5\"}",
+     "catId": 522,
+     "price": 2.85,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376488,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877759280,
+     "eventDate": "2026-12-09T01:00:00Z",
+     "eventName": "UT Austin Longhorns vs. Jackson State Tigers",
+     "isVirtual": false,
+     "eventScore": "83:41",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44553,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45335,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944250431,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"159.0\"}",
+     "catId": 522,
+     "price": 2,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376507,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877598437,
+     "eventDate": "2026-12-09T01:00:00Z",
+     "eventName": "Southern Methodist Mustangs vs. UTSA Roadrunners",
+     "isVirtual": false,
+     "eventScore": "103:46",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44483,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44937,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T23:31:06.91Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5756776205,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 12.608784,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4944873016,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"162.0\"}",
+     "catId": 522,
+     "price": 2.07,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18586787,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877770997,
+     "eventDate": "2026-12-09T00:00:00Z",
+     "eventName": "Cornell Big Red vs. Albany Great Danes",
+     "isVirtual": false,
+     "eventScore": "89:70",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 45064,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44463,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4947311491,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"71.5\"}",
+     "catId": 522,
+     "price": 3,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376497,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878453641,
+     "eventDate": "2026-12-09T00:00:00Z",
+     "eventName": "UAB Blazers vs. Belmont Bruins",
+     "isVirtual": false,
+     "eventScore": "62:68",
+     "marketName": "1st half - total",
+     "competitors": [
+      {
+       "id": 44928,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45316,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 68,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944152980,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"148.0\"}",
+     "catId": 522,
+     "price": 2.0304,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376506,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877579923,
+     "eventDate": "2026-12-09T00:00:00Z",
+     "eventName": "Monmouth Hawks vs. La Salle Explorers",
+     "isVirtual": false,
+     "eventScore": "68:73",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 45142,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44506,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T23:29:05.03Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5754324518,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 16.77561,
+   "unitStake": 36.58,
+   "combLength": 3,
+   "finalStake": 36.58,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4935858453,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"25.5\"}",
+     "catId": 1133,
+     "price": 1.8334,
+     "isLive": false,
+     "status": 2,
+     "champId": 16808,
+     "eventId": 18305575,
+     "sportId": 66,
+     "isBanker": false,
+     "marketId": 1874787156,
+     "eventDate": "2026-12-08T20:00:00Z",
+     "eventName": "AEK vs. Galatasaray",
+     "isVirtual": false,
+     "eventScore": "3:3",
+     "marketName": "Total Fouls",
+     "competitors": [
+      {
+       "id": 43866,
+       "name": "(omitido)"
+      },
+      {
+       "id": 43743,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 1,
+     "isBetBuilder": false,
+     "marketTypeId": 15740,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944850739,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"138.5\"}",
+     "catId": 522,
+     "price": 3,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18376498,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877764224,
+     "eventDate": "2026-12-09T00:00:00Z",
+     "eventName": "St. Joseph's Hawks vs. Boston University Terriers",
+     "isVirtual": false,
+     "eventScore": "74:63",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44499,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45289,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4928564759,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"0.5\",\"29\":\"sa:player:nhl-8476881\",\"86\":\"VGK\"}",
+     "catId": 638,
+     "price": 3.05,
+     "isLive": false,
+     "status": 2,
+     "champId": 3232,
+     "eventId": 18336941,
+     "sportId": 70,
+     "isBanker": false,
+     "marketId": 1872258937,
+     "eventDate": "2026-12-09T00:00:00Z",
+     "eventName": "Montreal Canadiens vs. Vegas Golden Knights",
+     "isVirtual": false,
+     "eventScore": "3:5",
+     "marketName": "Assists O/U (incl. OT)",
+     "competitors": [
+      {
+       "id": 48687,
+       "name": "(omitido)"
+      },
+      {
+       "id": 48710,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 16,
+     "isBetBuilder": false,
+     "marketTypeId": 770,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 36.58,
+   "createdDate": "2026-12-08T17:09:50.98Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5754313273,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 8.74293,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4947151398,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"19\":\"-3.5\"}",
+     "catId": 522,
+     "price": 2.55,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18586679,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878389710,
+     "eventDate": "2026-12-08T23:30:00Z",
+     "eventName": "Kansas City Roos vs. Denver Pioneers",
+     "isVirtual": false,
+     "eventScore": "74:77",
+     "marketName": "1st half - handicap",
+     "competitors": [
+      {
+       "id": 45345,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45294,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 66,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1714,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4947006958,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1133,
+     "price": 1.7143,
+     "isLive": false,
+     "status": 0,
+     "champId": 4393,
+     "eventId": 18564875,
+     "sportId": 66,
+     "isBanker": false,
+     "marketId": 1878335694,
+     "eventDate": "2026-12-09T12:30:00Z",
+     "eventName": "LASK U19 vs. Fenerbahce U19",
+     "isVirtual": false,
+     "eventScore": "0:0",
+     "marketName": "1x2",
+     "competitors": [
+      {
+       "id": 3628467,
+       "name": "(omitido)"
+      },
+      {
+       "id": 61327,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 1,
+     "isBetBuilder": false,
+     "marketTypeId": 1,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944846852,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"166.0\"}",
+     "catId": 522,
+     "price": 2,
+     "isLive": false,
+     "status": 2,
+     "champId": 2979,
+     "eventId": 18376486,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877762867,
+     "eventDate": "2026-12-09T02:00:00Z",
+     "eventName": "Colorado State Rams vs. Queens Royals",
+     "isVirtual": false,
+     "eventScore": "88:85",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 45232,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45424,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T17:08:21.12Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5754301441,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "USD",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 8.190039,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4945429123,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 1.95,
+     "isLive": false,
+     "status": 2,
+     "champId": 5363,
+     "eventId": 18650243,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1877928941,
+     "eventDate": "2026-12-08T17:10:00Z",
+     "eventName": "Filip Theodor vs. Volny, Jakub",
+     "isVirtual": false,
+     "eventScore": "2:3",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 361866,
+       "name": "(omitido)"
+      },
+      {
+       "id": 2712781,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4943123419,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"19\":\"-4.5\"}",
+     "catId": 1061,
+     "price": 2.2,
+     "isLive": false,
+     "status": 1,
+     "champId": 3450,
+     "eventId": 18559935,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877218481,
+     "eventDate": "2026-12-08T18:00:00Z",
+     "eventName": "Vienna vs. Parnu",
+     "isVirtual": false,
+     "eventScore": "85:79",
+     "marketName": "1st half - handicap",
+     "competitors": [
+      {
+       "id": 45881,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44423,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 66,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1715,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944766800,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"144.5\"}",
+     "catId": 522,
+     "price": 1.9091,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18376502,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877737715,
+     "eventDate": "2026-12-08T23:30:00Z",
+     "eventName": "St. John's Red Storm vs. Wagner Seahawks",
+     "isVirtual": false,
+     "eventScore": "85:55",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44557,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45327,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T17:06:47.01Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5753404575,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 1,
+   "currency": "USD",
+   "totalWin": 316.81,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 7.920288,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4936887227,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"46.5\",\"17\":\"1\"}",
+     "catId": 617,
+     "price": 1.8,
+     "isLive": false,
+     "status": 1,
+     "champId": 3192,
+     "eventId": 18616730,
+     "sportId": 69,
+     "isBanker": false,
+     "marketId": 1875136635,
+     "eventDate": "2026-12-08T21:30:00Z",
+     "eventName": "Guarulhos vs. Norde Volei",
+     "isVirtual": false,
+     "eventScore": "0:3",
+     "marketName": "First set - total points",
+     "competitors": [
+      {
+       "id": 131834,
+       "name": "(omitido)"
+      },
+      {
+       "id": 1538194,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 19,
+     "isBetBuilder": false,
+     "marketTypeId": 310,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944258664,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"46.5\",\"17\":\"1\"}",
+     "catId": 1020,
+     "price": 1.8334,
+     "isLive": false,
+     "status": 1,
+     "champId": 3175,
+     "eventId": 18554172,
+     "sportId": 69,
+     "isBanker": false,
+     "marketId": 1877601950,
+     "eventDate": "2026-12-08T19:30:00Z",
+     "eventName": "Civitanova vs. Trentino",
+     "isVirtual": false,
+     "eventScore": "3:2",
+     "marketName": "First set - total points",
+     "competitors": [
+      {
+       "id": 48314,
+       "name": "(omitido)"
+      },
+      {
+       "id": 48317,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 19,
+     "isBetBuilder": false,
+     "marketTypeId": 310,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4946844572,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"77.5\"}",
+     "catId": 522,
+     "price": 2.4,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18376505,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1878272764,
+     "eventDate": "2026-12-09T00:00:00Z",
+     "eventName": "Minnesota Golden Gophers vs. Illinois Fighting Illini",
+     "isVirtual": false,
+     "eventScore": "77:91",
+     "marketName": "1st half - total",
+     "competitors": [
+      {
+       "id": 44826,
+       "name": "(omitido)"
+      },
+      {
+       "id": 44819,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 68,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T14:27:53.66Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5753399016,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 1,
+   "currency": "USD",
+   "totalWin": 731.75,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 18.293856,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4944108702,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"142.0\"}",
+     "catId": 522,
+     "price": 2.3334,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18586780,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877562835,
+     "eventDate": "2026-12-09T05:00:00Z",
+     "eventName": "Ball State Cardinals vs. Evansville Purple Aces",
+     "isVirtual": false,
+     "eventScore": "67:76",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44785,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45203,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4944368493,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"138.5\"}",
+     "catId": 522,
+     "price": 2.8,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18587020,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877635848,
+     "eventDate": "2026-12-09T02:00:00Z",
+     "eventName": "Montana Grizzlies vs. South Dakota Coyotes",
+     "isVirtual": false,
+     "eventScore": "58:65",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 44568,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45352,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4945010851,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"133.5\"}",
+     "catId": 522,
+     "price": 2.8,
+     "isLive": false,
+     "status": 1,
+     "champId": 2979,
+     "eventId": 18376492,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1877811508,
+     "eventDate": "2026-12-09T01:00:00Z",
+     "eventName": "Texas State Bobcats vs. Texas Rio Grande Valley Vaqueros",
+     "isVirtual": false,
+     "eventScore": "57:51",
+     "marketName": "Total (incl. OT)",
+     "competitors": [
+      {
+       "id": 45339,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45363,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 225,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-08T14:26:33.44Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  }
+ ]
+}

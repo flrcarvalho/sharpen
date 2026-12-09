@@ -421,6 +421,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # 13ª casa Altenar (s473), a 1ª que veio pelo ENSINO (pacote #1, Gabriel). Grafia da BASE:
     # `Velvetspin` em `parceiros` e `casas_meta` (1 linha cada, 04/12/2026); nenhum bilhete.
     "VELVETSPIN":     "Velvetspin",
+    # 14ª casa Altenar (s474), a 2ª que veio pelo ENSINO (pacote #5, Feca). Grafia nova: nenhuma
+    # linha com `bluff` em `bilhetes` nem em `parceiros` (medido em 09/12/2026).
+    "BETBLUFF":       "Betbluff",
     "JOGODEOURO":     "Jogo de Ouro",
     "JONBET":         "Jonbet",
     "KINGPANDA":      "KingPanda",
@@ -1475,6 +1478,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     "99PLAY",
     # Velvetspin (s473) — 13ª casa Altenar. Numérico de 10 dígitos (`5735682361`, pacote de ensino #1).
     "VELVETSPIN",
+    # Betbluff (s474) — 14ª casa Altenar. Numérico de 10 dígitos (`5757202546`, pacote de ensino #5).
+    "BETBLUFF",
     "PITACO",
     "NOVIBET",
     "SPORTINGBET",
@@ -3532,7 +3537,9 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            # CHUTEDASORTE 0.8.2 (s473): antes não há inject nem ramo da casa.
                            "CHUTEDASORTE": "0.8.2",
                            # SUPERSCORE 0.8.3 (s474): antes o manifest não injeta o cds_inject no host.
-                           "SUPERSCORE": "0.8.3"}
+                           "SUPERSCORE": "0.8.3",
+                           # BETBLUFF 0.8.4 (s474): antes não há host no manifest nem ramo da casa.
+                           "BETBLUFF": "0.8.4"}
 
 
 def _versao_minima(casa_key: str) -> str:

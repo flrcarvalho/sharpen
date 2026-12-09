@@ -67,6 +67,9 @@ const CASA_HOSTS = {
   "99play":     ["99play.io"],
   // 13ª casa Altenar (s473), veio pelo ensino · `integration=apuesterapido4`, SDK em `/sports`.
   "Velvetspin": ["velvetspin.io"],
+  // 14ª casa Altenar (s474), veio pelo ensino · `integration=betbluff.io`. Espelho NUMERADO:
+  // número novo precisa entrar aqui, no manifest e no `_HOSTS_POR_CASA`.
+  "Betbluff":   ["betbluff10.io", "betbluff.io"],
   "Betfast":    ["betfast.bet.br"],   // espelho da Tivo · `hostBate` cobre o www por sufixo
   "Faz1bet":    ["faz1.bet.br"],      // 3ª casa BetConstruct (s284) · o domínio não tem o "bet"
   "MyStake":    ["mystake.bet", "mystake.com", "mystake2.com"],   // 4ª BetConstruct (s392)
@@ -454,6 +457,7 @@ async function capturar() {
                 : casa === "Sportaza" ? "vb_inject.js"
                 : casa === "99play" ? "vb_inject.js"
                 : casa === "Velvetspin" ? "vb_inject.js"
+                : casa === "Betbluff" ? "vb_inject.js"
                 : casa === "Betnacional" ? "bnc_inject.js"
                 // Betboom é espelho da Jonbet (mesmo motor BetBy/sptpub, mesmo endpoint
                 // `/api/v1/my_bets/list`): MESMO inject, de propósito.
