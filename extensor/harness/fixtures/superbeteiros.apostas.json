@@ -1,0 +1,124 @@
+{
+ "apostas": [
+  {
+   "em": "2026-12-08T11:30:24.350383+00:00",
+   "id": "232cf23a-bdda-4c6b-b067-39b28f3062d8",
+   "odd": 4.83,
+   "ref": "OQ-RFGR-DE32",
+   "legs": {
+    "v2:2026120878ACD6FE#0": {
+     "v2": {
+      "fontes": {
+       "regra": "ganhou",
+       "grader": "ganhou"
+      },
+      "motivo": "duas_fontes",
+      "antecipada": false
+     },
+     "pick": "Evan Bouchard Menos de 0.5",
+     "event": "Minnesota Wild x Edmonton Oilers",
+     "market": "Assistências do Jogador (inclui prorrogação)",
+     "outcome": "won",
+     "score_ft": "1×5",
+     "away_team": "Edmonton Oilers",
+     "home_team": "Minnesota Wild",
+     "away_goals": 5,
+     "home_goals": 1,
+     "is_finished": true,
+     "outcome_label": "GANHOU",
+     "outcome_explanation": "Evan Bouchard: valor 0 under 0.5; grader ganhou"
+    },
+    "v2:20261208E5AF51C5#1": {
+     "v2": {
+      "fontes": {
+       "regra": "ganhou",
+       "grader": "ganhou"
+      },
+      "motivo": "duas_fontes",
+      "antecipada": false
+     },
+     "pick": "Mantova",
+     "event": "LR Vicenza Virtus x Mantova",
+     "market": "1º Tempo - Mais Escanteios",
+     "outcome": "won",
+     "score_ft": "1×4",
+     "away_team": "Mantova",
+     "home_team": "LR Vicenza Virtus",
+     "away_goals": 4,
+     "home_goals": 1,
+     "is_finished": true,
+     "outcome_label": "GANHOU",
+     "outcome_explanation": "placar 2-5; grader ganhou"
+    }
+   },
+   "pago": 1932,
+   "vale": null,
+   "turbo": null,
+   "valor": 400,
+   "origem": "v2",
+   "pernas": [
+    {
+     "pa": false,
+     "cru": {
+      "name": "<REDIGIDO>",
+      "market": "Player Assists",
+      "points": 0.5,
+      "market_id": "player_assists",
+      "player_id": "1E7F260D3428",
+      "fixture_id": "2026120878ACD6FE",
+      "selection_line": "under"
+     },
+     "odd": 2.16,
+     "sel": "Evan Bouchard Menos de 0.5",
+     "jogo": "2026120878ACD6FE",
+     "tipo": "simples",
+     "vivo": false,
+     "regra": {
+      "ganha": "Evan Bouchard tiver zero assistências",
+      "notas": [
+       "Vale no jogo, incluindo a prorrogação.",
+       "Só vale se o jogador entrar em campo; se não jogar, a aposta é devolvida (regra da bet365).",
+       "Gol na disputa de pênaltis não conta para o jogador."
+      ],
+      "perde": "Evan Bouchard tiver 1 ou mais assistências",
+      "texto": "Ganha se Evan Bouchard tiver zero assistências. Perde se Evan Bouchard tiver 1 ou mais assistências. Vale no jogo, incluindo a prorrogação. Só vale se o jogador entrar em campo; se não jogar, a aposta é devolvida (regra da bet365). Gol na disputa de pênaltis não conta para o jogador.",
+      "devolve": null
+     },
+     "evento": "Minnesota Wild x Edmonton Oilers",
+     "status": "open",
+     "mercado": "Assistências do Jogador (inclui prorrogação)"
+    },
+    {
+     "pa": false,
+     "cru": {
+      "name": "<REDIGIDO>",
+      "market": "1st Half Most Corners 3-Way",
+      "team_id": "BEC861A043D9",
+      "market_id": "1st_half_most_corners_3-way",
+      "fixture_id": "20261208E5AF51C5"
+     },
+     "odd": 2.24,
+     "sel": "Mantova",
+     "jogo": "20261208E5AF51C5",
+     "tipo": "simples",
+     "vivo": false,
+     "regra": {
+      "ganha": "Mantova tiver mais escanteios que LR Vicenza Virtus",
+      "notas": [
+       "Vale no 1º tempo (acréscimos contam)."
+      ],
+      "perde": "empatarem ou Mantova tiver menos",
+      "texto": "Ganha se Mantova tiver mais escanteios que LR Vicenza Virtus. Perde se empatarem ou Mantova tiver menos. Vale no 1º tempo (acréscimos contam).",
+      "devolve": null
+     },
+     "evento": "LR Vicenza Virtus x Mantova",
+     "status": "open",
+     "mercado": "1º Tempo - Mais Escanteios"
+    }
+   ],
+   "status": "settled",
+   "retorno": 1932,
+   "resultado": "won"
+  }
+ ]
+}

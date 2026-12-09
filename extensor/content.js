@@ -555,6 +555,33 @@
     }
   });
 
+  // Bilhetes da SUPER BETEIROS (plataforma OddsIQ) capturados pelo oq_inject.js (mundo MAIN) —
+  // `GET /bets/c/_api/<portal>/v2/apostas?limite=…` (s474, a 3ª plataforma nova que veio pelo
+  // ensino). O inject busca a frio, só com o cookie: a lista NÃO pagina no servidor (50 da tela;
+  // cheia, pede o limite alto). `oqById` guarda 1 bilhete por `ref`; a LIQUIDADA vence a aberta.
+  const oqById = new Map();          // ref → bilhete
+  let oqFimReal = false;
+  let oqHookVivo = false, oqRespostas = 0, oqSemLogin = false, oqSemUrl = false, oqCheio = false;
+  const _abertaOQ = (b) => b.status !== "settled";
+  window.addEventListener("message", (ev) => {
+    const d = ev.data;
+    if (d && d.__sharpenupOQData) {
+      if (d.hook) oqHookVivo = true;
+      if (typeof d.respostas === "number") oqRespostas = d.respostas;
+      oqSemLogin = !!d.semLogin;
+      oqSemUrl = !!d.semUrl;
+      oqCheio = !!d.cheio;
+      if (Array.isArray(d.bilhetes)) {
+        for (const b of d.bilhetes) {
+          if (!b || !b.id) continue;
+          const ex = oqById.get(b.id);
+          if (!ex || _abertaOQ(ex) || !_abertaOQ(b)) oqById.set(b.id, b);
+        }
+      }
+      if (d.fim) oqFimReal = true;
+    }
+  });
+
   // Bilhetes da EPICBET capturados pelo eb_inject.js (mundo MAIN) — API tRPC
   // `ticket.listWithMatchInfo`, plataforma PRÓPRIA (s462). O painel pede 3 por página; o inject
   // pede `pending` e `settled` de 25 em 25 só com o cookie, até o `count`. `ebById` guarda 1
@@ -1850,6 +1877,11 @@
       // A Superscore (s474, `superscore.pro`, ensino #3) é ESPELHO: mesma API, mesmas chaves;
       // o inject só aceita o host da aba, então não há nada da casa a trocar aqui.
       blocos = await roboCDSPassive(ctx);
+    } else if (casa === "superbeteiros") {
+      // Busca ativa (oq_inject, plataforma OddsIQ — s474, veio pelo ensino). O inject pede
+      // `GET /bets/c/_api/<portal>/v2/apostas` só com o cookie (sem paginação no servidor). SEM
+      // fallback de texto: a casa entrou sem leitura de card.
+      blocos = await roboOQPassive(ctx);
     } else if (casa === "epicbet") {
       // Busca ativa (eb_inject, plataforma PRÓPRIA, tRPC — s462). O painel "My Bets" pede 3 por
       // página e anda por botões: o inject pede `pending` e `settled` de 25 em 25 só com o
@@ -2157,6 +2189,12 @@
         superscore: { nome: "Superscore", hook: cdsHookVivo, resp: cdsRespostas, vistos: cdsById.size,
                       extra: cdsSemLogin ? " · faça login em superscore.pro e rode de novo"
                            : (cdsRespostas === 0 ? " · abra superscore.pro logado e rode de novo" : "") },
+        // Super Beteiros (s474): sem portal o inject não pede nada; lista CHEIA = parcial.
+        superbeteiros: { nome: "Superbeteiros", hook: oqHookVivo, resp: oqRespostas, vistos: oqById.size,
+                         extra: oqSemLogin ? " · faça login em superbeteiros.com e rode de novo"
+                              : oqSemUrl ? " · abra Minhas apostas em superbeteiros.com e rode de novo"
+                              : oqCheio ? " · a casa só devolveu as últimas " + oqById.size + " apostas; as mais antigas ficaram de fora"
+                              : (oqRespostas === 0 ? " · abra superbeteiros.com logado e rode de novo" : "") },
         oddsturbo:  { nome: "Oddsturbo",  hook: otHookVivo, resp: otRespostas, vistos: otById.size,
                       extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em oddsturbo.com e rode de novo"
                            : (otRespostas === 0 ? " · faça login em oddsturbo.com, abra Minhas apostas e rode de novo" : "") },
@@ -6091,6 +6129,129 @@
     console.log("[SharpenUp] Chute da Sorte: " + blocos.length + " bilhete(s) · cdsById=" + cdsById.size +
                 " · hook=" + cdsHookVivo + " · respostas=" + cdsRespostas + " · semLogin=" + cdsSemLogin +
                 " · fimReal=" + cdsFimReal);
+    return blocos;
+  }
+
+  // ── Super Beteiros (plataforma OddsIQ, `superbeteiros.com` — s474) ───────────────
+  // Formata 1 bilhete de `GET /bets/c/_api/<portal>/v2/apostas` (normalizado pelo oq_inject) no
+  // bloco que a IA lê. Gravação de ensino #4 (09/12/2026, conta do Gabriel: UMA dupla ganha,
+  // 400 @ 4,83, pagou 1932); o resto do vocabulário saiu do JS público do site. NÃO HÁ leitura de
+  // card: o valor esperado sai do dinheiro (CASA_SUPERBETEIROS.md).
+  //   • dinheiro em número (assumido REAL): `valor` (stake), `pago` (o que pagou; nullable),
+  //     `retorno` (o potencial, só na aberta).
+  //   • a perna da LIQUIDADA continua `status: open`: o resultado da perna vem do `legs`.
+  //   • a casa não publica o início do evento: a data do bloco é a COLOCAÇÃO (como a 3et).
+  // O que NÃO se decide aqui: status desconhecido sobe cru, "a conferir", com a rede do dinheiro
+  // (pago = stake ⇒ V). Sem amostra (a conferir): turbo, vale, criar aposta, pagamento
+  // antecipado, perna meia e origem v1.
+  const _PERNA_OQ = { won: "ganha", lost: "perdida", void: "anulada", half_won: "meio ganha",
+                      half_lost: "meio perdida", "": "em aberto" };
+
+  function _semAmostraOQ(b) {
+    const out = [];
+    const sels = b.sels || [];
+    if (b.origem && b.origem !== "v2") out.push("origem " + b.origem);
+    if (b.turbo) out.push("turbo");
+    if (b.vale) out.push("vale");
+    if (sels.some((s) => s.tipo === "criar" || (s.subs || []).length)) out.push("criar aposta");
+    if (sels.some((s) => s.antecipado)) out.push("pagamento antecipado");
+    if (sels.some((s) => /^half_/.test(s.status))) out.push("perna meia");
+    return out;
+  }
+
+  function _resultadoOQ(b) {
+    const cru = "status \"" + b.status + "\" · resultado \"" + b.resultado + "\"";
+    if (_abertaOQ(b)) return "em aberto (aguardando resultado — NÃO liquidar; sem resultado)";
+    const st = b.stake, pay = b.retorno;
+    const sem = _semAmostraOQ(b);
+    if (sem.length) return cru + " com " + sem.join(", ") + ", sem amostra medida desta casa (a conferir — não liquidar automaticamente)";
+    if (!(st > 0)) return cru + " sem stake (a conferir — não liquidar automaticamente)";
+    // Rede do dinheiro (CLAUDE.md): liquidada com pago = stake é V, qualquer que seja o rótulo.
+    if (pay != null && Math.abs(pay - st) < 0.005) return "Devolvida (pago = stake, " + cru + ") → V";
+    if (b.resultado === "won" && pay != null && b.odd > 1 && Math.abs(pay - st * b.odd) <= 0.01)
+      return "Ganhou → W (retorno R$ " + _brl(pay) + ")";
+    // Perdida: o rótulo não foi medido (a tela chama de perdida todo resultado que não é won/void);
+    // exige o dinheiro zerado E uma perna perdida no `legs`.
+    if (b.resultado !== "won" && b.resultado !== "void" && !pay && (b.sels || []).some((s) => s.status === "lost"))
+      return "Perdeu → L";
+    return "Pago " + (pay == null ? "(nulo)" : "R$ " + _brl(pay)) + " com " + cru +
+           " (não fecha stake × odd: cashout, perna meia ou status não medido; a conferir — não liquidar automaticamente)";
+  }
+
+  function formatTicketOQ(b) {
+    const L = [];
+    L.push("[Código: " + b.id + "]");
+    // A casa não publica o início do evento: a data da linha é a colocação (CASA_SUPERBETEIROS §4).
+    const dh = _dhJB(b.ts);
+    if (dh) L.push("Data (colocação): " + dh);
+    L.push("Stake: " + _brl(b.stake));
+    L.push("Status: " + _resultadoOQ(b));
+    L.push("Status (API): status " + (b.status || "?") + " · resultado " + (b.resultado || "?") +
+           " · origem " + (b.origem || "?") + (b.numero ? " · id interno " + b.numero : ""));
+    if (b.odd != null) L.push("Odd: " + _odd(b.odd));
+    const n = (b.sels || []).length;
+    L.push("Tipo: " + (n === 1 ? "Simples" : n >= 2 ? "Múltipla (" + n + " seleções)" : "sem pernas"));
+    if (_abertaOQ(b) && b.potencial > 0) L.push("Retorno potencial: R$ " + _brl(b.potencial));
+    L.push("Seleções:");
+    for (const s of (b.sels || [])) {
+      const bits = [];
+      if (s.mercado) bits.push(s.mercado + ":");
+      bits.push(s.label || "");
+      bits.push("[perna " + (_PERNA_OQ[s.status] || "status " + s.status) + "]");
+      L.push("- " + bits.join(" ").trim());
+      const ctx2 = [];
+      if (s.jogo) ctx2.push("Jogo: " + s.jogo);
+      if (s.placar) ctx2.push("placar final " + s.placar);
+      if (s.aoVivo) ctx2.push("ao vivo");
+      if (ctx2.length) L.push("    " + ctx2.join(" · "));
+      for (const x of (s.subs || [])) L.push("    Seleção do criar aposta: " + [x.mercado, x.label].filter(Boolean).join(": "));
+      if (s.odd != null && n > 1) L.push("    Odd da seleção: " + _odd(s.odd));
+    }
+    return L.join("\n");
+  }
+
+  async function roboOQPassive(ctx) {
+    const blocos = [], usados = new Set();
+    let travado = false;
+
+    const processar = () => {
+      const todos = Array.from(oqById.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      for (const b of todos) {
+        const cod = String(b.id || "").toUpperCase();
+        if (!cod || usados.has(cod)) continue;
+        if (ctx.stopId && cod === ctx.stopId) { travado = true; return; }
+        usados.add(cod);
+        // Janela de dias corta só as LIQUIDADAS (pela colocação); aberta nunca.
+        const dt = (b.ts != null && isFinite(b.ts)) ? b.ts * 1000 : NaN;
+        const passou = !_abertaOQ(b) && !isNaN(dt) && dt < ctx.cutoff && dt > ctx.pisoSanidade;
+        blocos.push(formatTicketOQ(b));
+        ctx.painel.contador.textContent = blocos.length + " bilhete" + (blocos.length === 1 ? "" : "s");
+        if (passou) { travado = true; return; }
+      }
+    };
+
+    // Rodada nova começa do zero (lição da s393, DEX Sport): o inject zera o lado dele no
+    // mesmo pedido e busca de novo.
+    oqById.clear();
+    oqFimReal = false;
+    try { window.postMessage({ __sharpenupOQReq: true }, "*"); } catch (e) {}
+    await sleep(400);
+    processar();
+
+    let voltas = 0, ultTotal = -1, ultCresceu = Date.now();
+    while (!ctx.parar() && !travado && !oqFimReal && voltas < 600) {
+      voltas++;
+      await sleep(500);
+      processar();
+      if (travado) break;
+      if (oqById.size > ultTotal) { ultTotal = oqById.size; ultCresceu = Date.now(); }
+      else if (Date.now() - ultCresceu > 15000) break;
+    }
+    await sleep(400);
+    processar();
+    console.log("[SharpenUp] Super Beteiros: " + blocos.length + " bilhete(s) · oqById=" + oqById.size +
+                " · hook=" + oqHookVivo + " · respostas=" + oqRespostas + " · semLogin=" + oqSemLogin +
+                " · semUrl=" + oqSemUrl + " · cheio=" + oqCheio + " · fimReal=" + oqFimReal);
     return blocos;
   }
 

@@ -75,6 +75,7 @@ const CASA_ICONS={
   'Oddsturbo':'https://www.google.com/s2/favicons?sz=128&domain=oddsturbo.com',   // s473
   'Chute da Sorte':'https://www.google.com/s2/favicons?sz=128&domain=br-chutedasorte.com',   // s473, veio pelo ensino
   'Superscore':'https://www.google.com/s2/favicons?sz=128&domain=superscore.pro',   // s474, espelho da Chute da Sorte (ensino)
+  'Superbeteiros':'https://www.google.com/s2/favicons?sz=128&domain=superbeteiros.com',   // s474, plataforma OddsIQ (ensino)
   'GiroCerto':'https://www.google.com/s2/favicons?sz=128&domain=girocerto.fun',   // s455
   'Epicbet':'https://www.google.com/s2/favicons?sz=128&domain=epicbet.com',   // s462
   'Vem com Sorte':'https://www.google.com/s2/favicons?sz=128&domain=vemcomsorte.com',   // s467
@@ -213,6 +214,7 @@ const HOUSE_DOMAIN={
   'Oddsturbo':'oddsturbo.com',   // s473, domínio do recon
   'Chute da Sorte':'br-chutedasorte.com',   // s473, domínio da gravação de ensino
   'Superscore':'superscore.pro',   // s474, domínio da gravação de ensino #3
+  'Superbeteiros':'superbeteiros.com',   // s474, domínio da gravação de ensino #4
   'Epicbet':'epicbet.com',       // s462, domínio medido no recon
   'Vem com Sorte':'vemcomsorte.com',   // s467, domínio medido no recon
   '99play':'99play.io',

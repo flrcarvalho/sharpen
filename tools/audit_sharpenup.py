@@ -207,6 +207,8 @@ CODIGO_EXEMPLO: dict[str, str] = {
     "CHUTEDASORTE": "V5A8NSCQ",
     # Superscore (s474): a simples ganha de basquete da gravação de ensino #3 (R$ 825 @ 2,06, pagou 1.699,50).
     "SUPERSCORE": "79KGCXX8",
+    # Super Beteiros (s474): a dupla ganha da gravação de ensino #4 (R$ 400 @ 4,83, pagou 1.932).
+    "SUPERBETEIROS": "OQ-RFGR-DE32",
     # Epicbet (s462): a ganha de 20/11/2026 (40 USDT @7,14, payout 285,6), conta do recon.
     # `sequence` (o "ID" do card), nunca o `bet.id` (39939822).
     "EPICBET":    "11",

@@ -337,6 +337,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # Espelho da Chute da Sorte (s474, ensino #3, Gabriel). Grafia da BASE: `Superscore` em
     # `parceiros`, `casas_meta`, `correcoes` e nos 2 bilhetes por print (09/12/2026), uma só.
     "SUPERSCORE":     "Superscore",
+    # Plataforma OddsIQ (s474, ensino #4, Gabriel). Grafia da BASE: `Superbeteiros` (1 conta e
+    # 1 bilhete por print, audit_grafias de 09/12/2026); a marca escreve `Super Beteiros`.
+    "SUPERBETEIROS":  "Superbeteiros",
     # Plataforma PRÓPRIA (s462, `epicbet.com`, API tRPC `ticket.listWithMatchInfo`). A base JÁ
     # tinha a casa, por print, como `Epicbet` (medido em 21/11/2026: 10 bilhetes, 1 conta, 10
     # correcoes, 4 uso_tokens, uma grafia só em bilhetes/parceiros), então vale a da base.
@@ -1456,6 +1459,9 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # Superscore (s474) — espelho da Chute da Sorte: mesmo `code` de 8 caracteres (`79KGCXX8`).
     # O card mostra com hífen no meio (`79KG-CXX8`, os 2 prints de 09/12); a API manda sem.
     "SUPERSCORE",
+    # Super Beteiros (s474) — plataforma OddsIQ. ID = `ref` (`OQ-RFGR-DE32`, assumido: o card não
+    # foi lido). O `id` (UUID) é interno.
+    "SUPERBETEIROS",
     "BETPIX365",
     # Estrela Bet (s303) — 5ª casa Altenar. Mesmo espaço de IDs do motor: numérico de 10
     # dígitos, o mesmo número que o rodapé do card estampa como `ID:`.
@@ -3539,7 +3545,9 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            # SUPERSCORE 0.8.3 (s474): antes o manifest não injeta o cds_inject no host.
                            "SUPERSCORE": "0.8.3",
                            # BETBLUFF 0.8.4 (s474): antes não há host no manifest nem ramo da casa.
-                           "BETBLUFF": "0.8.4"}
+                           "BETBLUFF": "0.8.4",
+                           # SUPERBETEIROS 0.8.5 (s474): antes não há inject nem ramo da casa.
+                           "SUPERBETEIROS": "0.8.5"}
 
 
 def _versao_minima(casa_key: str) -> str:

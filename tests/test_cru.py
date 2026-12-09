@@ -42,6 +42,7 @@ FIX = Path(__file__).resolve().parent.parent / "extensor" / "harness" / "fixture
 FIXTURES_POR_FAMILIA = {
     "cb": ["cloudbet.recon.json"],
     "cds": ["chutedasorte.todos.json", "chutedasorte.todos-antes.json", "superscore.todos.json"],
+    "oq": ["superbeteiros.apostas.json"],
     "cw": ["copawin.my-bets.json"],
     "gc": ["girocerto.bets.json", "girocerto.multiplas.json"],
     "ot": ["oddsturbo.aberto.json", "oddsturbo.resolvidas.json"],

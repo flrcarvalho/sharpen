@@ -1720,7 +1720,7 @@ já tem ~30 bilhetes capturados assim, logo a irmã está VIVA e o `code` é o d
 evento em 09/12), reparo por `scripts/reparar_duplicatas_codigo_ocr.py` com olho humano; (c)
 `_casaConectavel('Superscore')` em produção; (d) sair do `PRINT_LIBERADO` (`CASA_SUPERSCORE §14`).
 
-### 3.27 Super Beteiros (`superbeteiros.com`), ensinada pelo Gabriel em 09/12/2026 (pacote #4). **Plataforma nova (OddsIQ), plano pronto, falta implementar**
+### 3.27 Superbeteiros (`superbeteiros.com`), ensinada pelo Gabriel em 09/12/2026 (pacote #4). **No SharpenUp 0.8.5, falta a 1ª captura real**
 
 Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (a lista não traz identidade; o
 gravador apagou os `name` de time e seleção, de novo). **Plataforma OddsIQ** (`oddsiq.com.br`, que
@@ -1742,8 +1742,16 @@ perna em `outcome` (`won`/`lost`/`void`/`half_won`/`half_lost`), `turbo`, `vale`
 `odd`, régua do `_veredito_do_retorno`), não pelo rótulo, porque cashout e meia não têm rótulo
 próprio no bilhete; (3) DATA: a lista só traz `em`. O `fixture_id` começa por `AAAAMMDD`, mas
 deduzir a data dele é inferência (fuso desconhecido); decidir antes de implementar.
-**Falta:** (a) print do Gabriel com o código e o valor do card (`ref`? `400` em reais?);
-(b) decisão da data; (c) `/sharpenup-casa Super Beteiros` com ok do Feca; (d) a 1ª captura real.
+**Data decidida: a colocação** (`em`), como a 3et (o `fixture_id` seria data deduzida). O Gabriel
+confirmou que a conta só tem essa aposta. **Implementada no SharpenUp 0.8.5 (s474, 09/12)**, grafia da
+BASE `Superbeteiros` (1 conta e 1 bilhete por print; a da marca, `Super Beteiros`, deixaria a captura
+invisível): `oq_inject.js` (família pela PLATAFORMA, outra casa OddsIQ vira registro), `formatTicketOQ`/
+`roboOQPassive`, adaptador `oq` (22 testes, 10/10 mutações), harness `casos/superbeteiros.mjs` (15/15
+mutações), `CASA_SUPERBETEIROS.md`, versão mínima 0.8.5, `CASAS_COM_FICHA` e `PRINT_LIBERADO`.
+**Falta:** (a) a 1ª captura do Gabriel conferindo no card o código (`ref`) e os reais; (b) o bilhete
+de print já gravado: adotado pela Migração B' (`codigo_ocr`) ou duplicado (medir antes, só leitura);
+(c) `_casaConectavel('Superbeteiros')` em produção; (d) sair do `PRINT_LIBERADO` e entrar nas 3
+listas da Ficha; (e) teto real do `limite` no servidor, se a conta passar de 50 apostas.
 
 ### 3.28 Betbluff (`betbluff10.io`), ensinada pelo Feca em 09/12/2026 (pacote #5). **No SharpenUp 0.8.4, falta a 1ª captura real**
 
