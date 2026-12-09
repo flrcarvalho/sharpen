@@ -1,6 +1,6 @@
 ---
-description: Auditar um pacote de ensino de casa (o usuário gravou a página de apostas pelo New Bookies [Sharpenup]) e decidir o próximo passo
-argument-hint: "<id do pacote> <caminho do .json baixado>  (ex.: 7 C:\Users\Fernando\Downloads\ensino-7-oddsturbo.com.json)"
+description: Auditar um pacote de ensino de casa (o usuário gravou a página de apostas pelo New Bookies [Sharpenup]) e levar a casa até produção
+argument-hint: "<id do pacote> [caminho do .json baixado]  (ex.: 7  ou  7 C:\Users\Fernando\Downloads\ensino-7-oddsturbo.com.json)"
 allowed-tools: Read, Grep, Glob, Bash(python:*), Bash(node:*)
 ---
 
@@ -8,19 +8,23 @@ allowed-tools: Read, Grep, Glob, Bash(python:*), Bash(node:*)
 
 Contexto: `docs/PROPOSTA_ENSINAR_CASA.md` (§6 e §10). Um usuário liberado gravou a página de
 apostas de uma casa que o Sharpen não captura, e o aviso chegou no Telegram com o link
-`/admin/ensino/<id>`. O Feca baixou o `.json` (é preciso estar logado como admin) e passou o
-caminho aqui.
+`/admin/ensino/<id>`.
 
-**Na F1 a auditoria NÃO liga nem desliga casa nenhuma.** Ela responde quatro perguntas e
-entrega o próximo passo. Promover/corrigir/reverter linha gravada é da F2.
+**Vai até produção, sem parar para pedir ok** (decisão do Feca, 09/12/2026: "segue sempre até
+produção"). Auditoria → fixture → `/sharpenup-casa <Casa>` → gates → commit + push. Só para
+quando falta um dado que nenhuma fonte dá (passo 3) ou quando vaza dado pessoal (passo 1).
+Promover/corrigir/reverter linha JÁ gravada continua sendo da F2.
 
 ## 0. O arquivo é dado pessoal
 
 É o histórico de apostas de uma pessoa. **Fica fora do repo** (Downloads). Nunca copie para
 `extensor/`, `tests/` nem `Backups/`. Fixture só sai daqui ANONIMIZADA (passo 4).
 
-Se o caminho não existir, peça ao Feca para baixar pelo link do aviso. Não tente ler o banco
-de produção.
+**Baixe você mesmo** se o caminho não veio: no Chrome (`claude-in-chrome`), na origem
+`https://www.sharpen.bet`, `fetch('/admin/ensino/<id>', {credentials:'include'})` e salve o blob
+como `ensino-<id>-<host>.json` em Downloads (âncora com `download`). `401` = o Chrome está
+deslogado: peça ao Feca para entrar no sharpen.bet naquela aba e siga. Nunca digite senha. Não
+leia o banco de produção.
 
 ## 1. Leitura mecânica
 
@@ -60,9 +64,14 @@ Responda a tabela de decisão do `/sharpenup-recon` (passo 2) com o pacote na m�
 | Múltipla | 1º item: lista de seleções/pernas com mais de um elemento |
 | Odd na perdida bate com o card? | não dá para saber pelo pacote: vira pergunta ao usuário |
 
-**Falta algo** → escreva a mensagem pronta para o Feca mandar ao usuário, uma linha por
-pedido, em linguagem de apostador ("abra a aba de encerradas e role até o fim"), e pare. O
-usuário grava de novo e um pacote novo chega.
+**Falta algo** → antes de pedir regravação, procure no **JS público do site** (os chunks que
+a página carrega, baixados com `curl` para o scratchpad e lidos com `grep`): a chamada da lista
+com seus `params`, o schema (zod costuma vir inteiro) e o de-para de estado. Conta nova com 1 ou
+2 apostas não tem amostra maior para dar (pacote #4, Super Beteiros), e o bundle responde
+paginação e vocabulário sem conta nenhuma. Só o que nem o bundle diz (o código impresso no card,
+reais × centavos) vira pergunta ao usuário, em linguagem de apostador, e **não trava a
+implementação**: assuma o mais provável, escreva a suposição no `CASA_*.md` e a 1ª captura real
+confere.
 
 **Basta** → passo 4.
 
@@ -76,11 +85,15 @@ usuário grava de novo e um pacote novo chega.
 3. Entregue o plano do `/sharpenup-recon` (passo 4): modo, inject espelho, chave de dedup,
    fim autoritativo, armadilhas, plano da Ficha.
 
-**Não implemente nesta sessão.** O próximo passo é `/sharpenup-casa <Casa>`, com o ok do Feca.
+4. **Implemente na mesma sessão:** `/sharpenup-casa <Casa>` (espelho = registro; plataforma
+   nova = inject + formatador + Ficha + harness), `/sharpenup-validar`, commit + push. A casa
+   entra no `PRINT_LIBERADO` até a 1ª captura real, como Velvetspin e Chute da Sorte.
 
 ## 5. Feche o ciclo
 
-- Registre no `BACKLOG.md` (item da casa) que ela veio por ensino, com o id do pacote e o
-  usuário. A 1ª captura real dele é a validação.
+- Registre no `BACKLOG.md` (item da casa) que ela veio por ensino, com o id do pacote, o
+  usuário e a versão do SharpenUp em que entrou. A 1ª captura real dele é a validação.
+- Se a casa ganha recurso novo para o tester (ele passa a poder capturar), o aviso ao grupo
+  segue o `CLAUDE.md` (mensagem pronta, só envia com "pode mandar").
 - Some ao item 3.23 do BACKLOG: qual pacote, se a IA guia levou a uma amostra completa, e o
   custo em `uso_tokens` (`caminho='ensino'`). É a régua da revisão depois de 3 casas.
