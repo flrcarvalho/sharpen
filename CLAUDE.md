@@ -13,7 +13,7 @@ Casa tem **duas camadas independentes**. Confira qual você vai mexer:
 | Camada | O que é | Guia | Gate |
 |---|---|---|---|
 | **Leitura** | `casas/CASA_*.md` + registro no seletor/favicon. Já funciona por **print**. | [`docs/GUIA_NOVA_CASA.md`](docs/GUIA_NOVA_CASA.md) | `python tools/audit_casas.py` |
-| **Captura** | robô do SharpenUp lendo a API da casa. **12 pontos de registro** em 4 camadas. | [`docs/GUIA_CASA_SHARPENUP.md`](docs/GUIA_CASA_SHARPENUP.md) | `python tools/audit_sharpenup.py` |
+| **Captura** | robô do SharpenUp lendo a API da casa. **12 pontos de registro** em 4 camadas. | [`docs/GUIA_CASA_SHARPENUP.md`](docs/GUIA_CASA_SHARPENUP.md) | `python tools/audit_sharpenup.py` + `python tools/audit_ficha_railway.py` |
 
 Mapa do sistema: [`docs/SHARPENUP_ARQUITETURA.md`](docs/SHARPENUP_ARQUITETURA.md).
 Regressão da captura: `node extensor/harness/run.mjs` — **rode antes de todo commit que

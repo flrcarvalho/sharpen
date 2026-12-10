@@ -182,8 +182,10 @@ nova só está pronta com: o cru bastando sozinho para a Ficha (travado no harne
 da família em `app/adaptadores/<xx>.py` registrado em `ADAPTADORES`, `tests/test_adaptador_<xx>.py`
 provado por mutação, a medição nos crus reais (Ficha × IA) e a virada nas três listas da Railway
 (`FICHA_SOMBRA_CASAS`, `FICHA_CASAS_VIRADAS`, `EXTRACAO_SEM_PENSAMENTO`), seguida da semente do
-dicionário. Gate: o `audit_sharpenup` dá FAIL em família sem adaptador fora de
-`FAMILIAS_SEM_ADAPTADOR` (hoje só as .bet.br em banho-maria, decisão do Feca de 23/10/2026).
+dicionário. Gates: o `audit_sharpenup` dá FAIL em família sem adaptador fora de
+`FAMILIAS_SEM_ADAPTADOR` (hoje só as .bet.br em banho-maria, decisão do Feca de 23/10/2026), e o
+`tools/audit_ficha_railway.py` dá FAIL em casa de `CASAS_COM_FICHA` fora de qualquer uma das 3
+listas. **Toda casa nasce virada, sem exceção** (Feca, 10/12/2026); `--aplicar` faz a virada.
 Roteiro passo a passo: `/sharpenup-casa` Fase 6b.
 
 ---

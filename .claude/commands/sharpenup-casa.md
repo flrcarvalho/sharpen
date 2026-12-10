@@ -105,11 +105,16 @@ casa de captura cuja familia nao tem adaptador (lista de excecao com data:
 4. **Medir nos crus reais** (banco, so leitura): quantos aceitos/recusados e por que; e,
    quando ja ha linha da IA, resultado, data e odd Ficha × IA. Divergencia se explica caso a
    caso antes de virar (data: a Ficha segue o MASTER; odd: a da casa).
-5. **Virada** (depois do deploy): a casa entra em `FICHA_SOMBRA_CASAS`, `FICHA_CASAS_VIRADAS` e
-   `EXTRACAO_SEM_PENSAMENTO` (Railway, servico `extrator`). A CLI e bloqueada para o Claude:
-   entregue ao Feca o comando COMPLETO, numa linha, com os valores atuais + a casa
-   (`railway variables --service extrator --kv` para ler). Depois do redeploy,
-   `python scripts/semear_dicionario.py --aplicar`.
+5. **Virada, SEMPRE e na mesma sessao** (Feca, 10/12/2026: *"nao trabalhamos mais de outra
+   forma"*). Nao ha casa de captura pela IA, nem "ate a 1a captura provar o cru", nem lista de
+   excecao: a casa entra em `FICHA_SOMBRA_CASAS`, `FICHA_CASAS_VIRADAS` e
+   `EXTRACAO_SEM_PENSAMENTO` (Railway, servico `extrator`) assim que o deploy do adaptador
+   subir. O Claude faz: `python tools/audit_ficha_railway.py --aplicar` (le os valores atuais,
+   acrescenta toda casa de `CASAS_COM_FICHA` que faltar, um redeploy so). Sem script pesado de
+   banco no ar (s428). Depois do redeploy, `python scripts/semear_dicionario.py --aplicar`
+   (`DATABASE_URL` = URL publica). **Gate:** `python tools/audit_ficha_railway.py` verde.
+   Sem cru real ainda, vira do mesmo jeito: o que o adaptador nao conhece ele `Recusa`, e o
+   recusado vai a IA. A medicao do §4 roda quando o cru chegar.
 6. **1a captura virada** conferida no `virada_log` (pela_ficha × para_ia). `DIARIO.md` do
    projeto Ficha com a entrada da etapa.
 
@@ -159,5 +164,5 @@ existe porque ele foi esquecido vezes suficientes para o Feca pedir que virasse 
 ## Ao final
 
 Uma linha: casa X no modo Y, harness com N bilhetes verdes, audit sem FAIL,
-adaptador <xx> (N testes, M mutacoes, crus reais aceitos), virada pedida ao Feca,
+adaptador <xx> (N testes, M mutacoes, crus reais aceitos), virada feita (`audit_ficha_railway` verde),
 manifest 0.a.b -> 0.a.c, commit <hash> enviado, pendente = validacao ao vivo.

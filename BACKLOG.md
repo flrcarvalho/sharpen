@@ -59,19 +59,15 @@ o `docs/HISTORICO.md`. Este arquivo só guarda o que está **aberto**.
   tirar a mao do Feca: tarefa agendada na maquina dele ou cron externo (Cloudflare, precisa do
   acesso dele). Se o BCB desbloquear a Railway, o caminho normal volta sozinho e este item fecha.
 
-- **Ficha (s409): 1xBit e Kikobet fora da `EXTRACAO_SEM_PENSAMENTO`.** Sem amostra para provar o
-  fiscal: a 1xBit tem 8 apostas, todas perdidas; a Kikobet tem 3 ganhas, sem bloco na
-  `sombra_rotulos`. Quando houver ganha com bloco, rodar
-  `docs/PROJETO_FICHA_SHARPEN/medicoes/medir_fiscal_acha_retorno.py 1XBIT KIKOBET`; passou, entra.
 - **Ficha (s411): conferir a 1ª captura de cada casa VIRADA.** Em 12/10 ~19h40 UTC viraram
   MyStake, DEX, Bet Panda, Duel, Shuffle, Vavada, BetMartini e Megapari
   (`FICHA_CASAS_VIRADAS`, critério novo do Feca, `03_REGUA_NUMEROS §4`). Na 1ª captura de cada
   uma, conferir no banco: `ficha_virada` (decisão por código), `virada_log` (capturadas, pela
   Ficha, à IA, espera) e `medicoes/medir_virada_custo.py` (antes × depois); aposta nova com
-  `origem='ficha'`; recusada e termo fora do dicionário pela IA. PariPesa, SapphireBet, Betrebels, Betfury,
-  Betcoin e Kikobet entram quando o cru delas chegar: varrer os nomes de campo, ligar na sombra,
-  `scripts/reprocessar_ficha_cru.py`, `semear_dicionario.py --aplicar` e
-  `medicoes/medir_backtest_virada.py CASA`; zero dinheiro divergente sem explicação = vira.
+  `origem='ficha'`; recusada e termo fora do dicionário pela IA. **Desde 10/12 (s475) as 41 casas
+  de `CASAS_COM_FICHA` estão viradas, sem esperar cru** (gate `tools/audit_ficha_railway.py`).
+  Sem cru medido ainda: PariPesa, 1xBit, Kikobet e Superscore; quando o cru chegar, rodar a
+  medição Ficha × IA (`/sharpenup-casa` Fase 6b §4) e explicar toda divergência de dinheiro.
 - **Ficha (s413): 1win, blocos C e D, e o que a amostra não cobriu.** Captura no ar na
   SharpenUp 0.7.53 (família `tp`, cru desde o 1º dia, sem adaptador). Falta, nesta ordem: (1) o
   Feca atualizar para a 0.7.53 e capturar a 1win com F5 na aba (a 1ª captura pela extensão
@@ -2016,7 +2012,6 @@ endereço da Jack e compara os blocos byte a byte.
 - Se o popup disser "hook ATIVO · respostas 0" com o histórico aberto, o caminho da API é outro.
 - Trocar fixture e `CODIGO_EXEMPLO` (hoje emprestado da MyStake) pelos da conta real, e provar
   o botão Conectar em produção.
-- A Jack não está em `FICHA_CASAS_VIRADAS`: vai pela IA até a 1ª captura provar o cru.
 
 ### 4.0x Locasbet: validar ao vivo e trocar a fixture emprestada (s437). **VIVA, só no harness**
 
@@ -2033,7 +2028,6 @@ hosts da casa e compara os blocos byte a byte.
   (`USDT` no cadastro) contra o `CurrencySTR` do bilhete.
 - Trocar fixture e `CODIGO_EXEMPLO` (emprestado da MyStake) pelos da conta real, e provar o botão
   Conectar em produção (`_casaConectavel('Locasbet')` com controle negativo).
-- Fora de `FICHA_CASAS_VIRADAS`: vai pela IA até a 1ª captura provar o cru.
 
 ### 4.0n Vave: medir aberta, devolvida e cashout; virar a Ficha (s425, s427). **VIVA, ganha medida, adaptador escrito**
 
@@ -2201,12 +2195,12 @@ no host dela, pelos dois caminhos de widget. Grafia da base `99play` (1 conta do
 
 Depois dela: fixture da conta no harness, cards lidos na tela, `CODIGO_EXEMPLO` capturado,
 os 10 bilhetes de print do Jaao26 dedupando (Migração B'), `99PLAY` fora do `PRINT_LIBERADO`
-(decisão do Feca, 02/12/2026: só sai quando a captura for conferida) e nas 3 listas da Ficha
-(`FICHA_SOMBRA_CASAS`, `FICHA_CASAS_VIRADAS`, `EXTRACAO_SEM_PENSAMENTO`). Botão Conectar a provar
+(decisão do Feca, 02/12/2026: só sai quando a captura for conferida). Ficha virada em 10/12
+(s475; 59 de 60 crus reais batendo com a IA, 1 recusa). Botão Conectar a provar
 em produção quando o deploy voltar (parado desde 27/11, trial da Railway). Aviso ao grupo:
 **só depois da validação**, e com o "pode mandar" do Feca.
 
-### 4.0zh Oddsturbo: sair do print liberado e virar a Ficha (s473). **VIVA, captura VALIDADA em 02/12**
+### 4.0zh Oddsturbo: sair do print liberado (s473). **VIVA, captura VALIDADA em 02/12, Ficha virada em 05/12**
 
 Entrou na 0.8.0, plataforma PRÓPRIA (Next.js, rodapé "solutiplay"), família `ot`
 (`CASA_ODDSTURBO.md`), **sem conta**: recon do Arruda em 02/12/2026 por "Copy response" (5
@@ -2220,7 +2214,8 @@ print, 8 caracteres). **1ª captura real do Arruda em 02/12 15:11 ("deu bom", pr
 
 O Gabriel apagou os 14 bilhetes de print à mão (02/12 15:08, lixeira de 90 dias), então não há
 Migração B' a provar; os 26 crus dele ainda não foram extraídos. Falta: `ODDSTURBO` fora do
-`PRINT_LIBERADO` (decisão do Feca) e nas 3 listas da Ficha. Aviso ao grupo: **não sai**
+`PRINT_LIBERADO` (decisão do Feca). Ficha virada em 05/12 (s475): até 10/12, 92 apostas pela
+Ficha e 40 pela IA em 26 capturas, custo da IA de ~US$ 0,40-0,80 para ~US$ 0,08 por leitura. Aviso ao grupo: **não sai**
 (decisão do Feca, 02/12/2026). Nota da 0.8.0 na home: pendente, e sem ela o `test_changelog` segue vermelho.
 
 ### 4.0zi `audit_sharpenup`: o check do autodiagnóstico está cego (s473). **VIVA**
@@ -2379,8 +2374,6 @@ mostrar outra moeda, convertida pelo câmbio do DIA (`CASA_THUNDERPICK §1.1`).
 - `gameId` fora do mapa (6, 10, 11, 14, 15, 43): medir pela liga e somar ao `_ESPORTE_THP`
   (`content.js`) E ao `_ESPORTE` (`app/adaptadores/thp.py`). 23 e 31 vistos só em múltipla.
 - Teto do `take` não medido: com mais de 100 liquidadas, conferir a contagem contra a casa.
-- Virada da Ficha (s426): adaptador `thp` no ar; falta `THUNDERPICK` em `FICHA_CASAS_VIRADAS`
-  (Railway) e a 1ª captura virada conferida no `virada_log`.
 - 98 crus do Gabriel (e 6 do Feca) chegaram sem linha no banco: a captura não foi salva.
 - Captura pela extensão instalada e botão Conectar em produção: não provados.
 

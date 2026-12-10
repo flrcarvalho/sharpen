@@ -89,6 +89,9 @@ confere.
 4. **Implemente na mesma sessão:** `/sharpenup-casa <Casa>` (espelho = registro; plataforma
    nova = inject + formatador + Ficha + harness), `/sharpenup-validar`, commit + push. A casa
    entra no `PRINT_LIBERADO` até a 1ª captura real, como Velvetspin e Chute da Sorte.
+   **E sai VIRADA na Ficha** depois do deploy: `python tools/audit_ficha_railway.py --aplicar`
+   e a semente do dicionário (`/sharpenup-casa` Fase 6b §5). Superscore, Betbluff e
+   Superbeteiros foram ao ar sem isto na s474 e pagaram IA com pensamento até a s475.
 
 ## 5. Feche o ciclo
 
