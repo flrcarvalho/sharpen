@@ -1621,7 +1621,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 5 pacotes (3.24 a 3.28)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 6 pacotes (3.24 a 3.29)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1657,6 +1657,12 @@ bilhete de irmã. Baixado pelo Chrome do Claude, logado (`/admin/ensino/5`): o a
 sumiu quando a sessão do navegador estava ativa. **Custo da IA guia MEDIDO no banco** (09/12,
 leitura direta, contornando o 500 do `/uso/tokens`): **nenhuma linha** com `caminho='ensino'` em
 `uso_tokens`, para dono nenhum. Nos 5 pacotes a IA guia nunca foi chamada: US$ 0,00.
+Pacote #6 (Deu Sorte, Gabriel, 7 respostas, 10/12): plataforma nova (3.29), e a gravação só
+pegou a aba **Em aberto** (`?status=pending`, 9 apostas): nenhuma liquidada. De novo o **JS
+público** respondeu o que faltava (de-para de status, o token, o código do card e a tabela de
+242 mercados), sem pedir regravação. 1º pacote lido direto do banco pelo `#N`
+(`auditar_pacote_ensino.py 6`), sem o Feca baixar nada. Custo da IA guia medido no banco
+(10/12, leitura direta): ainda **nenhuma linha** com `caminho='ensino'`; US$ 0,00 nos 6.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1774,6 +1780,28 @@ perdidas (`isLastPage:false` na gravação) e o nome da seleção (redigido no p
 da Ficha (`CASA_BETBLUFF §14`). **Achado de passagem:** o `content_diag()` do
 `tools/audit_sharpenup.py` procura `const diag = {` e acha 0 entradas: o WARN "sem entrada no
 mapa de autodiagnóstico" sai para TODA casa de robô, com a entrada presente.
+
+### 3.29 Deu Sorte (`deusorte.bet`), ensinada pelo Gabriel em 10/12/2026 (pacote #6). **No SharpenUp 0.8.6, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (o `Authorization` veio redigido; a
+lista não traz identidade). **Plataforma própria** (Nuxt, multi-tenant: `tenants/deusorte_bet_db`),
+família nova `ds`. A gravação tinha só a aba Em aberto: 9 apostas de tênis (7 simples, 2
+múltiplas), nenhuma liquidada. O resto saiu do JS público (`/_nuxt/BK3BCEVF.js`):
+`GET /api/sportsbook/my-bets` sem parâmetro traz todos os status; **autentica por
+`Authorization: Bearer`** (token em `localStorage.token`, ou `sessionStorage.token_entrar_como`
+no modo admin), não por cookie; status `pending/won/lost/void/cashout/refunded`; perna com
+`result` e `parcial` (meia); o card mostra o `reference` (`sb_…`); mercado e seleção em
+**código**, com o nome do mercado tirado da tabela da casa (242 códigos,
+`app/adaptadores/ds_mercados.json`). Grafia da BASE `Deu Sorte` (a conta do Gabriel, criada
+depois do pacote). Entrou na 0.8.6 (s475): `ds_inject.js`, `formatTicketDS`/`roboDSPassive`,
+adaptador `ds` (10/10 mutações), harness `casos/deusorte.mjs` (17/17 mutações),
+`CASAS_COM_FICHA` + `PRINT_LIBERADO`, versão mínima 0.8.6.
+**Falta:** (a) a 1ª captura do Gabriel, conferindo o código do card, ganha e perdida reais (a
+amostra não tem nenhuma) e se a lista passa de 50 (o parâmetro de paginação é palpite:
+`limit`/`per_page`); (b) `_casaConectavel('Deu Sorte')` em produção; (c) virar a Ficha
+(`tools/audit_ficha_railway.py --aplicar` depois do deploy) e medir Ficha × IA quando o cru
+chegar; (d) sair do `PRINT_LIBERADO` (`CASA_DEUSORTE §14`). Seleção não genérica (ex.:
+`set_total` "2") sobe crua e o adaptador recusa: vai à IA.
 
 ## 4. Dívida técnica medida
 

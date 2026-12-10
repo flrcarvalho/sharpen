@@ -582,6 +582,32 @@
     }
   });
 
+  // Bilhetes da DEUSORTE capturados pelo ds_inject.js (mundo MAIN) — `GET /api/sportsbook/my-bets`
+  // (s475, a 4ª plataforma nova que veio pelo ensino). O inject busca a frio com o Bearer da
+  // sessão (o da tela ou o do storage): a lista NÃO pagina no servidor (50; cheia, tenta o pedido
+  // alto e avisa `cheio`). `dsById` guarda 1 bilhete por `reference`; a LIQUIDADA vence a aberta.
+  const dsById = new Map();          // reference → bilhete
+  let dsFimReal = false;
+  let dsHookVivo = false, dsRespostas = 0, dsSemLogin = false, dsCheio = false;
+  window.addEventListener("message", (ev) => {
+    const d = ev.data;
+    if (d && d.__sharpenupDSData) {
+      if (d.hook) dsHookVivo = true;
+      if (typeof d.respostas === "number") dsRespostas = d.respostas;
+      dsSemLogin = !!d.semLogin;
+      dsCheio = !!d.cheio;
+      if (Array.isArray(d.bilhetes)) {
+        const aberta = (b) => b.status === "pending";
+        for (const b of d.bilhetes) {
+          if (!b || !b.id) continue;
+          const ex = dsById.get(b.id);
+          if (!ex || aberta(ex) || !aberta(b)) dsById.set(b.id, b);
+        }
+      }
+      if (d.fim) dsFimReal = true;
+    }
+  });
+
   // Bilhetes da EPICBET capturados pelo eb_inject.js (mundo MAIN) — API tRPC
   // `ticket.listWithMatchInfo`, plataforma PRÓPRIA (s462). O painel pede 3 por página; o inject
   // pede `pending` e `settled` de 25 em 25 só com o cookie, até o `count`. `ebById` guarda 1
@@ -1882,6 +1908,11 @@
       // `GET /bets/c/_api/<portal>/v2/apostas` só com o cookie (sem paginação no servidor). SEM
       // fallback de texto: a casa entrou sem leitura de card.
       blocos = await roboOQPassive(ctx);
+    } else if (casa === "deusorte") {
+      // Busca ativa (ds_inject, plataforma PRÓPRIA — s475, veio pelo ensino). O inject pede
+      // `GET /api/sportsbook/my-bets` com o Bearer da sessão (sem paginação no servidor). SEM
+      // fallback de texto: a casa entrou sem leitura de card.
+      blocos = await roboDSPassive(ctx);
     } else if (casa === "epicbet") {
       // Busca ativa (eb_inject, plataforma PRÓPRIA, tRPC — s462). O painel "My Bets" pede 3 por
       // página e anda por botões: o inject pede `pending` e `settled` de 25 em 25 só com o
@@ -2195,6 +2226,11 @@
                               : oqSemUrl ? " · abra Minhas apostas em superbeteiros.com e rode de novo"
                               : oqCheio ? " · a casa só devolveu as últimas " + oqById.size + " apostas; as mais antigas ficaram de fora"
                               : (oqRespostas === 0 ? " · abra superbeteiros.com logado e rode de novo" : "") },
+        // DeuSorte (s475): sem token o inject não pede nada (`semLogin`); lista CHEIA = parcial.
+        deusorte:   { nome: "Deu Sorte", hook: dsHookVivo, resp: dsRespostas, vistos: dsById.size,
+                      extra: dsSemLogin ? " · faça login em deusorte.bet e rode de novo"
+                           : dsCheio ? " · a casa só devolveu as últimas " + dsById.size + " apostas; as mais antigas ficaram de fora"
+                           : (dsRespostas === 0 ? " · abra deusorte.bet logado e rode de novo" : "") },
         oddsturbo:  { nome: "Oddsturbo",  hook: otHookVivo, resp: otRespostas, vistos: otById.size,
                       extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em oddsturbo.com e rode de novo"
                            : (otRespostas === 0 ? " · faça login em oddsturbo.com, abra Minhas apostas e rode de novo" : "") },
@@ -6252,6 +6288,405 @@
     console.log("[SharpenUp] Super Beteiros: " + blocos.length + " bilhete(s) · oqById=" + oqById.size +
                 " · hook=" + oqHookVivo + " · respostas=" + oqRespostas + " · semLogin=" + oqSemLogin +
                 " · semUrl=" + oqSemUrl + " · cheio=" + oqCheio + " · fimReal=" + oqFimReal);
+    return blocos;
+  }
+
+  // ── DeuSorte (plataforma própria, `deusorte.bet` — s475) ─────────────────────────
+  // Formata 1 bilhete de `GET /api/sportsbook/my-bets` (normalizado pelo ds_inject) no bloco que a
+  // IA lê. Gravação de ensino #6 (10/12/2026, conta do Gabriel: 9 apostas, TODAS em aberto, 7
+  // simples e 2 múltiplas de tênis); o vocabulário da liquidada saiu do JS público do site
+  // (`/_nuxt/BK3BCEVF.js`). NÃO HÁ leitura de card: o valor esperado sai do dinheiro
+  // (CASA_DEUSORTE.md).
+  //   • dinheiro em número, em REAL: `stake`, `payout` (o que pagou; null na aberta),
+  //     `potential_return` (= stake × total_odds nas 9, só na aberta).
+  //   • mercado e seleção chegam em CÓDIGO (`tn_ssa`, `no`). O nome do mercado sai da tabela da
+  //     própria casa (`_MERCADOS_DS`, cópia de `app/adaptadores/ds_mercados.json`; o harness trava
+  //     as duas iguais). A seleção só se traduz nos tokens genéricos (lado, mais/menos, sim/não);
+  //     o resto sobe cru, com o mandante, o visitante e a linha ao lado.
+  //   • a data do bloco é o INÍCIO do evento (`commence` mais recente das pernas).
+  // O que NÃO se decide aqui: status desconhecido sobe cru, "a conferir", com a rede do dinheiro
+  // (pago = stake ⇒ V). Sem amostra (a conferir): cashout, criar aposta (`builder`), perna meia
+  // (`parcial`), pagamento antecipado (`pa` 2), super odd, perdida com retorno (a tela diz
+  // "Retorno parcial") e todo modo fora de single/multi.
+  const _MERCADOS_DS = {
+    "ml": "Vencedor",
+    "1x2": "Resultado Final",
+    "trophy": "Campeão — Levanta o Troféu",
+    "bkv_ml_q4ot": "Vencedor — 4º Quarto + Prorrogação (empate devolve)",
+    "bkv_ah_q4ot": "Handicap — 4º Quarto + Prorrogação",
+    "bkv_tot_q4ot": "Total de Pontos — 4º Quarto + Prorrogação",
+    "bkv_tth_q4ot": "Total de Pontos — Casa — 4º Quarto + Prorrogação",
+    "bkv_tta_q4ot": "Total de Pontos — Fora — 4º Quarto + Prorrogação",
+    "bkv_ahalt_q4ot": "Handicap Alternativo — 4º Quarto + Prorrogação",
+    "bkv_totalt_q4ot": "Total de Pontos Alternativo — 4º Quarto + Prorrogação",
+    "bkv_ml_h2ot": "Vencedor — 2º Tempo + Prorrogação (empate devolve)",
+    "bkv_ah_h2ot": "Handicap — 2º Tempo + Prorrogação",
+    "bkv_tot_h2ot": "Total de Pontos — 2º Tempo + Prorrogação",
+    "bkv_tth_h2ot": "Total de Pontos — Casa — 2º Tempo + Prorrogação",
+    "bkv_tta_h2ot": "Total de Pontos — Fora — 2º Tempo + Prorrogação",
+    "bkv_ahalt_h2ot": "Handicap Alternativo — 2º Tempo + Prorrogação",
+    "bkv_totalt_h2ot": "Total de Pontos Alternativo — 2º Tempo + Prorrogação",
+    "bkv_tth_q2": "Total de Pontos — Casa — 2º Quarto",
+    "bkv_tta_q2": "Total de Pontos — Fora — 2º Quarto",
+    "bkv_ahalt_q2": "Handicap Alternativo — 2º Quarto",
+    "bkv_totalt_q2": "Total de Pontos Alternativo — 2º Quarto",
+    "bkv_wm_q2": "Margem de Vitória — 2º Quarto",
+    "bkv_tth_q3": "Total de Pontos — Casa — 3º Quarto",
+    "bkv_tta_q3": "Total de Pontos — Fora — 3º Quarto",
+    "bkv_ahalt_q3": "Handicap Alternativo — 3º Quarto",
+    "bkv_totalt_q3": "Total de Pontos Alternativo — 3º Quarto",
+    "bkv_wm_q3": "Margem de Vitória — 3º Quarto",
+    "bkv_wm14_ft": "Margem de Vitória — 14 Opções",
+    "bkv_tthalt_ft": "Total de Pontos Alternativo — Casa",
+    "bkv_ttaalt_ft": "Total de Pontos Alternativo — Fora",
+    "set_betting": "Resultado em Sets",
+    "set_total": "Total de Sets",
+    "set1_winner": "Vencedor do 1º Set",
+    "winning_margin": "Margem de Vitória",
+    "ml_total": "Vencedor + Total",
+    "ah_total": "Handicap + Total",
+    "team_oddeven": "Par/Ímpar por Time",
+    "set1_score": "Placar do 1º Set",
+    "result_games": "Vencedor + Total de Games",
+    "set1_wt": "Vencedor + Total — 1º Set",
+    "ht_btts": "Ambas Marcam — 1º Tempo",
+    "ht_cs": "Placar Exato — 1º Tempo",
+    "ht_dc": "Chance Dupla — 1º Tempo",
+    "result_total": "Resultado + Total de Gols",
+    "total_btts": "Total + Ambas Marcam",
+    "btrc": "Ambas Recebem Cartão",
+    "games_handicap": "Handicap de Games",
+    "set1_total": "Total de Games — 1º Set",
+    "set1_handicap": "Handicap — 1º Set",
+    "ht_ah": "Handicap Asiático — 1º Tempo",
+    "pml_ht": "Vencedor — 1º Tempo",
+    "ptot_ht": "Total — 1º Tempo",
+    "pah_ht": "Handicap — 1º Tempo",
+    "pml_q1": "Vencedor — 1º Quarto",
+    "ptot_q1": "Total — 1º Quarto",
+    "pah_q1": "Handicap — 1º Quarto",
+    "clean_sheet": "Não Sofre Gol",
+    "win_to_nil": "Vence Sem Sofrer Gol",
+    "total_oddeven": "Par ou Ímpar",
+    "ht_oddeven": "Par ou Ímpar — 1º Tempo",
+    "ht_ft": "Intervalo / Final",
+    "sh_result": "Resultado 2º Tempo",
+    "highest_half": "Metade com Mais Gols",
+    "handicap_result": "Handicap",
+    "ht_handicap_result": "Handicap — 1º Tempo",
+    "team_exact_home": "Gols Exatos — Casa",
+    "team_exact_away": "Gols Exatos — Fora",
+    "ht_exact_goals": "Gols Exatos — 1º Tempo",
+    "sh_exact_goals": "Gols Exatos — 2º Tempo",
+    "sh_totals": "Total de Gols — 2º Tempo",
+    "win_both_halves": "Vence os Dois Tempos",
+    "highest_half_home": "Metade com Mais Gols — Casa",
+    "highest_half_away": "Metade com Mais Gols — Fora",
+    "goals_range": "Quantidade de Gols",
+    "ht_result_total": "Resultado + Total — 1º Tempo",
+    "corners_3way": "Escanteios — Mais, Menos ou Exatamente",
+    "corners_handicap": "Escanteios — Handicap",
+    "corners_eu_handicap": "Escanteios — Handicap Europeu",
+    "corners_range": "Escanteios — Faixa",
+    "corners_home_total": "Escanteios — Casa",
+    "corners_away_total": "Escanteios — Fora",
+    "cards_handicap": "Cartões — Handicap",
+    "team_score_first": "Quem Marca Primeiro",
+    "team_score_last": "Quem Marca Por Último",
+    "next_goal": "Próximo Gol",
+    "team_scores_2h_home": "Casa Marca no 2º Tempo",
+    "team_scores_2h_away": "Fora Marca no 2º Tempo",
+    "asian_totals": "Total de Gols — Asiático",
+    "ht_asian_totals": "Total de Gols Asiático — 1º Tempo",
+    "ht_team_scores_home": "Casa Marca no 1º Tempo",
+    "ht_team_scores_away": "Fora Marca no 1º Tempo",
+    "win_either_half": "Vence Pelo Menos um Tempo",
+    "score_both_halves": "Marca nos Dois Tempos",
+    "win_from_behind": "Vence de Virada",
+    "teams_to_score": "Quem Marca",
+    "btts_halves": "Ambas Marcam — 1º Tempo / 2º Tempo",
+    "ht_result_btts": "Resultado + Ambas Marcam — 1º Tempo",
+    "sh_oddeven": "Par ou Ímpar — 2º Tempo",
+    "corners_ht_total": "Escanteios — 1º Tempo",
+    "corners_ht_3way": "Escanteios 1º Tempo — Mais, Menos ou Exatamente",
+    "corners_most": "Mais Escanteios",
+    "cards_home_total": "Cartões — Casa",
+    "cards_away_total": "Cartões — Fora",
+    "cards_eu_handicap": "Cartões — Handicap com Empate",
+    "cards_most": "Mais Cartões",
+    "shots_on_target_total": "Total de Chutes no Gol",
+    "shots_on_target_home_total": "Chutes no Gol — Casa",
+    "shots_on_target_away_total": "Chutes no Gol — Fora",
+    "offsides_total": "Total de Impedimentos",
+    "offsides_home_total": "Impedimentos — Casa",
+    "offsides_away_total": "Impedimentos — Fora",
+    "red_card": "Cartão Vermelho no Jogo",
+    "first_card": "Primeiro Cartão",
+    "first_card_before": "Cartão Antes do Minuto",
+    "ten_min_result": "Resultado aos 10 Minutos",
+    "ten_min_goals": "Gols nos 10 Primeiros Minutos",
+    "early_goal": "Gol Antes do Minuto",
+    "late_goal": "Gol Depois do Minuto",
+    "first_goal_time": "Minuto do 1º Gol",
+    "team_goal_before_home": "Casa Marca Antes do Minuto",
+    "team_goal_before_away": "Fora Marca Antes do Minuto",
+    "bk_ml_h1": "Vencedor — 1º Tempo (empate devolve)",
+    "bk_ml_q1": "Vencedor — 1º Quarto (empate devolve)",
+    "bk_ml_q2": "Vencedor — 2º Quarto (empate devolve)",
+    "bk_ml_q3": "Vencedor — 3º Quarto (empate devolve)",
+    "bk_ml_q4": "Vencedor — 4º Quarto (empate devolve)",
+    "bk_3w_h1": "Resultado — 1º Tempo",
+    "bk_3w_q1": "Resultado — 1º Quarto",
+    "bk_3w_q2": "Resultado — 2º Quarto",
+    "bk_3w_q3": "Resultado — 3º Quarto",
+    "bk_3w_q4": "Resultado — 4º Quarto",
+    "bk_ah_h1": "Handicap — 1º Tempo",
+    "bk_ah_q1": "Handicap — 1º Quarto",
+    "bk_ah_q2": "Handicap — 2º Quarto",
+    "bk_ah_q3": "Handicap — 3º Quarto",
+    "bk_ah_q4": "Handicap — 4º Quarto",
+    "bk_tot_h1": "Total de Pontos — 1º Tempo",
+    "bk_tot_q1": "Total de Pontos — 1º Quarto",
+    "bk_tot_q2": "Total de Pontos — 2º Quarto",
+    "bk_tot_q3": "Total de Pontos — 3º Quarto",
+    "bk_tot_q4": "Total de Pontos — 4º Quarto",
+    "bk_tth_h1": "Total de Pontos — Casa — 1º Tempo",
+    "bk_tta_h1": "Total de Pontos — Fora — 1º Tempo",
+    "bk_tth_q1": "Total de Pontos — Casa — 1º Quarto",
+    "bk_tta_q1": "Total de Pontos — Fora — 1º Quarto",
+    "bk_ahalt_ft": "Handicap Alternativo",
+    "bk_totalt_ft": "Total de Pontos Alternativo",
+    "bk_ahalt_h1": "Handicap Alternativo — 1º Tempo",
+    "bk_totalt_h1": "Total de Pontos Alternativo — 1º Tempo",
+    "bk_ahalt_q1": "Handicap Alternativo — 1º Quarto",
+    "bk_totalt_q1": "Total de Pontos Alternativo — 1º Quarto",
+    "bk_dr_ft": "Intervalo / Final",
+    "bk_reg_ft": "Empate no Tempo Normal (Vai para a Prorrogação)",
+    "bk_hsh_ft": "Tempo com Mais Pontos",
+    "bk_hsq_ft": "Quarto com Mais Pontos",
+    "bk_thq_ft": "Time com o Quarto de Mais Pontos",
+    "bk_qcs_ft": "Quartos Vencidos",
+    "bk_oe_ft": "Total de Pontos Par ou Ímpar",
+    "bk_oe_h1": "Total de Pontos Par ou Ímpar — 1º Tempo",
+    "bk_oe_q1": "Total de Pontos Par ou Ímpar — 1º Quarto",
+    "bk_oe_q2": "Total de Pontos Par ou Ímpar — 2º Quarto",
+    "bk_oe_q3": "Total de Pontos Par ou Ímpar — 3º Quarto",
+    "bk_oe_q4": "Total de Pontos Par ou Ímpar — 4º Quarto",
+    "bk_wm3_ft": "Margem de Vitória — 3 Opções",
+    "bk_wm7_ft": "Margem de Vitória — Qualquer Time",
+    "bk_wm12_ft": "Margem de Vitória — 12 Opções",
+    "bk_wm_h1": "Margem de Vitória — 1º Tempo",
+    "bk_wm_q1": "Margem de Vitória — 1º Quarto",
+    "bk_mv_q1": "Margem de Vitória — 1º Quarto — 3 Opções",
+    "bk_mv_q2": "Margem de Vitória — 2º Quarto — 3 Opções",
+    "bk_mv_q3": "Margem de Vitória — 3º Quarto — 3 Opções",
+    "bk_mv_q4": "Margem de Vitória — 4º Quarto — 3 Opções",
+    "bk_dc_h1": "Chance Dupla — 1º Tempo",
+    "bk_dc_q1": "Chance Dupla — 1º Quarto",
+    "bk_rt_h1": "Resultado + Total — 1º Tempo",
+    "bk_rt_q1": "Resultado + Total — 1º Quarto",
+    "bk_ht_h1": "Handicap + Total — 1º Tempo",
+    "bk_ht_q1": "Handicap + Total — 1º Quarto",
+    "bk_btx_h1": "Os Dois Times Fazem Pelo Menos X Pontos — 1º Tempo",
+    "bk_btx_q1": "Os Dois Times Fazem Pelo Menos X Pontos — 1º Quarto",
+    "bk_btx_ft": "Os Dois Times Fazem Pelo Menos X Pontos",
+    "bk_rbx_ft": "Vencedor + Os Dois Times Fazem X Pontos",
+    "tn_s1any": "Placar do 1º Set (qualquer jogador)",
+    "tn_s1grp": "Placar do 1º Set — Faixas",
+    "tn_dr": "Resultado Duplo — 1º Set e Jogo",
+    "tn_tb": "Total de Tie-breaks no Jogo",
+    "tn_pgh": "Games Ganhos — Casa",
+    "tn_pga": "Games Ganhos — Fora",
+    "tn_oe": "Total de Games — Par ou Ímpar",
+    "tn_ssh": "Casa Vence Sem Perder Set",
+    "tn_ssa": "Fora Vence Sem Perder Set",
+    "tn_wfbh": "Casa Vence de Virada",
+    "tn_wfba": "Fora Vence de Virada",
+    "tn_wash": "Casa Ganha Pelo Menos um Set",
+    "tn_wasa": "Fora Ganha Pelo Menos um Set",
+    "tm_g1cs": "Placar Exato — 1º Set",
+    "tm_g1mg": "Margem de Vitória — 1º Set",
+    "tm_g1race": "Quem Chega Primeiro — 1º Set",
+    "tm_g1lead": "Quem Está na Frente — 1º Set",
+    "tm_g1pth": "Pontos da Casa — 1º Set",
+    "tm_g1pta": "Pontos do Visitante — 1º Set",
+    "tm_g1ex": "1º Set Chega a 10 a 10",
+    "tm_g1oe": "Total de Pontos — 1º Set — Par ou Ímpar",
+    "tm_cs": "Placar em Sets",
+    "tm_cs2": "Placar Depois de 2 Sets",
+    "tm_cs3": "Placar Depois de 3 Sets",
+    "tm_dr": "Resultado Duplo — 1º Set e Jogo",
+    "tm_ahp": "Handicap de Pontos",
+    "tm_pth": "Total de Pontos — Casa",
+    "tm_pta": "Total de Pontos — Fora",
+    "tm_oe": "Total de Pontos — Par ou Ímpar",
+    "tm_rt": "Vencedor + Total de Pontos",
+    "vb_s1ml": "Vencedor do 1º Set",
+    "vb_s1ah": "Handicap de Pontos — 1º Set",
+    "vb_s1tot": "Total de Pontos — 1º Set",
+    "vb_s1mg": "Margem de Vitória — 1º Set",
+    "vb_s1cs": "Placar Exato — 1º Set",
+    "vb_s1ex": "1º Set Chega a 24 a 24",
+    "vb_s1oe": "Total de Pontos — 1º Set — Par ou Ímpar",
+    "vb_s2": "Placar Depois de 2 Sets",
+    "vb_s3": "Placar Depois de 3 Sets",
+    "vb_dr": "Resultado Duplo — 1º Set e Jogo",
+    "vb_tth": "Total de Pontos — Casa",
+    "vb_tta": "Total de Pontos — Fora",
+    "vb_ahp": "Handicap de Pontos",
+    "vb_oe": "Total de Pontos — Par ou Ímpar",
+    "double_chance": "Chance Dupla",
+    "dnb": "Empate Anula",
+    "totals": "Total de Gols",
+    "btts": "Ambas Equipes Marcam",
+    "goalscorer": "Marca a Qualquer Momento",
+    "correct_score": "Placar Exato",
+    "corners_total": "Total de Escanteios",
+    "cards_total": "Total de Cartões",
+    "asian_handicap": "Handicap Asiático",
+    "team_totals_home": "Total de Gols",
+    "team_totals_away": "Total de Gols",
+    "exact_goals": "Total Exato de Gols",
+    "ht_result": "Resultado 1º Tempo",
+    "ht_totals": "Total 1º Tempo",
+    "result_btts": "Resultado + Ambas Marcam",
+    "btts_2h": "Ambas Marcam — 2º Tempo",
+  };
+  const _abertaDS = (b) => b.status === "pending";
+  const _PERNA_DS = { won: "ganha", lost: "perdida", void: "anulada", pending: "em aberto", "": "sem resultado" };
+
+  // A tradução que vale para qualquer mercado (os ramos genéricos do `Ba` da tela). Fora disto,
+  // a seleção sobe crua: chutar o rótulo de um mercado específico é inventar.
+  function _selecaoDS(s) {
+    const v = s.selecao, ln = s.linha;
+    if (v === "home") return s.casa || "mandante";
+    if (v === "away") return s.fora || "visitante";
+    if (v === "draw") return "Empate";
+    if (v === "over" && ln) return "Mais de " + ln;
+    if (v === "under" && ln) return "Menos de " + ln;
+    if (v === "yes") return "Sim";
+    if (v === "no") return "Não";
+    return null;
+  }
+
+  function _dataEventoDS(b) {
+    let max = null;
+    for (const s of (b.sels || [])) {
+      if (s.inicio != null && isFinite(s.inicio) && (max == null || s.inicio > max)) max = s.inicio;
+    }
+    return max;
+  }
+
+  function _semAmostraDS(b) {
+    const out = [];
+    const sels = b.sels || [];
+    if (b.modo !== "single" && b.modo !== "multi") out.push("modo " + (b.modo || "?"));
+    if (b.status === "cashout") out.push("cashout");
+    if (sels.some((s) => s.parcial)) out.push("perna meia");
+    if (sels.some((s) => s.antecipado === 2)) out.push("pagamento antecipado");
+    if (sels.some((s) => s.superOdd)) out.push("super odd");
+    return out;
+  }
+
+  function _resultadoDS(b) {
+    const cru = "status \"" + b.status + "\"";
+    if (_abertaDS(b)) return "em aberto (aguardando resultado — NÃO liquidar; sem resultado)";
+    const st = b.stake, pay = b.retorno;
+    const sem = _semAmostraDS(b);
+    if (sem.length) return cru + " com " + sem.join(", ") + ", sem amostra medida desta casa (a conferir — não liquidar automaticamente)";
+    if (!(st > 0)) return cru + " sem stake (a conferir — não liquidar automaticamente)";
+    // Rede do dinheiro (CLAUDE.md): liquidada com pago = stake é V, qualquer que seja o rótulo.
+    if (pay != null && Math.abs(pay - st) < 0.005) return "Devolvida (pago = stake, " + cru + ") → V";
+    if (b.status === "won" && pay != null && b.odd > 1 && Math.abs(pay - st * b.odd) <= 0.01)
+      return "Ganhou → W (retorno R$ " + _brl(pay) + ")";
+    // Perdida: dinheiro zerado E uma perna perdida. `lost` com retorno é o "Retorno parcial" da tela.
+    if (b.status === "lost" && !pay && (b.sels || []).some((s) => s.status === "lost")) return "Perdeu → L";
+    return "Pago " + (pay == null ? "(nulo)" : "R$ " + _brl(pay)) + " com " + cru +
+           " (não fecha stake × odd: retorno parcial, cashout ou status não medido; a conferir — não liquidar automaticamente)";
+  }
+
+  function formatTicketDS(b) {
+    const L = [];
+    L.push("[Código: " + b.id + "]");
+    const dev = _dhJB(_dataEventoDS(b));
+    if (dev) L.push("Data (evento mais recente): " + dev);
+    const dh = _dhJB(b.ts);
+    if (dh) L.push("Data (colocação): " + dh);
+    L.push("Stake: " + _brl(b.stake));
+    L.push("Status: " + _resultadoDS(b));
+    L.push("Status (API): status " + (b.status || "?") + " · mode " + (b.modo || "?") +
+           (b.numero ? " · id interno " + b.numero : ""));
+    if (b.odd != null) L.push("Odd: " + _odd(b.odd));
+    const n = (b.sels || []).length;
+    L.push("Tipo: " + (n === 1 ? "Simples" : n >= 2 ? "Múltipla (" + n + " seleções)" : "sem pernas"));
+    if (_abertaDS(b) && b.potencial > 0) L.push("Retorno potencial: R$ " + _brl(b.potencial));
+    L.push("Seleções:");
+    for (const s of (b.sels || [])) {
+      const nome = Object.prototype.hasOwnProperty.call(_MERCADOS_DS, s.mercado) ? _MERCADOS_DS[s.mercado] : "";
+      const sel = _selecaoDS(s);
+      const bits = [];
+      bits.push((nome || "mercado \"" + s.mercado + "\"") + ":");
+      bits.push(sel != null ? sel : "seleção \"" + s.selecao + "\"" + (s.linha ? " linha " + s.linha : ""));
+      const st = s.parcial ? "status " + s.parcial : (_PERNA_DS[s.status] || "status " + s.status);
+      bits.push("[perna " + st + "]");
+      L.push("- " + bits.join(" "));
+      const ctx2 = [];
+      if (s.jogo) ctx2.push("Jogo: " + s.jogo);
+      if (s.casa || s.fora) ctx2.push("mandante " + (s.casa || "?") + " · visitante " + (s.fora || "?"));
+      if (s.liga) ctx2.push("Liga: " + s.liga);
+      if (s.esporte) ctx2.push("Esporte (código): " + s.esporte);
+      if (s.inicio) ctx2.push("Início: " + _dhJB(s.inicio));
+      if (s.placar) ctx2.push("placar final " + s.placar);
+      if (s.aoVivo) ctx2.push("ao vivo");
+      if (ctx2.length) L.push("    " + ctx2.join(" · "));
+      L.push("    Código da casa: mercado " + s.mercado + " · seleção " + s.selecao + (s.linha ? " · linha " + s.linha : ""));
+      if (s.odd != null && n > 1) L.push("    Odd da seleção: " + _odd(s.odd));
+    }
+    return L.join("\n");
+  }
+
+  async function roboDSPassive(ctx) {
+    const blocos = [], usados = new Set();
+    let travado = false;
+
+    const processar = () => {
+      const todos = Array.from(dsById.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      for (const b of todos) {
+        const cod = String(b.id || "").toUpperCase();
+        if (!cod || usados.has(cod)) continue;
+        if (ctx.stopId && cod === ctx.stopId) { travado = true; return; }
+        usados.add(cod);
+        // Janela de dias corta só as LIQUIDADAS (pela colocação); aberta nunca.
+        const dt = (b.ts != null && isFinite(b.ts)) ? b.ts * 1000 : NaN;
+        const passou = !_abertaDS(b) && !isNaN(dt) && dt < ctx.cutoff && dt > ctx.pisoSanidade;
+        blocos.push(formatTicketDS(b));
+        ctx.painel.contador.textContent = blocos.length + " bilhete" + (blocos.length === 1 ? "" : "s");
+        if (passou) { travado = true; return; }
+      }
+    };
+
+    // Rodada nova começa do zero (lição da s393, DEX Sport): o inject zera o lado dele no
+    // mesmo pedido e busca de novo.
+    dsById.clear();
+    dsFimReal = false;
+    try { window.postMessage({ __sharpenupDSReq: true }, "*"); } catch (e) {}
+    await sleep(400);
+    processar();
+
+    let voltas = 0, ultTotal = -1, ultCresceu = Date.now();
+    while (!ctx.parar() && !travado && !dsFimReal && voltas < 600) {
+      voltas++;
+      await sleep(500);
+      processar();
+      if (travado) break;
+      if (dsById.size > ultTotal) { ultTotal = dsById.size; ultCresceu = Date.now(); }
+      else if (Date.now() - ultCresceu > 15000) break;
+    }
+    await sleep(400);
+    processar();
+    console.log("[SharpenUp] DeuSorte: " + blocos.length + " bilhete(s) · dsById=" + dsById.size +
+                " · hook=" + dsHookVivo + " · respostas=" + dsRespostas + " · semLogin=" + dsSemLogin +
+                " · cheio=" + dsCheio + " · fimReal=" + dsFimReal);
     return blocos;
   }
 

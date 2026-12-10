@@ -340,6 +340,10 @@ _CASA_DISPLAY: dict[str, str] = {
     # Plataforma OddsIQ (s474, ensino #4, Gabriel). Grafia da BASE: `Superbeteiros` (1 conta e
     # 1 bilhete por print, audit_grafias de 09/12/2026); a marca escreve `Super Beteiros`.
     "SUPERBETEIROS":  "Superbeteiros",
+    # Plataforma própria (s475, ensino #6, Gabriel). Grafia da BASE: `Deu Sorte`, com espaço (a
+    # conta do Gabriel em `parceiros` e `casas_meta`, criada em 10/12/2026 depois do pacote; nenhum
+    # bilhete). A marca escreve `DeuSorte.Bet`.
+    "DEUSORTE":       "Deu Sorte",
     # Plataforma PRÓPRIA (s462, `epicbet.com`, API tRPC `ticket.listWithMatchInfo`). A base JÁ
     # tinha a casa, por print, como `Epicbet` (medido em 21/11/2026: 10 bilhetes, 1 conta, 10
     # correcoes, 4 uso_tokens, uma grafia só em bilhetes/parceiros), então vale a da base.
@@ -1462,6 +1466,9 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # Super Beteiros (s474) — plataforma OddsIQ. ID = `ref` (`OQ-RFGR-DE32`, assumido: o card não
     # foi lido). O `id` (UUID) é interno.
     "SUPERBETEIROS",
+    # DeuSorte (s475) — plataforma própria. ID = `reference` (`sb_4gjayra47j3wgp80mr8c`), o "ID da
+    # aposta" que o card estampa (lido no JS público da casa). O `id` (768) é interno.
+    "DEUSORTE",
     "BETPIX365",
     # Estrela Bet (s303) — 5ª casa Altenar. Mesmo espaço de IDs do motor: numérico de 10
     # dígitos, o mesmo número que o rodapé do card estampa como `ID:`.
@@ -3547,7 +3554,9 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            # BETBLUFF 0.8.4 (s474): antes não há host no manifest nem ramo da casa.
                            "BETBLUFF": "0.8.4",
                            # SUPERBETEIROS 0.8.5 (s474): antes não há inject nem ramo da casa.
-                           "SUPERBETEIROS": "0.8.5"}
+                           "SUPERBETEIROS": "0.8.5",
+                           # DEUSORTE 0.8.6 (s475): antes não há inject nem ramo da casa.
+                           "DEUSORTE": "0.8.6"}
 
 
 def _versao_minima(casa_key: str) -> str:

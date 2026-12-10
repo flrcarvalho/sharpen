@@ -136,6 +136,9 @@ const CASA_HOSTS = {
   // Super Beteiros (s474, veio pelo ensino): plataforma OddsIQ, API `/bets/c/_api/<portal>/v2/apostas`
   // no MESMO domínio da aba.
   "Superbeteiros": ["superbeteiros.com"],
+  // DeuSorte (s475, veio pelo ensino): plataforma própria, API `/api/sportsbook/my-bets` no MESMO
+  // domínio da aba, com o Bearer da sessão.
+  "Deu Sorte":   ["deusorte.bet"],
   // Epicbet (s462): plataforma própria, API tRPC `/s/sport-bet/...` no MESMO domínio da aba.
   "Epicbet":     ["epicbet.com"],
   // Vem com Sorte (s467): plataforma própria, API `/api/bettor/bet:history` no MESMO domínio da aba.
@@ -512,6 +515,8 @@ async function capturar() {
                 : casa === "Superscore" ? "cds_inject.js"
                 // Super Beteiros: plataforma OddsIQ (s474). `oq_`, das letras da plataforma.
                 : casa === "Superbeteiros" ? "oq_inject.js"
+                // DeuSorte: plataforma própria (s475). `ds_`, das letras da marca.
+                : casa === "Deu Sorte" ? "ds_inject.js"
                 // Epicbet: plataforma própria, tRPC (s462). `eb_`, das letras da marca.
                 : casa === "Epicbet" ? "eb_inject.js"
                 // Vem com Sorte: plataforma própria (s467). `vcs_`, das iniciais da marca.
