@@ -77,3 +77,16 @@ def test_prova_por_execucao_da_invalidacao():
         capture_output=True, text=True, encoding="utf-8", cwd=str(RAIZ),
     )
     assert r.returncode == 0, (r.stdout or "") + (r.stderr or "")
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node ausente")
+def test_todos_marca_tudo_e_desmarcar_tira_so_um():
+    """s474 (Gabriel): com "Todos" ativo, desmarcar uma casa tem de deixar "todas menos
+    ela", e remarcar tudo volta a "Todos". Antes, o clique selecionava SÓ a casa.
+    `tests/js/multiselect_todos_marcados.mjs` executa o `toggleMS` real; provado por
+    mutação, 3/3 detectadas (ramo "todos menos", normalização para vazio, marca visual)."""
+    r = subprocess.run(
+        ["node", str(RAIZ / "tests" / "js" / "multiselect_todos_marcados.mjs")],
+        capture_output=True, text=True, encoding="utf-8", cwd=str(RAIZ),
+    )
+    assert r.returncode == 0, (r.stdout or "") + (r.stderr or "")

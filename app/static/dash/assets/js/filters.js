@@ -255,7 +255,9 @@ function _msCorpo(id,items,page,cb,withIcons){
     // safe: JS-string escaping (\ e ') + HTML-escaping (esc) — vai dentro de onclick="…'…'…"
     const safe=esc(it.replace(/\\/g,'\\\\').replace(/'/g,"\\'"));
     const safeAttr=esc(it);
-    return`<div class="ms-opt ${MSS[id]?.has(it)?'sel':''}" data-val="${safeAttr}" onclick="toggleMS('${id}','${safe}','${page}','${cb||''}')"><span class="ms-chk">${MSS[id]?.has(it)?'✓':''}</span><span style="display:inline-flex;align-items:center;gap:2px">${ico}${emo?`<span class="sport-emoji">${emo}</span>`:''}${esc(it)}</span></div>`;
+    // Seleção vazia = "Todos": toda opção aparece marcada (s474, ver `toggleMS`).
+    const marc=!hs||MSS[id]?.has(it);
+    return`<div class="ms-opt ${marc?'sel':''}" data-val="${safeAttr}" onclick="toggleMS('${id}','${safe}','${page}','${cb||''}')"><span class="ms-chk">${marc?'✓':''}</span><span style="display:inline-flex;align-items:center;gap:2px">${ico}${emo?`<span class="sport-emoji">${emo}</span>`:''}${esc(it)}</span></div>`;
   }).join('');
   return`<div class="ms-opt ${!hs?'sel':''}" onclick="toggleMS('${id}','__all__','${page}','${cb||''}')"><span class="ms-chk">${!hs?'✓':''}</span><span>Todos</span></div>
         ${optItems}`;
@@ -341,20 +343,38 @@ function openMS(e,id,page,cb){
 
 document.addEventListener('click',(e)=>{if(!e.target.closest('.ms-dd')&&!e.target.closest('.ms-btn'))document.querySelectorAll('.ms-dd.open').forEach(d=>d.classList.remove('open'));});
 
+// Todas as opções do dropdown (inclusive as escondidas pela busca), pelo valor cru.
+function _msOpcoes(id){
+  const w=document.getElementById('ms-opts-'+id);
+  return w?[...w.querySelectorAll('.ms-opt[data-val]')].map(o=>o.dataset.val):[];
+}
+
+// Clique DENTRO do dropdown. Seleção vazia continua sendo "Todos" (sem filtro) para o
+// resto do sistema, mas na tela ela aparece com tudo marcado — e desmarcar um item a
+// partir daí significa "todos menos esse" (pedido do Gabriel, s474). Antes, clicar
+// num item com "Todos" ativo selecionava SÓ ele: não havia como tirar um.
+// A regra mora aqui e não no `msToggle`, porque os chips da Base Completa
+// (`charts/apostas.js`) chamam o `msToggle` querendo "filtrar só este".
+// Seleção que volta a cobrir todas as opções (ou fica vazia) é normalizada para "Todos":
+// filtro que não filtra nada não pode acender o botão.
 function toggleMS(id,val,page,cb){
-  msToggle(id,val);
+  const opcoes=_msOpcoes(id);
+  if(val!=='__all__'&&!(MSS[id]?.size>0)&&opcoes.length){
+    _filterCache={};
+    MSS[id]=new Set(opcoes.filter(v=>v!==val));
+  }else msToggle(id,val);
+  if(opcoes.length&&MSS[id].size>=opcoes.length&&opcoes.every(v=>MSS[id].has(v))){_filterCache={};MSS[id]=new Set();}
   refreshMS(id);
   const optsWrap=document.getElementById('ms-opts-'+id);
   if(optsWrap){
-    if(val==='__all__'){
-      optsWrap.querySelectorAll('.ms-opt').forEach((o,i)=>{
-        o.classList.toggle('sel',i===0);
-        const chk=o.querySelector('.ms-chk');if(chk)chk.textContent=i===0?'✓':'';
+    if(!(MSS[id]?.size>0)){
+      optsWrap.querySelectorAll('.ms-opt').forEach(o=>{
+        o.classList.add('sel');
+        const chk=o.querySelector('.ms-chk');if(chk)chk.textContent='✓';
       });
     } else {
-      const hs=MSS[id]?.size>0;
       const todos=optsWrap.querySelector('.ms-opt:first-child');
-      if(todos){todos.classList.toggle('sel',!hs);const chk=todos.querySelector('.ms-chk');if(chk)chk.textContent=!hs?'✓':'';}
+      if(todos){todos.classList.remove('sel');const chk=todos.querySelector('.ms-chk');if(chk)chk.textContent='';}
       optsWrap.querySelectorAll('.ms-opt').forEach(o=>{
         const v=o.dataset.val;if(v===undefined)return;
         const sel=MSS[id]?.has(v);
@@ -388,8 +408,8 @@ function refreshMS(id){
     const optsWrap=document.getElementById('ms-opts-'+id);
     if(optsWrap)optsWrap.querySelectorAll('.ms-opt').forEach((o,i)=>{
       if(i===0){o.className='ms-opt'+(!hs?' sel':'');o.querySelector('.ms-chk').textContent=!hs?'✓':'';return;}
-      const v=o.querySelector('span:last-child')?.textContent||o.querySelector('span:last-child')?.innerText||'';
-      const s=MSS[id]?.has(v);
+      const v=o.dataset.val??(o.querySelector('span:last-child')?.textContent||'');
+      const s=!hs||MSS[id]?.has(v);
       o.className='ms-opt'+(s?' sel':'');
       o.querySelector('.ms-chk').textContent=s?'✓':'';
     });
