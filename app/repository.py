@@ -3457,8 +3457,23 @@ def _caixa_criado_iso(criado) -> str:
     return str(criado)[:10]
 
 
+def _caixa_cz_fator(cz: dict, iso: str | None) -> float:
+    """Quantas unidades da moeda da CONTA vale 1 unidade da moeda da CASA no dia `iso`.
+    Sem cotação daquele dia, a anterior mais próxima do mapa; sem nenhuma, a de hoje.
+    Perder um depósito inteiro por falta de cotação é pior que errar o câmbio dele."""
+    dia = cz.get("dia") or {}
+    if iso:
+        if dia.get(iso):
+            return float(dia[iso])
+        antes = [k for k in dia if k <= iso and dia[k]]
+        if antes:
+            return float(dia[max(antes)])
+    return float(cz["hoje"])
+
+
 def _caixa_projetar(movs: list[dict], apostas: list[dict], moeda: str = "BRL",
-                    casa: str = "", eventos: list | None = None) -> dict:
+                    casa: str = "", eventos: list | None = None,
+                    cruzado: dict | None = None) -> dict:
     """Projeção da caixa de UMA conta. PURA (sem DB) — é o núcleo testável.
 
     `eventos` (s398): lista que, quando passada, recebe o que mexeu no saldo DENTRO da janela
@@ -3478,6 +3493,23 @@ def _caixa_projetar(movs: list[dict], apostas: list[dict], moeda: str = "BRL",
       · lançamento com `moeda` gravada e diferente da conta fica FORA e é contado em
         `n_mov_outra_moeda`; `moeda` vazia é a da conta (todo lançamento anterior a ela).
     Conta em BRL: nada muda, byte a byte.
+
+    `cruzado` (s477): a CASA liquida numa moeda e o usuário controla a conta noutra. A
+    Thunderpick guarda tudo em EUR (`CASA_THUNDERPICK §1.1`) e o Arruda cadastrou a conta em
+    USDT; sem isto as 300 apostas em EUR ficavam fora e o "Resultado" era o de 4 apostas.
+    Decisão do Feca (13/12/2026): o usuário escolhe UMA moeda e o Sharpen se vira, sem IA e
+    sem regravar aposta, aceitando que a conferência não bata no centavo. O dinheiro na casa
+    É da moeda dela, e a tela da casa mostra esse saldo × câmbio de HOJE. Então:
+      · o livro roda na moeda da CASA: lançamento digitado na moeda da conta vira moeda da
+        casa pela cotação do dia dele (quando o dinheiro entrou), e aposta gravada na moeda
+        da conta idem, pelo dia da aposta;
+      · o resultado volta à moeda da conta pela cotação de HOJE, a mesma conta da tela da casa;
+      · os lançamentos aparecem como foram DIGITADOS, e a diferença do câmbio sobre eles vira
+        a linha `cambio` (dinheiro de verdade: euro parado sobe e desce contra o dólar). Assim
+        as linhas da tela continuam somando a banca.
+    Formato: {"moeda": "EUR", "hoje": fator, "dia": {iso: fator}}, fator = moeda da conta por
+    1 da casa. Montado por `_caixa_cruzado` (async, rede). Com `eventos` (bolso de câmbio) o
+    cruzado é IGNORADO: o bolso por moeda não tem onde pôr a linha de câmbio (BACKLOG).
 
     `movs`   : lançamentos, cada um {tipo, data (ISO), valor, obs, projetado,
                abertas_corte, criado_em, id}.
@@ -3503,19 +3535,40 @@ def _caixa_projetar(movs: list[dict], apostas: list[dict], moeda: str = "BRL",
         "banca": 0.0, "disponivel": 0.0,
         "conferencia": None, "divergencia": None,
         "moeda": moeda, "n_sem_origem": 0, "n_mov_outra_moeda": 0, "tolerancia": 0.0,
+        # s477: conta numa moeda, casa liquidando noutra (ver `cruzado`). None = não houve.
+        "cambio": None,
     }
     n_mov_outra = sum(1 for m in movs if m.get("moeda") and m.get("moeda") != moeda)
     if n_mov_outra:
         movs = [m for m in movs if not (m.get("moeda") and m.get("moeda") != moeda)]
     n_sem_origem = 0
+    cz = None
+    if (cruzado and eventos is None and moeda != "BRL" and cruzado.get("hoje")
+            and (cruzado.get("moeda") or "").upper() not in ("", "BRL", moeda)):
+        cz = cruzado
+    cz_moeda = (cz or {}).get("moeda", "").upper()
+    n_cz = 0
+    # Lançamentos como DIGITADOS (moeda da conta), para a tela e para a linha de câmbio.
+    lanc_conta = {"inicial": 0.0, "deposito": 0.0, "saque": 0.0, "ajuste": 0.0}
     if moeda != "BRL":
         convertidas = []
         for a in apostas:
             orig = a.get("stake_orig")
-            if orig is not None and (a.get("moeda") or "").upper() == moeda:
+            am = (a.get("moeda") or "").upper()
+            if orig is not None and am in ({moeda, cz_moeda} - {""}):
                 b = dict(a)
-                b["stake"] = f"{float(orig):.2f}".replace(".", ",")
-                b["stake_freebet"] = _freebet_na_origem(a)
+                v = float(orig)
+                fb = _freebet_na_origem(a)
+                if cz and am == moeda:
+                    # Gravada na moeda da conta: leva à da casa pelo dia da aposta.
+                    f = _caixa_cz_fator(cz, _data_iso(a.get("data"))
+                                        or _caixa_criado_iso(a.get("criado_em")))
+                    v = v / f
+                    fb = None if fb is None else round(fb / f, 2)
+                elif cz:
+                    n_cz += 1
+                b["stake"] = f"{v:.2f}".replace(".", ",")
+                b["stake_freebet"] = fb
                 convertidas.append(b)
             elif _num(a.get("stake")) > 0:
                 n_sem_origem += 1
@@ -3525,6 +3578,21 @@ def _caixa_projetar(movs: list[dict], apostas: list[dict], moeda: str = "BRL",
     ini = next((m for m in movs if m.get("tipo") == "inicial"), None)
     if not ini:
         return vazio
+
+    if cz:
+        corte0 = ini.get("data") or ""
+        conv = []
+        for m in movs:
+            t = m.get("tipo")
+            if t in lanc_conta and (t == "inicial" or (m.get("data") or "") >= corte0):
+                lanc_conta[t] += float(m.get("valor") or 0.0)
+            if t in lanc_conta:
+                m = dict(m)
+                m["valor"] = float(m.get("valor") or 0.0) / _caixa_cz_fator(cz, m.get("data"))
+                if t == "inicial":
+                    ini = m
+            conv.append(m)
+        movs = conv
 
     corte = ini.get("data")
     abertas_corte = {int(i) for i in (ini.get("abertas_corte") or [])}
@@ -3613,6 +3681,21 @@ def _caixa_projetar(movs: list[dict], apostas: list[dict], moeda: str = "BRL",
                         "valor": out["inicial"] + out["preso_corte"]})
     banca = (out["inicial"] + out["preso_corte"] + out["depositos"]
              - out["saques"] + out["ajustes"] + out["pl"])
+    if cz:
+        # De volta à moeda da conta pela cotação de HOJE (a conta que a tela da casa faz).
+        # Lançamentos voltam como digitados; o que o câmbio fez com eles é a linha própria.
+        h = float(cz["hoje"])
+        banca = banca * h
+        for k in ("preso_corte", "pl", "pl_anterior", "aberto"):
+            out[k] = out[k] * h
+        out["inicial"] = round(lanc_conta["inicial"], 2)
+        out["depositos"] = lanc_conta["deposito"]
+        out["saques"] = lanc_conta["saque"]
+        out["ajustes"] = lanc_conta["ajuste"]
+        variacao = banca - (out["inicial"] + out["preso_corte"] + out["depositos"]
+                            - out["saques"] + out["ajustes"] + out["pl"])
+        out["cambio"] = {"moeda": cz_moeda, "taxa": round(h, 6), "n_apostas": n_cz,
+                         "valor": round(variacao, 2)}
     out["banca"] = round(banca, 2)
     out["aberto"] = round(out["aberto"], 2)
     out["disponivel"] = round(banca - out["aberto"], 2)
@@ -3636,6 +3719,11 @@ def _caixa_projetar(movs: list[dict], apostas: list[dict], moeda: str = "BRL",
     }
     out["divergencia"] = div
     tol = _caixa_tol(casa, out["n_liquidadas"] + out["n_abertas"])
+    if cz:
+        # s477: a nossa cotação (PTAX) não é a da casa, e a diferença muda todo dia sem
+        # aposta nenhuma. 1% do saldo é ESCOLHA, não medição (Feca aceitou "não bate no
+        # centavo"); reavaliar com a 1ª conferência real em EUR→USDT que bater.
+        tol = max(tol, 0.01 * abs(out["disponivel"]))
     out["tolerancia"] = round(tol, 2) if tol > CAIXA_TOL else 0.0
     if div is None or abs(div) < tol:
         out["estado"] = "confere"
@@ -3717,6 +3805,71 @@ def _moeda_conta(p) -> str:
         return "BRL"
 
 
+async def _caixa_cruzado(moeda: str, movs: list[dict], apostas: list[dict]) -> dict | None:
+    """O `cruzado` do `_caixa_projetar` (s477): a moeda em que a CASA liquidou as apostas,
+    quando difere da moeda da conta, e o fator moeda-da-conta por 1 da casa em cada dia que
+    a Caixa precisa (lançamentos, apostas gravadas na moeda da conta, hoje).
+
+    Conta BRL fica fora: o R$ dela já é visão convertida pelo `/salvar`, e mudar a conta da
+    Caixa em real é outra decisão. A moeda da casa é a das apostas com `stake_orig`: é o que
+    a captura determinística grava (a Thunderpick manda `Moeda: EUR`), sem cadastro novo.
+    Câmbio indisponível devolve None: a Caixa volta ao comportamento anterior e o motivo
+    vai ao log, nunca uma conversão inventada."""
+    if moeda == "BRL":
+        return None
+    from collections import Counter
+    cont = Counter((a.get("moeda") or "").upper() for a in apostas
+                   if a.get("stake_orig") is not None)
+    cands = [(n, m) for m, n in cont.items() if m and m not in ("BRL", moeda)]
+    if not cands:
+        return None
+    casa_moeda = max(cands)[1]
+    hoje = _hoje_caixa()
+    isos = {hoje}
+    for m in movs:
+        if m.get("data"):
+            isos.add(str(m["data"])[:10])
+    for a in apostas:
+        if (a.get("moeda") or "").upper() == moeda and a.get("stake_orig") is not None:
+            iso = _data_iso(a.get("data")) or _caixa_criado_iso(a.get("criado_em"))
+            if iso:
+                isos.add(min(iso, hoje))
+    import cambio as _cambio
+    # O fator é a cotação CRUZADA (as duas → R$, divididas), e as duas pernas precisam da
+    # MESMA régua: o USDT/BRL da Binance carrega o ágio do mercado cripto brasileiro sobre o
+    # dólar, e cruzá-lo com o EUR do PTAX errava 7% contra a tela da Thunderpick (s477,
+    # conta do Arruda: 516 projetado × 552,81 na casa). A casa converte por EUR/USD de
+    # mercado, tratando USDT como dólar; aqui também.
+    par = "USD" if moeda == "USDT" else moeda
+    try:
+        await _cambio.carregar(casa_moeda, sorted(isos))
+        await _cambio.carregar(par, sorted(isos))
+    except Exception as exc:
+        logger.warning("caixa: câmbio %s→%s indisponível: %s", casa_moeda, moeda, exc)
+        return None
+
+    def fator(iso):
+        c, m = _cambio.cotacao(casa_moeda, iso), _cambio.cotacao(par, iso)
+        return c / m if c and m else None
+
+    # Hoje: a moeda da conta pode não ter candle/boletim do dia ainda; recua até 10 dias.
+    f_hoje = None
+    d0 = date.fromisoformat(hoje)
+    for back in range(0, 10):
+        f_hoje = fator((d0 - timedelta(days=back)).isoformat())
+        if f_hoje:
+            break
+    if not f_hoje:
+        logger.warning("caixa: sem cotação %s→%s para hoje", casa_moeda, moeda)
+        return None
+    dia = {}
+    for iso in isos:
+        f = fator(iso)
+        if f:
+            dia[iso] = f
+    return {"moeda": casa_moeda, "hoje": f_hoje, "dia": dia}
+
+
 async def _caixa_apostas(conn, dono: str, casa: str, parceiro: str) -> list[dict]:
     # `criado_em` entra porque `_caixa_abertas_no_corte` precisa saber o que o Sharpen
     # JÁ CONHECIA antes do corte — a data do bilhete é a do EVENTO, não a da aposta.
@@ -3740,7 +3893,9 @@ async def caixa_conta(dono: str, parceiro_id: int) -> dict | None:
             "SELECT * FROM caixa_mov WHERE dono = $1 AND parceiro_id = $2 "
             "ORDER BY data, id", dono, parceiro_id)]
         apostas = await _caixa_apostas(conn, dono, p["casa"], p["nome"])
-    res = _caixa_projetar(movs, apostas, _moeda_conta(p), p["casa"])
+    moeda = _moeda_conta(p)
+    res = _caixa_projetar(movs, apostas, moeda, p["casa"],
+                          cruzado=await _caixa_cruzado(moeda, movs, apostas))
     res["parceiro_id"] = parceiro_id
     res["casa"] = p["casa"]
     res["parceiro"] = p["nome"]
@@ -3794,7 +3949,11 @@ async def caixa_lancar(dono: str, parceiro_id: int, tipo: str, data: str,
                 if not any(m["tipo"] == "inicial" for m in movs):
                     return {"ok": False, "motivo": "Informe o saldo inicial antes de conferir."}
                 apostas = await _caixa_apostas(conn, dono, p["casa"], p["nome"])
-                projetado = _caixa_projetar(movs, apostas, _moeda_conta(p), p["casa"])["disponivel"]
+                moeda = _moeda_conta(p)
+                # s477: a conferência grava o projetado com o MESMO câmbio que a tela mostra.
+                projetado = _caixa_projetar(
+                    movs, apostas, moeda, p["casa"],
+                    cruzado=await _caixa_cruzado(moeda, movs, apostas))["disponivel"]
 
             # NUMERIC do Postgres é Decimal no asyncpg: passar float aqui levanta
             # DataError e a rota devolve 500. Foi assim que o primeiro "Ativar" da
@@ -4238,8 +4397,11 @@ async def caixa_visao(dono: str) -> dict:
            "aproximado": 0, "sem_cotacao": 0}
     for p in parceiros:
         moeda = _moeda_conta(p)
-        res = _caixa_projetar(por_conta.get(p["id"], []),
-                              por_chave.get((p["casa"], p["nome"]), []), moeda, p["casa"])
+        movs_p = por_conta.get(p["id"], [])
+        aps_p = por_chave.get((p["casa"], p["nome"]), [])
+        # s477: o mesmo câmbio cruzado da tela da conta, senão o Painel discorda dela.
+        cz = await _caixa_cruzado(moeda, movs_p, aps_p) if movs_p else None
+        res = _caixa_projetar(movs_p, aps_p, moeda, p["casa"], cruzado=cz)
         taxa = taxas.get(moeda)
         uc = ultima.get((p["casa"], p["nome"]))
         linha = {

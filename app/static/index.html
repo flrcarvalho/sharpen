@@ -9156,6 +9156,10 @@ function renderCaixa(d) {
                  + (d.n_liquidadas === 1 ? ' liquidada' : ' liquidadas'),
                  (d.moeda && _MOEDA_ORIG[d.moeda]) ? moneyOrig(d.pl, d.moeda, true) : fmtPL(d.pl));
   corpo += linha('Em aberto', n(d.n_abertas) + (d.n_abertas === 1 ? ' aposta' : ' apostas'), _fs(-d.aberto, true));
+  // s477: a casa liquida noutra moeda (Thunderpick em EUR, conta em USDT). O que o câmbio fez
+  // com o dinheiro lançado é linha própria, para as linhas continuarem somando a banca.
+  if (d.cambio) corpo += linha('Câmbio', d.cambio.moeda + ' → ' + _cxSigla(d.moeda) + ' hoje',
+                               _fs(d.cambio.valor, true));
   // s433: a linha "Saldo disponível" saiu (pedido do Feca): é o número grande do topo.
 
   // Por que o "Resultado" da caixa não é o P/L da conta: as apostas anteriores ao
@@ -9171,7 +9175,11 @@ function renderCaixa(d) {
   // Na Polymarket as duas notas fixas (moeda e "automática") são sempre as mesmas e
   // esticavam a Caixa: moram no "i" do título (Feca, 30/10). Nas outras casas a de moeda
   // segue aqui, porque só aparece em conta fora do real.
-  if (d.moeda && d.moeda !== 'BRL' && !poly)
+  if (d.moeda && d.moeda !== 'BRL' && !poly && d.cambio)
+    notas.push('A casa guarda o saldo em ' + d.cambio.moeda + '. ' + n(d.cambio.n_apostas)
+      + (d.cambio.n_apostas === 1 ? ' aposta foi convertida' : ' apostas foram convertidas')
+      + ' para ' + _cxSigla(d.moeda) + ' pelo câmbio de hoje, como a tela da casa faz. A conferência pode não bater no centavo.');
+  else if (d.moeda && d.moeda !== 'BRL' && !poly)
     notas.push('Caixa em ' + _cxSigla(d.moeda) + ': saldo, lançamentos e apostas na moeda da conta, sem conversão.');
   if (d.n_sem_origem)
     notas.push(n(d.n_sem_origem) + (d.n_sem_origem === 1 ? ' aposta ficou' : ' apostas ficaram')

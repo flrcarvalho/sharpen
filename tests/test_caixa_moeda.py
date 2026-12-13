@@ -77,7 +77,7 @@ def test_projecao_na_moeda_da_conta():
 
 
 MUTACOES_REPO = [
-    ("a aposta usa a stake em R$", 'b["stake"] = f"{float(orig):.2f}".replace(".", ",")', 'b["stake"] = a.get("stake")'),
+    ("a aposta usa a stake em R$", 'b["stake"] = f"{v:.2f}".replace(".", ",")', 'b["stake"] = a.get("stake")'),
     ("a aposta sem origem entra como se fosse USDT", "            elif _num(a.get(\"stake\")) > 0:\n                n_sem_origem += 1",
      "            else:\n                convertidas.append(dict(a))"),
     ("o lançamento de outra moeda entra",

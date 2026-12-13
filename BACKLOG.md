@@ -913,6 +913,24 @@ Fica, por ordem de dinheiro:
 
 ## 3. Decisão do Feca pendente
 
+
+### 2.4b Caixa com câmbio cruzado: o que ficou aberto (s477). **VIVA, medida em parte**
+
+A Caixa de conta USDT com casa que liquida em EUR (Thunderpick do `arrudex`) passou a
+converter na leitura (`_caixa_projetar(cruzado=…)`, regra no docstring). Ficou:
+
+- **Bolso de câmbio ignora o cruzado.** Com `eventos` o cruzado é desligado de propósito:
+  o bolso por moeda não tem onde pôr a linha de câmbio. Hoje o bolso USDT do Arruda não vê
+  as apostas em EUR. Decidir com o Feca/Gabriel se o euro parado entra no bolso EUR.
+- **As 4 apostas gravadas como USDT** (ids 465275, 465276, 465282, 465283, 18 e 19/11,
+  `origem='extracao'`). Stake 18,2x igual à das apostas EUR do mesmo dia, então
+  provavelmente são euro; sem prova, NÃO foram regravadas: o cruzado as converte pelo dia
+  (efeito ~3 USDT). Conferir no extrato da casa.
+- **Tolerância de 1%** é escolha, não medição. Reavaliar com as primeiras conferências.
+- **~41 USDT** entre a simulação (511,61) e a conferência dele (552,81): dado ou cotação
+  da casa. Só o extrato da Thunderpick decide.
+- Conta **BRL** com aposta em moeda estrangeira (Jaao26 Stake.com/Shuffle, arrudex 20bet)
+  segue sem cruzado; nenhuma tem Caixa ligada (medido em 13/12/2026).
 ### 3.0b Dólar e "≈ R$" da carteira Polymarket sem ponto de milhar (s433). **VIVA**
 
 `fmtUSD` e `fmtBRLsub` (`index.html`, bloco Carteira da Polymarket) usam `toFixed` e imprimem
