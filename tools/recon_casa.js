@@ -69,7 +69,13 @@
 
   // Headers cujo VALOR nunca é salvo. O nome fica — saber que a casa exige `authorization`
   // é metade do recon; saber o token não serve para nada e é passivo de segurança.
-  const HEADER_SEGREDO = /^(?:authorization|cookie|set-cookie|proxy-authorization|x-[a-z0-9-]*(?:auth|token|key|session|sig|signature)[a-z0-9-]*|.*api[-_]?key.*|.*access[-_]?token.*|.*session[-_]?id.*)$/i;
+  //
+  // ⚠ `authToken`/`token`/`jwt`/`secret` entraram DEPOIS, por medição (pacote #8, Jack,
+  // 13/12/2026): o canal de notificações do CRM da casa (`…ft-crm.com/…/pusher/…`) leva
+  // `?authToken=<uuid>` na URL. O crivo só via token com prefixo `x-` ou como `access_token`,
+  // e a credencial chegou inteira ao banco. Vale para nome de PARÂMETRO e de CAMPO, não só
+  // de header: por isso o `limparPII` também passa por este crivo.
+  const HEADER_SEGREDO = /^(?:authorization|cookie|set-cookie|proxy-authorization|x-[a-z0-9-]*(?:auth|token|key|session|sig|signature)[a-z0-9-]*|.*api[-_]?key.*|.*access[-_]?token.*|.*auth[-_]?token.*|.*session[-_]?id.*|token|jwt|.*secret.*)$/i;
 
   // Chaves de identidade pessoal, apagadas do corpo e da resposta por NOME. Best-effort,
   // e assumidamente incompleto — ver o aviso do cabeçalho.
@@ -80,7 +86,7 @@
   // iriam parar numa fixture versionada no git. Nenhum header de credencial casava com elas
   // e nenhum campo de identidade se chamava assim — geolocalização é uma TERCEIRA família,
   // e não estava coberta. Vale procurá-la em casa nova: é silenciosa e não parece segredo.
-  const PII = /^(?:e?-?mail|cpf|cnpj|rg|documento|document|documentnumber|phone|telefone|celular|mobile|msisdn|firstname|lastname|fullname|nome|nomecompleto|name|username|login|birth\w*|nascimento|address|endereco|zip\w*|cep|ip|ipaddress|password|senha|(?:x-)?(?:location-)?(?:lat|latitude|lon|lng|long|longitude|geo|coords?)|.*-(?:latitude|longitude))$/i;
+  const PII = /^(?:e?-?mail|cpf|cnpj|rg|documento|document|documentnumber|phone|telefone|celular|mobile|msisdn|firstname|lastname|fullname|nome|nomecompleto|name|username|login|birth\w*|nascimento|address|endereco|zip\w*|cep|ip|ipaddress|password|senha|(?:x-)?(?:location-)?(?:lat|latitude|lon|lng|long|longitude|geo|coords?)|.*-(?:latitude|longitude)|userprofileid|user[-_]?id|player[-_]?id|customer[-_]?id)$/i;
 
   const est = {
     capturas: [],
@@ -144,7 +150,7 @@
     const o = {};
     for (const k in v) {
       if (!Object.prototype.hasOwnProperty.call(v, k)) continue;
-      o[k] = PII.test(k) ? "<REDIGIDO>" : limparPII(v[k], prof + 1);
+      o[k] = (PII.test(k) || HEADER_SEGREDO.test(k)) ? "<REDIGIDO>" : limparPII(v[k], prof + 1);
     }
     return o;
   }

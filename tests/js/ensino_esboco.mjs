@@ -41,7 +41,9 @@ const ctx = {
   navigator: { userAgent: "teste" },
   document: {},
   XMLHttpRequest: XHR,
-  fetch: async (u) => (String(u).includes("googletagmanager") ? resposta({ x: 1 }) : resposta(HIST)),
+  fetch: async (u) => (String(u).includes("googletagmanager") ? resposta({ x: 1 })
+    : String(u).includes("/carteira") ? resposta([{ Balance: 0, UserProfileId: 55554444, authToken: "TOKEN-CORPO-888" }])
+    : resposta(HIST)),
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -50,6 +52,8 @@ vm.runInContext(fonte, ctx);
 const W = ctx.window;
 await W.fetch("https://casa.exemplo/api/conta/apostas?aba=resolvidas&page=1",
               { headers: { Authorization: "Bearer SEGREDO-123" } });
+// Pacote #8 (Jack, 13/12/2026): token em PARÂMETRO de URL sem prefixo `x-`, e id de usuário.
+await W.fetch("https://casa.exemplo/api/carteira?authToken=TOKEN-URL-999");
 await W.fetch("https://www.googletagmanager.com/gtm.js");
 await W.fetch("https://casa.exemplo/api/versao");   // resposta comum: grava, mas não é de aposta
 await new Promise((r) => setTimeout(r, 20));
@@ -62,12 +66,12 @@ ok(typeof R.esboco === "function" && typeof R.exportar === "function"
    && typeof R.contagem === "function", "API do ensino ausente");
 
 const c = R.contagem();
-ok(c.capturas === 2, "contagem errada (o ruído entra? a resposta comum some?): " + c.capturas);
+ok(c.capturas === 3, "contagem errada (o ruído entra? a resposta comum some?): " + c.capturas);
 ok(c.aposta === 1, "a rota de apostas não foi marcada como suspeita");
 ok(c.ativo === true, "contagem não diz que está ativo");
 
 const esb = R.esboco();
-ok(esb.length === 2 && esb[0].aposta === true && esb[1].aposta === false,
+ok(esb.length === 3 && esb[0].aposta === true && esb[1].aposta === false,
    "esboço sem o histórico em 1º");
 ok(esb[0].caminho === "/api/conta/apostas", "caminho errado: " + esb[0].caminho);
 ok(JSON.stringify(esb[0].params) === JSON.stringify(["aba", "page"]), "params devem ser só os NOMES");
@@ -84,7 +88,10 @@ ok(JSON.stringify(R.esboco(200)).length <= 200, "o teto do esboço não foi resp
 
 const pac = R.exportar();
 const txtPac = JSON.stringify(pac);
-ok(pac.capturas.length === 2 && pac.meta.host === "casa.exemplo", "pacote sem a captura certa");
+ok(pac.capturas.length === 3 && pac.meta.host === "casa.exemplo", "pacote sem a captura certa");
+ok(!txtPac.includes("TOKEN-URL-999"), "authToken da URL vazou no pacote (pacote #8, Jack)");
+ok(!txtPac.includes("TOKEN-CORPO-888"), "authToken do corpo vazou no pacote");
+ok(!txtPac.includes("55554444"), "UserProfileId vazou no pacote (pacote #8, Jack)");
 ok(!txtPac.includes("SEGREDO-123"), "token vazou no pacote");
 ok(!txtPac.includes("123.456.789-00"), "CPF vazou no pacote");
 ok(txtPac.includes("\"Won\"") && txtPac.includes("\"Lost\""), "o pacote perdeu o histórico");

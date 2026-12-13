@@ -49,6 +49,10 @@ PII_VALOR = [
     ("e-mail", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
     ("token JWT", re.compile(r"\beyJ[\w-]{8,}\.[\w-]{8,}\.")),
     ("Bearer", re.compile(r"\bBearer\s+[\w.-]{8,}", re.I)),
+    # Pacote #8 (Jack, 13/12/2026): `?authToken=<uuid>` na URL de um canal de notificações.
+    # O que o gravador redige sai como `%3CREDIGIDO%3E`; valor de verdade aqui é credencial.
+    ("token na URL", re.compile(r"[?&][\w-]*(?:token|auth|secret|session|jwt)[\w-]*="
+                                r"(?!%3CREDIGIDO|<REDIGIDO)[^&\s]{6,}", re.I)),
 ]
 HEADER_SEGREDO = re.compile(r"^(authorization|cookie|set-cookie|x-[\w-]*(auth|token|key|session)[\w-]*)$", re.I)
 

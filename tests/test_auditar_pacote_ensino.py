@@ -86,6 +86,18 @@ def test_header_redigido_nao_acende():
     assert ap.vazamentos(_copia()) == []
 
 
+def test_token_na_url_acende_e_redigido_nao():
+    # Pacote #8 (Jack, 13/12/2026): o `authToken` do canal do CRM chegou inteiro na URL.
+    # Valor FALSO abaixo, só com a forma (uuid).
+    p = _copia()
+    p["capturas"][1]["url"] = ("https://crm.exemplo/api-exposer/external/pusher/casa"
+                               "?authToken=00000000-1111-2222-3333-444444444444")
+    assert ap.vazamentos(p) == ["captura 2: token na URL em url"]
+    assert ap.relatorio(p)[1] == 2
+    p["capturas"][1]["url"] = "https://crm.exemplo/pusher/casa?authToken=%3CREDIGIDO%3E&page=2"
+    assert ap.vazamentos(p) == []
+
+
 @pytest.mark.parametrize("url,plat", [
     ("https://sb2bethistory-gateway-altenar2.biahosted.com/api/x", "Altenar"),
     ("https://api.sptpub.com/history", "BetBy"),

@@ -1635,7 +1635,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 7 pacotes (3.24 a 3.30)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 8 pacotes (3.24 a 3.30, e o #8 da Jack)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1687,6 +1687,15 @@ nasce num frame (é por isso que o `tv_inject.js` roda com `all_frames`). O `mes
 entrou foi só o polling do cupom (`{"Bets":[]}`). Para espelho não pesa (o motor sai das rotas
 irmãs e dos prints); para plataforma nova servida em iframe, o pacote volta vazio. **A decidir:**
 gravar com `allFrames: true` no New Bookies.
+Pacote #8 (Jack, **Feca**, 3 respostas, 13/12): casa **já no ar** desde a 0.7.59 (4.0m), então
+não havia o que implementar. **Confirma o achado do #7:** de novo BetConstruct, "0 com cara de
+aposta", e só a janela de topo gravada (carteiras e o canal do CRM). IA guia: 1 chamada,
+**US$ 0,0036** (`caminho='ensino'`, Sonnet 5). **Vazamento:** `?authToken=<uuid>` na URL do
+canal do CRM (`…ft-crm.com/…/pusher/…`) e o `UserProfileId` das carteiras passaram pela limpeza
+e pelo auditor. Corrigido na s477 (`recon_casa.js`: `authToken`/`token`/`jwt`/`secret` no crivo
+de credencial, que agora vale também para campo de corpo, e `user_id`/`player_id`/`customer_id`/
+`userprofileid` no de identidade; `auditar_pacote_ensino.py` acusa "token na URL"), com mutação
+nos dois testes. **New Bookies 1.0.1**: quem grava com a 1.0.0 ainda deixa passar.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -2046,18 +2055,19 @@ MelBet, com teto de `Count` 500 e 3.
 - Se o popup disser "hook ATIVO · respostas 0" com o histórico aberto, o caminho da API é outro.
 - Trocar fixture e `CODIGO_EXEMPLO` pelos da conta real, e provar o botão Conectar em produção.
 
-### 4.0m Jack: validar ao vivo e trocar a fixture emprestada (s424). **VIVA, só no harness**
+### 4.0m Jack: trocar a fixture emprestada (s424). **VIVA e capturando; a fixture ainda é da MyStake**
 
 A Jack (`jack.com`) entrou na 0.7.59 como 5ª casa BetConstruct, espelho da MyStake
-(`CASA_JACK.md`), **sem conta**. Medido por fora, na aba de `jack.com`: `messagetosport` 401
-contra 404 numa rota falsa (a prova da s392) e o sportsbook em `/br/sportsbook`. A base já tinha
-a casa como `Jack` (1 conta do Gabriel, nenhum bilhete). O harness serve a fixture da MyStake no
-endereço da Jack e compara os blocos byte a byte.
+(`CASA_JACK.md`), **sem conta**. O harness serve a fixture da MyStake no endereço da Jack e
+compara os blocos byte a byte.
 
-- 1ª captura ao vivo (o Gabriel tem a conta): o roteiro está no `CASA_JACK §16`.
-- Se o popup disser "hook ATIVO · respostas 0" com o histórico aberto, o caminho da API é outro.
-- Trocar fixture e `CODIGO_EXEMPLO` (hoje emprestado da MyStake) pelos da conta real, e provar
-  o botão Conectar em produção.
+**Validada ao vivo** (medido no banco em 13/12, s477): Gabriel 14 bilhetes (20-21/10), arrudex
+462 (`virada_log` diário desde 07/12, Ficha no caminho) e o Feca em 13/12: 10 capturadas, 1 pela
+Ficha, **0 para a IA**, 0 recusadas, e ele conferiu na tela ("pareceu bem correto"). Ficha nas 3
+listas da Railway (`audit_ficha_railway.py`, 43 casas). Múltiplas de 3 pernas, odd com 4 casas.
+
+- Falta só: trocar fixture e `CODIGO_EXEMPLO` (emprestados da MyStake) por bilhetes da própria
+  Jack, e conferir o `CASA_JACK` (corpo herdado) contra o cru real.
 
 ### 4.0x Locasbet: validar ao vivo e trocar a fixture emprestada (s437). **VIVA, só no harness**
 

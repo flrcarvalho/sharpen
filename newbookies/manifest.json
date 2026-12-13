@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "New Bookies [Sharpenup]",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ensina casa nova ao Sharpen: grava a página de apostas e uma IA diz o que falta. Só para contas liberadas. Convive com o SharpenUp.",
   "action": {
     "default_popup": "popup.html",
