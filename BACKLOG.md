@@ -1823,8 +1823,9 @@ Ficha, `CASAS_COM_FICHA` + `PRINT_LIBERADO`, versão mínima 0.8.7, harness `cas
 fixture EMPRESTADA da MyStake (o `gethistory` não está no pacote, 3.23), `CODIGO_EXEMPLO`
 `315606856` real (card). **Falta:** (a) a 1ª captura do arrudex, conferindo o `gethistory`, o
 `Company` e o bônus do `315446971` (Won, +3%, 1.064,02 no card) (`CASA_DONBET §16`); (b)
-`_casaConectavel('DonBet')` em produção; (c) nota da 0.8.7 + aviso ao grupo; (d) sair do
-`PRINT_LIBERADO`.
+~~`_casaConectavel('DonBet')` em produção~~ provado em 13/12 (true, e false no controle
+negativo); (c) ~~nota da 0.8.7 + aviso ao grupo~~ publicados em 13/12 (mensagem 5449,
+`b281feb`); Ficha virada (deploy `a06d942f`); (d) sair do `PRINT_LIBERADO`.
 
 ## 4. Dívida técnica medida
 
