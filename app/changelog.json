@@ -300,6 +300,15 @@
   ],
   "sharpenup": [
     {
+      "id": "su-087",
+      "v": "v0.8.7",
+      "data": "2026-12-13",
+      "texto": "**DonBet** entrou na captura automática.",
+      "itens": [
+        "Atualize o SharpenUp para a 0.8.7, recarregue o painel do Sharpen (Ctrl+Shift+R) e a aba da DonBet, e capture pela extensão."
+      ]
+    },
+    {
       "id": "su-085-casas",
       "v": "v0.8.5",
       "data": "2026-12-09",
