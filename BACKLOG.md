@@ -1617,7 +1617,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 6 pacotes (3.24 a 3.29)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 7 pacotes (3.24 a 3.30)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1659,6 +1659,16 @@ público** respondeu o que faltava (de-para de status, o token, o código do car
 242 mercados), sem pedir regravação. 1º pacote lido direto do banco pelo `#N`
 (`auditar_pacote_ensino.py 6`), sem o Feca baixar nada. Custo da IA guia medido no banco
 (10/12, leitura direta): ainda **nenhuma linha** com `caminho='ensino'`; US$ 0,00 nos 6.
+Pacote #7 (DonBet, **arrudex**, 20 respostas, 13/12): espelho da MyStake (3.30), e a **1ª vez
+que a IA guia foi chamada**: 2 linhas em `uso_tokens` (`caminho='ensino'`, Sonnet 5, 13/12),
+**US$ 0,0147** no total. Ela **não levou a uma amostra completa**: o popup ficou em "0 com cara
+de aposta" com a lista de apostas aberta na tela, e o tester perguntou ao Feca se tinha feito algo
+errado. **Causa provável (achado):** o gravador entra só na **janela de topo**
+(`chrome.scripting.executeScript` sem `allFrames`), e o histórico da família BetConstruct
+nasce num frame (é por isso que o `tv_inject.js` roda com `all_frames`). O `messagetosport` que
+entrou foi só o polling do cupom (`{"Bets":[]}`). Para espelho não pesa (o motor sai das rotas
+irmãs e dos prints); para plataforma nova servida em iframe, o pacote volta vazio. **A decidir:**
+gravar com `allFrames: true` no New Bookies.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1798,6 +1808,23 @@ amostra não tem nenhuma) e se a lista passa de 50 (o parâmetro de paginação 
 (`tools/audit_ficha_railway.py --aplicar` depois do deploy) e medir Ficha × IA quando o cru
 chegar; (d) sair do `PRINT_LIBERADO` (`CASA_DEUSORTE §14`). Seleção não genérica (ex.:
 `set_total` "2") sobe crua e o adaptador recusa: vai à IA.
+
+### 3.30 DonBet (`donbet.com`), ensinada pelo arrudex em 13/12/2026 (pacote #7). **No SharpenUp 0.8.7, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (20 respostas, nenhuma com a lista de
+apostas). **Espelho da MyStake**, 8ª casa BetConstruct: `POST donbet.com/api/game/p/messagetosport`
+200 logado, as rotas irmãs da rede (`getWalletsWithBonusInfo`, `getFreeSpinPopupWithGameImages`)
+e, nos prints do tester, a tela "My Bets" da família (`Express`, `Win Amount`, `Cash Out`,
+`Rebet`, o "+3%" do `RiskBonusPercent`). De fora o Cloudflare dá 403 em tudo, então a prova
+401 × 404 da Jack/Locasbet não roda; a prova é o pacote. Conta em BRL, site em inglês. Grafia
+`DonBet`, medida antes: nenhuma variante na base (não confundir com `Donald Bet`). Registrada no
+SharpenUp 0.8.7 (s476), molde Locasbet: mesmo `tv_inject.js`/`formatTicketTV`, adaptador `tv` da
+Ficha, `CASAS_COM_FICHA` + `PRINT_LIBERADO`, versão mínima 0.8.7, harness `casos/donbet.mjs` com a
+fixture EMPRESTADA da MyStake (o `gethistory` não está no pacote, 3.23), `CODIGO_EXEMPLO`
+`315606856` real (card). **Falta:** (a) a 1ª captura do arrudex, conferindo o `gethistory`, o
+`Company` e o bônus do `315446971` (Won, +3%, 1.064,02 no card) (`CASA_DONBET §16`); (b)
+`_casaConectavel('DonBet')` em produção; (c) nota da 0.8.7 + aviso ao grupo; (d) sair do
+`PRINT_LIBERADO`.
 
 ## 4. Dívida técnica medida
 

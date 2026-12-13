@@ -88,6 +88,7 @@ const CASA_ICONS={
   'Jack':'https://www.google.com/s2/favicons?sz=128&domain=jack.com',
   'GoldenBet':'https://www.google.com/s2/favicons?sz=128&domain=goldenbet.com',
   'Locasbet':'https://www.google.com/s2/favicons?sz=128&domain=locas.bet',
+  'DonBet':'https://www.google.com/s2/favicons?sz=128&domain=donbet.com',
   'Polymarket':'https://www.google.com/s2/favicons?sz=128&domain=polymarket.com',
   'Kalshi':'https://www.google.com/s2/favicons?sz=128&domain=kalshi.com',
   // s372: `betboo.com` → `betboo.bet.br` (operação regulada), ao entrar na captura. Os dois
@@ -227,6 +228,7 @@ const HOUSE_DOMAIN={
   'MyStake':'mystake.bet',     // 4ª casa BetConstruct (s392)
   'Jack':'jack.com',           // 5ª casa BetConstruct, espelho da MyStake (s424)
   'GoldenBet':'goldenbet.com', // 6ª casa BetConstruct, espelho da MyStake (s436)
+  'DonBet':'donbet.com',       // 8ª casa BetConstruct, espelho da MyStake (s476, ensino #7)
   'Locasbet':'locas.bet',      // 7ª casa BetConstruct, espelho da MyStake (s437); o fixo da marca
   'Polymarket':'polymarket.com',
   'Kalshi':'kalshi.com',       // s435: casa por API, irmã da Polymarket

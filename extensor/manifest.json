@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SharpenUp",
-  "version": "0.8.6",
+  "version": "0.8.7",
   "description": "A perninha do Sharpen: captura seus bilhetes na casa e sobe pro painel do sharpen.bet via pareamento por código.",
   "action": {
     "default_popup": "popup.html",
@@ -120,6 +120,13 @@
     },
     {
       "matches": ["*://*.goldenbet.com/*", "*://goldenbet.com/*"],
+      "js": ["tv_inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.donbet.com/*", "*://donbet.com/*"],
       "js": ["tv_inject.js"],
       "run_at": "document_start",
       "world": "MAIN",

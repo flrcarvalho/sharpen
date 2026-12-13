@@ -75,6 +75,10 @@ MAX_SESSOES = 300                  # teto global de sessões vivas
 # GOLDENBET: 6ª casa do mesmo motor (s436), espelho da MyStake. Provado LOGADO: o mesmo
 # `gethistory` em `goldenbet.com/api/game/p/messagetosport`, mesmas chaves, `Company: 73`.
 # 1ª conta da família em DÓLAR (`CurrencySTR: "USD"`). Mesmo inject.
+# DONBET: 8ª casa do mesmo motor (s476), espelho da MyStake, veio pelo ENSINO (pacote #7,
+# arrudex, 13/12/2026). Provado LOGADO pelo pacote: `POST donbet.com/api/game/p/messagetosport`
+# 200 com sessão, ao lado das rotas irmãs da rede (`getWalletsWithBonusInfo`,
+# `getFreeSpinPopupWithGameImages`), e o card com o "+3%" do `RiskBonusPercent`. Mesmo inject.
 # LOCASBET: 7ª casa do mesmo motor (s437), espelho da MyStake. Provado por fora, sem conta,
 # como a Jack: na aba de `locasbet12.com` o `messagetosport` responde 401 e uma rota falsa 404,
 # e a página carrega o mesmo `scripts/common/helpers.js`. `locas.bet` (domínio da conta do
@@ -92,7 +96,7 @@ MAX_SESSOES = 300                  # teto global de sessões vivas
 # histórico dispara o `widgetExpandedBetHistory` sozinha, na window de topo, e o clone passivo
 # resolve. O que ela tem de próprio é o CORS do gateway, que recusa `credentials:"include"`
 # para o tenant dela; quem trata é o `pedirPagina` do `vb_inject.js`. Mesmo inject.
-_MODO_POR_CASA = {"BETANO": "texto", "SUPERBET": "texto", "BET365": "texto", "BETESPORTE": "texto", "BETFAIR": "texto", "PINNACLE": "texto", "KTO": "texto", "TIVO": "texto", "VAIDEBET": "texto", "BETFAST": "texto", "FAZ1BET": "texto", "BETNACIONAL": "texto", "JONBET": "texto", "BETBOOM": "texto", "BLAZE": "texto", "BETPANDA": "texto", "BETFURY": "texto", "DUEL": "texto", "BETCOIN": "texto", "ROOBET": "texto","DEXSPORT": "texto", "SHUFFLE": "texto", "1WIN": "texto", "ESPORTIVA": "texto", "JOGODEOURO": "texto", "STAKE": "texto", "BETPIX365": "texto", "ESTRELABET": "texto", "BETREBELS": "texto", "BETMARTINI": "texto", "VAVADA": "texto", "KIKOBET": "texto", "TORNADOBET": "texto", "SPORTAZA": "texto", "99PLAY": "texto", "VELVETSPIN": "texto", "BETBLUFF": "texto","PITACO": "texto", "NOVIBET": "texto", "SPORTINGBET": "texto", "LOTTU": "texto", "1XBET": "texto", "SAPPHIREBET": "texto", "PARIPESA": "texto", "MEGAPARI": "texto", "1XBIT": "texto", "MELBET": "texto", "MYSTAKE": "texto", "JACK": "texto", "GOLDENBET": "texto", "LOCASBET": "texto","VAVE": "texto", "20BET": "texto", "SPORTSBETIO": "texto", "STAKECOM": "texto", "THUNDERPICK": "texto", "3ET": "texto", "CLOUDBET": "texto", "COPAWIN": "texto", "GIROCERTO": "texto", "ODDSTURBO": "texto", "CHUTEDASORTE": "texto", "SUPERSCORE": "texto", "SUPERBETEIROS": "texto", "DEUSORTE": "texto", "EPICBET": "texto", "VEMCOMSORTE": "texto",
+_MODO_POR_CASA = {"BETANO": "texto", "SUPERBET": "texto", "BET365": "texto", "BETESPORTE": "texto", "BETFAIR": "texto", "PINNACLE": "texto", "KTO": "texto", "TIVO": "texto", "VAIDEBET": "texto", "BETFAST": "texto", "FAZ1BET": "texto", "BETNACIONAL": "texto", "JONBET": "texto", "BETBOOM": "texto", "BLAZE": "texto", "BETPANDA": "texto", "BETFURY": "texto", "DUEL": "texto", "BETCOIN": "texto", "ROOBET": "texto","DEXSPORT": "texto", "SHUFFLE": "texto", "1WIN": "texto", "ESPORTIVA": "texto", "JOGODEOURO": "texto", "STAKE": "texto", "BETPIX365": "texto", "ESTRELABET": "texto", "BETREBELS": "texto", "BETMARTINI": "texto", "VAVADA": "texto", "KIKOBET": "texto", "TORNADOBET": "texto", "SPORTAZA": "texto", "99PLAY": "texto", "VELVETSPIN": "texto", "BETBLUFF": "texto","PITACO": "texto", "NOVIBET": "texto", "SPORTINGBET": "texto", "LOTTU": "texto", "1XBET": "texto", "SAPPHIREBET": "texto", "PARIPESA": "texto", "MEGAPARI": "texto", "1XBIT": "texto", "MELBET": "texto", "MYSTAKE": "texto", "JACK": "texto", "GOLDENBET": "texto", "LOCASBET": "texto", "DONBET": "texto","VAVE": "texto", "20BET": "texto", "SPORTSBETIO": "texto", "STAKECOM": "texto", "THUNDERPICK": "texto", "3ET": "texto", "CLOUDBET": "texto", "COPAWIN": "texto", "GIROCERTO": "texto", "ODDSTURBO": "texto", "CHUTEDASORTE": "texto", "SUPERSCORE": "texto", "SUPERBETEIROS": "texto", "DEUSORTE": "texto", "EPICBET": "texto", "VEMCOMSORTE": "texto",
                    # Betboo (s372) — espelho da SportingBet: mesmo inject, mesmo formatador,
                    # logo o mesmo modo. So muda a marca.
                    "BETBOO": "texto",
@@ -266,6 +270,8 @@ _HOSTS_POR_CASA = {
     # `locasbet.com`, que dá 403 de fora; `locas.bet` é o domínio fixo da marca, 200. Do 1 ao 11
     # e do 15 ao 20, nada). Do 12 ao 20 entra adiantado. Número novo
     # fora da lista: acrescentar aqui, no manifest e no popup (CASA_LOCASBET §1).
+    # 8ª casa BetConstruct (s476), espelho da MyStake, pelo ensino #7. Sportsbook em `/en/sportsbook`.
+    "DONBET":     ("donbet.com",),
     "LOCASBET":   ("locas.bet", "locasbet.com", "locasbet12.com", "locasbet13.com", "locasbet14.com", "locasbet15.com", "locasbet16.com", "locasbet17.com", "locasbet18.com", "locasbet19.com", "locasbet20.com"),
     # A API vive em prod-betnacional-bets.bet6.com.br, mas a ABA (origem da captura) é o
     # site da casa — o backstop casa↔site olha o host da aba, não o da API.
@@ -369,7 +375,7 @@ def casa_tem_captura(casa_key: str) -> bool:
 # `tests/test_bloqueio_print.py` a refaz: casa nova com adaptador quebra o teste até entrar aqui.
 CASAS_COM_FICHA = frozenset({
     "1WIN", "99PLAY", "1XBIT", "20BET", "3ET", "BETCOIN", "BETFURY", "BETMARTINI", "BETPANDA", "BETREBELS",
-    "CLOUDBET", "COPAWIN", "DEXSPORT", "EPICBET", "GIROCERTO", "DUEL", "GOLDENBET", "JACK", "KIKOBET", "LOCASBET", "MEGAPARI",
+    "CLOUDBET", "COPAWIN", "DEXSPORT", "EPICBET", "GIROCERTO", "DUEL", "GOLDENBET", "JACK", "KIKOBET", "LOCASBET", "DONBET", "MEGAPARI",
     "MELBET", "MYSTAKE", "ODDSTURBO", "CHUTEDASORTE", "SUPERSCORE", "SUPERBETEIROS", "DEUSORTE", "PARIPESA", "ROOBET", "SAPPHIREBET", "SHUFFLE", "SPORTAZA", "SPORTSBETIO",
     "STAKECOM", "THUNDERPICK", "TORNADOBET", "VAVADA", "VAVE", "VELVETSPIN", "BETBLUFF", "VEMCOMSORTE",
 })
@@ -395,7 +401,7 @@ MSG_PRINT_BLOQUEADO = ("Esta casa é extraída pela extensão SharpenUp. Abra a 
 # Betbluff (s474, 09/12/2026): espelho Altenar (ensino #5, Feca); sai na 1ª captura conferida.
 # Super Beteiros (s474, 09/12/2026): plataforma OddsIQ (ensino #4, Gabriel, conta com 1 aposta).
 # DeuSorte (s475, 10/12/2026): plataforma própria (ensino #6, Gabriel, 9 apostas todas abertas).
-PRINT_LIBERADO = frozenset({"GIROCERTO", "99PLAY", "ODDSTURBO", "VELVETSPIN", "CHUTEDASORTE", "SUPERSCORE",
+PRINT_LIBERADO = frozenset({"DONBET", "GIROCERTO", "99PLAY", "ODDSTURBO", "VELVETSPIN", "CHUTEDASORTE", "SUPERSCORE",
                             "BETBLUFF", "SUPERBETEIROS", "DEUSORTE"})
 
 

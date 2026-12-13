@@ -71,7 +71,7 @@ _STAKE_SEM_NUMERO = re.compile(r"^Stake:[^\d\n]*$")
 # Casas SEM bloco de W no harness em 17/11/2026. É dívida, não isenção: a lista só encolhe
 # (o teste reprova quando uma delas ganha W e continua aqui, e quando uma casa fora dela
 # fica sem W). Fixture de W ganho vem da conta real, nunca inventada.
-SEM_W_NO_HARNESS = {"1xBit", "20bet", "Faz1bet", "GoldenBet", "Jack", "Locasbet", "MelBet",
+SEM_W_NO_HARNESS = {"1xBit", "20bet", "DonBet", "Faz1bet", "GoldenBet", "Jack", "Locasbet", "MelBet",
                     "PariPesa"}
 
 

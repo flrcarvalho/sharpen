@@ -368,6 +368,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # Grafia decidida pelo Feca (s437): `Locasbet`. Conferida na base antes de registrar
     # (CASA_LOCASBET §1).
     "LOCASBET":       "Locasbet",
+    # Grafia MEDIDA na base antes de registrar (s476): nenhuma variante de DonBet em bilhetes,
+    # parceiros, casas_meta e casa_config. ⚠ Não confundir com `Donald Bet` (donald.bet.br).
+    "DONBET":         "DonBet",
     "BETNACIONAL":    "Betnacional",
     # ⚠ NÃO confundir com `PixBet`, que é OUTRA casa e tem 56 bilhetes na base (medido s258).
     # `PIXBET` não está neste mapa, então o round-trip dela segue verbatim e nada é
@@ -1398,7 +1401,7 @@ _SUPERBET_ID_RE = re.compile(r'^\[Código:\s*([^\]\r\n]+?)\s*\]', re.MULTILINE)
 # texto+extrato sem marcador) e é roteada POR CONTEÚDO (`"[Código:" in texto`), não por casa.
 _CASAS_MARCADOR_CODIGO = frozenset({
     "SUPERBET", "BETESPORTE", "BETANO", "BET365", "KTO", "PINNACLE", "TIVO", "VAIDEBET",
-    "BETFAST", "FAZ1BET", "MYSTAKE", "JACK", "GOLDENBET", "LOCASBET", "BETNACIONAL", "JONBET", "BETBOOM", "ESPORTIVA", "JOGODEOURO", "STAKE",
+    "BETFAST", "FAZ1BET", "MYSTAKE", "JACK", "GOLDENBET", "LOCASBET", "DONBET", "BETNACIONAL", "JONBET", "BETBOOM", "ESPORTIVA", "JOGODEOURO", "STAKE",
     # Blaze (s336) — 3ª casa BetBy. Mesmo espaço de IDs do motor da Jonbet/Betboom:
     # numérico de 19 dígitos, o mesmo número que o card estampa em "ID da aposta".
     "BLAZE",
@@ -3556,7 +3559,9 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            # SUPERBETEIROS 0.8.5 (s474): antes não há inject nem ramo da casa.
                            "SUPERBETEIROS": "0.8.5",
                            # DEUSORTE 0.8.6 (s475): antes não há inject nem ramo da casa.
-                           "DEUSORTE": "0.8.6"}
+                           "DEUSORTE": "0.8.6",
+                           # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
+                           "DONBET": "0.8.7"}
 
 
 def _versao_minima(casa_key: str) -> str:

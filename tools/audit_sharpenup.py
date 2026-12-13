@@ -91,6 +91,8 @@ CODIGO_EXEMPLO: dict[str, str] = {
     # ⚠ EMPRESTADO da MyStake (s437), como o da Jack: a Locasbet entrou sem conta. Mesmo espaço
     # de IDs do motor (numérico de 9 dígitos); trocar pelo 1º id real da Locasbet.
     "LOCASBET":   "306558258",
+    # id real (s476): a dupla Express aberta do pacote de ensino #7 (R$ 90 @ 11,18), lida no card.
+    "DONBET":     "315606856",
     "VAIDEBET":   "5234878919",
     # id real da conta (o W de 09/08 na Bahia × Vasco, stake 124 → retorno 198,40). A
     # Esportiva é espelho da VaideBet e compartilha o espaço de IDs do motor Altenar:
