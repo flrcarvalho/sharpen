@@ -1919,6 +1919,18 @@ Os nove itens que o [`PLANO_CONFIABILIDADE.md`](docs/auditoria_2026-11-17/PLANO_
 - **Confiabilidade 7.3** (feed fora do event loop, `ec23947`): falta o decode do asyncpg fora do loop, o cache por dono e o feed incremental.
 - **Confiabilidade 7.5** (limitador de chamadas à IA, `3d96fae`): há teto global de 16; falta a cota por dono.
 
+### 4.0zg Duas chaves `{time} total` que a semente aprendeu na categoria errada (s465, 02/12/2026). **VIVA, medida em 13/12**
+Fora do escopo do marco zero até 07/12 (parecer 025). No `dicionario_termos` de 13/12, as duas com `origem='semente'` e 1 ocorrência:
+- `ROOBET` · `{time} total (incl. overtime)` → `Handicap`. Total do time é o total do esporte (`MASTER_APOSTAS` item 18 e §7), nunca handicap.
+- `CLOUDBET` · `{time} total games` → `ML`. Total de games é `Games` (tênis) ou o total do esporte; `ML` não.
+A chave vale para todo time da casa. Corrigir com `scripts/corrigir_termo.py` (ensaio antes, mostrando quantas apostas de dezembro regravam) e conferir se a regra do total do esporte (`dicionario.traduzir`, s465) já cobre o caso sem a linha feca.
+
+### 4.0zh Os 8 RacingBet do Gabriel são retentados a cada `/extrair` da Stake.com (s465, 03/12/2026). **VIVA, medida em 13/12**
+Apostas de dez/2024, `ficha_virada` `ia` / `Ficha recusada` / `nao_lida`, pendentes desde 09/11 e tocadas de novo em 13/12 23:23 UTC. Em `app/virada.py` a recusa (`ia(cod, "Ficha recusada")`, linha 412-413) vem antes da trava de idade D51 (`_travas.ficha_velha`, linha 421), então aposta finalizada com mais de 12 meses que a Ficha recusa nunca é barrada e volta como pendente a cada captura. Fora do `virada_log`, dentro da linha `ficha_virada` do `mz_cobranca.sql`. Decidir se a trava de idade passa a rodar antes da recusa (precisa da data do cru recusado).
+
+### 4.0zi E3 do marco zero: o gasto do sharpen-bot nunca foi medido (s465, parecer 025). **VIVA, não medida**
+O bot (`vision.js`) gasta sem registro no `uso_tokens` (RC48, D50). O E3 pedia uma imagem real mandada ao bot e a linha correspondente no `uso_ia.jsonl` conferida; a imagem nunca foi mandada e nenhuma linha foi medida. Saiu do marco zero porque o bot gasta pouco; volta quando a Fase 2 abrir ou antes, se o custo do bot aparecer na fatura.
+
 ### 4.0d 219 apostas antigas sem data (s466, 24/11/2026). **VIVA, medida**
 219 apostas antigas sem data (WilliamOliveira/Lottu 187 de 26/08; Betfair de realtrial, Jonathan, Marques19981, Jaao26 e ViniciusOliveira). Não vêm da edição em lote. Investigar a origem depois do marco zero.
 
