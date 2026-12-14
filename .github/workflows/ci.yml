@@ -48,6 +48,12 @@ jobs:
       - name: Compilar (checagem de sintaxe)
         run: python -m compileall app tools scripts
 
+      # s479 (13/12/2026): todo passo DEPOIS deste leva `if: !cancelled()`. Sem isso, uma falha
+      # aqui (na prática o `test_changelog`, no commit que sobe a versão da extensão antes da
+      # nota) PULAVA o harness de DB, a captura, o contrato, o SharpenUp, os tokens e os docs,
+      # justamente no commit que mexe em `extensor/`: 22 runs entre 04/12 e 13/12. O run segue
+      # vermelho; o que muda é que cada gate diz o que achou. Instalar e compilar continuam
+      # barrando: sem eles os passos seguintes só produziriam ruído.
       # Suíte pura, exatamente como sempre (conftest stuba o banco; SEM TEST_DATABASE_URL).
       # Ignora o harness de DB aqui para não misturar os dois mundos numa só invocação.
       - name: Testes de fórmulas financeiras
@@ -57,11 +63,13 @@ jobs:
       # só aqui os stubs somem e o repository/database reais tocam o Postgres de teste. Isolar
       # evita que o DATABASE_URL setado pelo módulo de DB contamine os testes com TestClient.
       - name: Harness de camada-DB (Postgres)
+        if: ${{ !cancelled() }}
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sharpen_test
         run: pytest -q tests/test_repository_db.py tests/test_revisar_recaptura_db.py tests/test_excluida_que_volta_db.py tests/test_poda_tipster_arquivado_db.py
 
       - name: Auditoria casa × global
+        if: ${{ !cancelled() }}
         run: python tools/audit_casas.py
 
       # ── Os dois gates da CAPTURA (s385) ──────────────────────────────────────
@@ -79,20 +87,25 @@ jobs:
       # 8.1) está em dia com ela: formatador ou fixture que mudou sem regravar o snapshot
       # reprova aqui, e o pytest acima teria rodado o contrato contra blocos velhos.
       - name: Regressão da captura (harness do extensor)
+        if: ${{ !cancelled() }}
         env:
           SHARPENUP_FOTO: ${{ runner.temp }}/foto_harness.json
         run: node extensor/harness/run.mjs
 
       - name: Contrato de liquidação — snapshot em dia com o harness (s460)
+        if: ${{ !cancelled() }}
         run: python tools/contrato_liquidacao.py conferir "${{ runner.temp }}/foto_harness.json"
 
       - name: Cru quebrado não muda o texto (s409)
+        if: ${{ !cancelled() }}
         run: node extensor/harness/cru_mutacao.mjs
 
       - name: Auditoria do SharpenUp (12 pontos de registro)
+        if: ${{ !cancelled() }}
         run: python tools/audit_sharpenup.py
 
       - name: Check de tokens de marca
+        if: ${{ !cancelled() }}
         run: node scripts/tokens/check-tokens.mjs
 
       # Gate de documentação (invariante #10): tamanho do STATUS.md, cópias de
@@ -100,4 +113,5 @@ jobs:
       # ⚠️ `Backups/` é gitignored → no CI a pasta não existe e essa checagem sai como
       # AVISO ("não exercida"), nunca como verde. Ela só tem efeito rodando local.
       - name: Gate de documentação
+        if: ${{ !cancelled() }}
         run: python tools/check_docs.py

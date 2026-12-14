@@ -2030,7 +2030,12 @@ Feca em 05/10/2026 eram 14 combos abertas fora da lista e da contagem. O cash e 
 portfólio (`/value`) não dependem disso. Saída: o painel usar o mesmo `_fetch_combos` só
 com `status=OPEN`. Também sem prova: combo vendida antes de liquidar (nenhuma medida).
 
-### 4.0f O CI: o commit que sobe a versão da extensão pula TODOS os gates (s479). **VIVA, medida**
+### 4.0f O CI: o commit que sobe a versão da extensão pula TODOS os gates (s479). **APLICADO em 13/12 — falta a prova**
+
+**Aplicado (s479):** `if: ${{ !cancelled() }}` nos 8 passos depois do pytest em
+`.github/workflows/ci.yml`; instalar e compilar seguem barrando. YAML conferido. **Falta a
+prova:** o próximo run vermelho por `test_changelog` (o commit de casa nova) tem de mostrar os
+8 passos RODANDO. Se mostrar, o item sai daqui e vai para o `HISTORICO.md`.
 
 **A Bet365 em UTC não reproduz mais** (13/12): `TZ=UTC node extensor/harness/run.mjs` passa
 local (`CONH. Bet365`, 3 bilhetes) e o passo "Regressão da captura" está verde em todo run
