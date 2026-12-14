@@ -1919,17 +1919,38 @@ Os nove itens que o [`PLANO_CONFIABILIDADE.md`](docs/auditoria_2026-11-17/PLANO_
 - **Confiabilidade 7.3** (feed fora do event loop, `ec23947`): falta o decode do asyncpg fora do loop, o cache por dono e o feed incremental.
 - **Confiabilidade 7.5** (limitador de chamadas à IA, `3d96fae`): há teto global de 16; falta a cota por dono.
 
-### 4.0zg Duas chaves `{time} total` que a semente aprendeu na categoria errada (s465, 02/12/2026). **VIVA, medida em 13/12**
+### 4.0zj Duas chaves `{time} total` que a semente aprendeu na categoria errada (s465, 02/12/2026). **VIVA, medida em 13/12**
 Fora do escopo do marco zero até 07/12 (parecer 025). No `dicionario_termos` de 13/12, as duas com `origem='semente'` e 1 ocorrência:
 - `ROOBET` · `{time} total (incl. overtime)` → `Handicap`. Total do time é o total do esporte (`MASTER_APOSTAS` item 18 e §7), nunca handicap.
 - `CLOUDBET` · `{time} total games` → `ML`. Total de games é `Games` (tênis) ou o total do esporte; `ML` não.
 A chave vale para todo time da casa. Corrigir com `scripts/corrigir_termo.py` (ensaio antes, mostrando quantas apostas de dezembro regravam) e conferir se a regra do total do esporte (`dicionario.traduzir`, s465) já cobre o caso sem a linha feca.
 
-### 4.0zh Os 8 RacingBet do Gabriel são retentados a cada `/extrair` da Stake.com (s465, 03/12/2026). **VIVA, medida em 13/12**
+### 4.0zk Os 8 RacingBet do Gabriel são retentados a cada `/extrair` da Stake.com (s465, 03/12/2026). **VIVA, medida em 13/12**
 Apostas de dez/2024, `ficha_virada` `ia` / `Ficha recusada` / `nao_lida`, pendentes desde 09/11 e tocadas de novo em 13/12 23:23 UTC. Em `app/virada.py` a recusa (`ia(cod, "Ficha recusada")`, linha 412-413) vem antes da trava de idade D51 (`_travas.ficha_velha`, linha 421), então aposta finalizada com mais de 12 meses que a Ficha recusa nunca é barrada e volta como pendente a cada captura. Fora do `virada_log`, dentro da linha `ficha_virada` do `mz_cobranca.sql`. Decidir se a trava de idade passa a rodar antes da recusa (precisa da data do cru recusado).
 
-### 4.0zi E3 do marco zero: o gasto do sharpen-bot nunca foi medido (s465, parecer 025). **VIVA, não medida**
+### 4.0zl E3 do marco zero: o gasto do sharpen-bot nunca foi medido (s465, parecer 025). **VIVA, não medida**
 O bot (`vision.js`) gasta sem registro no `uso_tokens` (RC48, D50). O E3 pedia uma imagem real mandada ao bot e a linha correspondente no `uso_ia.jsonl` conferida; a imagem nunca foi mandada e nenhuma linha foi medida. Saiu do marco zero porque o bot gasta pouco; volta quando a Fase 2 abrir ou antes, se o custo do bot aparecer na fatura.
+
+### 4.0zm Deu Sorte: o mercado `fp_atc` não está na tabela da casa (s465, 14/12/2026). **VIVA, medida**
+O `ds_mercados.json` (copiado do bundle em 10/12) não tem o código `fp_atc`, então a Ficha recusa ("mercado 'fp_atc' fora da tabela da casa") e a aposta vai à IA. Nos crus até 13/12: **5 códigos**, todos futebol do Gabriel. A IA também não sabe o mercado: 4 viraram `Outros` com descrição `Under 4 (fp_atc) [...]` ou `Under 4 [...]` (`sb_mn1t…`, `sb_xmy5…`, `sb_xoul…`, `sb_c7h3…`) e 1 virou `Under 5.5 Gols` (`sb_ygl9…`). Não é laço: cada código volta à IA só quando o cru muda (aberta → liquidada, US$ 0,04 por chamada quando vai sozinho). Achar o nome do mercado no bundle atual da casa (`/_nuxt/*.js`, objetos `f1`/`Zs`) ou num print do card, entrar na tabela, e corrigir as 5 linhas.
+
+### 4.0zn As 48 chaves por nome de jogador da Stake.com que contrariam as 11 linhas feca (s465, 14/12/2026). **VIVA, medida; decisão depois de 21/12 (consultoria)**
+A chave do jogador (`<nome> <mercado>`, semente) vence a genérica `{jogador} <mercado>` (`dicionario.traduzir`), então as linhas feca gravadas em 14/12 nas genéricas não alcançam esses jogadores. Nenhuma foi gravada (consultoria, 14/12). Apostas da Ficha de DEZEMBRO que cada uma regravaria hoje: **1 no total** (`daniel bellinger receivingyards`); as outras 47 só pesam em aposta futura do jogador. Todas estão `Player Props`:
+- → `Double-Double` (5): ayo dosunmu, bam adebayo, jalen johnson, jamal murray, walker kessler.
+- → `Jardas`, `longestpassingcompletion` (1): josh allen. `longestreception` (3): justice hill, kalif raymond, tony pollard. `longestrush` (1): tommy devito. `passingyards` (1): patrick mahomes.
+- → `Jardas`, `receivingyards` (22): ben yurosek, colby parkinson, **daniel bellinger (1 aposta)**, dawson knox, derrick henry, efton chism iii, eli raridon, elijah higgins, foster moreau, germie bernard, jack bech, josh cameron, josh downs, keon coleman, makai lemon, marshawn lloyd, marvin harrison jr., reggie virgil, simi fehoko, tez johnson, tony pollard, travis etienne jr.
+- → `Jardas`, `rushingyards` (15): austin ekeler, baker mayfield, cam ward, chase brown, chris rodriguez jr., j.j. mccarthy, javonte williams, josh allen, kirk cousins, kyle mccord, mac jones, samaje perine, seth mcgowan, travis etienne jr., tyjae spears.
+Caminho possível: `corrigir_termo` em cada uma, ou a semente parar de votar na chave por nome quando existe linha feca na genérica.
+
+### 4.0zo Bet builder da Altenar: mercados do MESMO jogador saem com ` // `, não com ` / ` (s465, 14/12/2026). **VIVA, medida; decisão da consultoria: fica assim por ora**
+O `MASTER_DESCRICAO §16` junta mercados do mesmo jogador com ` / ` (a D43 da Sportsbet.io faz `Amen Thompson - 10+ Rebotes / 10+ Pontos`). No bet builder da Altenar (s465) o nome do jogador vem na SELEÇÃO (`Giannis Antetokounmpo (MIA) mais 27,5`), o `decompor` não o reconhece, e juntar por texto foi recusado (consultoria, 14/12). Hoje sai cada seleção com o nome, separadas por ` // `, com um colchete. Os 6 casos no backtest de 14/12:
+- Betbluff, Feca: 5762819335 (Giannis Antetokounmpo, Pontos + Rebotes), 5769435431 (Paul George, Pontos + 3pt), 5769436102 (Jayson Tatum, Pontos + Rebotes), 5769444894 (Victor Wembanyama, Pontos + Rebotes).
+- Betbluff, Gabriel: 5769338900 (Paul George, Pontos + 3pt).
+- Vavada, Feca: 5604296328 (Gui Santos, Assistências + Rebotes, depois de Georges Niang).
+Resolver exige o jogador como dado da perna (o adaptador o tem no `spec`, chave `29`, `sa:player:…`), nunca por comparação de texto.
+
+### 4.0zp Total da Altenar com vírgula na descrição da Ficha (`Over 61,5`) (s465, 14/12/2026). **VIVA, medida**
+A forma fixa do `Total` (`dicionario.descricao_perna`, s412) copia a linha da seleção da casa, e a Altenar escreve `Mais de 61,5`; sai `Over 61,5 [Viking TIF v Elverum Handball]`, contra o ponto do resto da base. Linhas da Ficha com `Over|Under N,N` na descrição em 14/12: **24, em 2 casas** (Vavada 19, Betbluff 5), **6 delas de dezembro**. O bet builder (s465) já tira a linha do `spec` com ponto; a aposta simples não. Corrigir no adaptador `vb` (linha do `spec`, como no bet builder) e regravar as linhas do mês corrente pela régua de sempre (D10/D23: mês fechado não se toca).
 
 ### 4.0d 219 apostas antigas sem data (s466, 24/11/2026). **VIVA, medida**
 219 apostas antigas sem data (WilliamOliveira/Lottu 187 de 26/08; Betfair de realtrial, Jonathan, Marques19981, Jaao26 e ViniciusOliveira). Não vêm da edição em lote. Investigar a origem depois do marco zero.
