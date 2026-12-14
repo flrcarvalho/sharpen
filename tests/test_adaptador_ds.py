@@ -23,6 +23,11 @@ Mutações provadas (aplicadas, suíte vermelha), 10/12/2026: 10 aplicadas, 10 d
 Mutação INÓCUA (registrada, não é buraco): ler o nome com `_MERCADOS.get(m, m)` em vez de
 `_MERCADOS[m]` não muda nada, porque a checagem do item 9 já recusou antes.
 
+Rótulo de gol por esporte (s465, 14/12/2026): 5 mutações aplicadas, 5 detectadas: sem os esportes
+de gol, sem a regra do tênis, sem a recusa, sem o hóquei, tênis de volta a "Total de Gols".
+INÓCUA: tirar a chamada `_mercado(p)` do laço de checagem, porque a montagem das pernas chama de
+novo e recusa igual; a do laço só faz o motivo do gol sair antes do motivo de status.
+
 O QUE NÃO COBRE: o card, reais × centavos (assumido reais), e TODO caso sem amostra real
 (ganha, perdida, anulada, cashout, meia): só provam a recusa ou a conta do dinheiro sobre clones.
 """
@@ -147,6 +152,30 @@ def test_multipla_nao_generica_recusa_e_a_tabela_e_da_casa():
     assert t["fonte"].startswith("https://deusorte.bet/") and t["copiado_em"] == "2026-12-10"
     assert len(t["mercados"]) >= 200                  # a tabela não encolheu em silêncio
     assert t["mercados"]["set_total"] == "Total de Sets"
+
+
+@pytest.mark.parametrize("esporte", ["football", "ice-hockey"])
+def test_rotulo_de_gol_fica_no_esporte_de_gol(esporte):
+    f, _ = _montar(_clone(perna={"sport": esporte, "market": "totals", "selection": "under", "line": "5.5"}))
+    assert f["pernas"][0]["mercado_casa"] == "Total de Gols"
+
+
+def test_totals_do_tenis_e_games_nunca_gols():
+    # s465: sb_w2rb… (13/12) foi gravado Tênis / Gols. O `totals` da casa é o mesmo código em
+    # todo esporte, e a tabela diz "Total de Gols".
+    f, _ = _montar(_clone(perna={"sport": "tennis", "market": "totals", "selection": "under", "line": "23.5"}))
+    assert f["pernas"][0]["mercado_casa"] == "Total de Games"
+    assert f["pernas"][0]["selecao_casa"] == "Menos de 23.5"
+
+
+@pytest.mark.parametrize("perna", [
+    {"sport": "basketball", "market": "totals", "selection": "under", "line": "167.0"},   # medido 13/12
+    {"sport": "tennis", "market": "team_totals_home", "selection": "over", "line": "10.5"},  # só o totals tem regra
+    {"sport": "volleyball", "market": "totals", "selection": "over", "line": "180.5"},
+])
+def test_rotulo_de_gol_em_esporte_sem_regra_recusa(perna):
+    with pytest.raises(Recusa, match="rótulo de gol sem regra"):
+        ds.adaptar(_clone(perna=perna), "DEUSORTE")
 
 
 def test_fixture_inteira_aceita_ou_recusa_com_motivo():

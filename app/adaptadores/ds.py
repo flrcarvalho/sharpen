@@ -41,6 +41,26 @@ _MERCADOS = _TABELA["mercados"]
 _PERNA = {"won": "ganha", "lost": "perdida", "void": "anulada"}
 _CENTAVO = Decimal("0.01")
 
+# s465 (consultoria, 14/12/2026): a tabela da casa não leva o esporte. O código `totals` sai
+# "Total de Gols" também no tênis e no basquete (crus de 13/12: tênis 5 códigos, basquete 1), e a
+# chave do dicionário não leva esporte: o "total de gols | mais de {n}" que a semente aprendeu no
+# futebol (`Gols`) gravaria o total de games do tênis como `Gols` (sb_w2rb…, 13/12, pela IA).
+# Rótulo de gol só vale onde a unidade é gol (futebol e hóquei, os dois medidos). Tênis troca
+# para games (`MASTER_APOSTAS`: Games, "Mercados de games em Tênis"), só no `totals`, o único
+# medido. Qualquer outro esporte RECUSA: sem regra, vai à IA.
+_ROTULO_DE_GOL = frozenset(k for k, v in _MERCADOS.items() if "Gol" in v)
+_ESPORTES_DE_GOL = frozenset({"football", "ice-hockey"})
+_GOL_POR_ESPORTE = {("tennis", "totals"): "Total de Games"}
+
+
+def _mercado(p: dict) -> str:
+    m, esporte = p.get("market"), p.get("sport")
+    if m not in _ROTULO_DE_GOL or esporte in _ESPORTES_DE_GOL:
+        return _MERCADOS[m]
+    if (esporte, m) in _GOL_POR_ESPORTE:
+        return _GOL_POR_ESPORTE[(esporte, m)]
+    raise Recusa(f"mercado {m!r} ({_MERCADOS[m]}) em {esporte!r}: rótulo de gol sem regra para o esporte")
+
 
 def bilhetes_da_resposta(resposta) -> list:
     if isinstance(resposta, dict) and isinstance(resposta.get("bets"), list):
@@ -115,6 +135,7 @@ def adaptar(t: dict, casa_key: str) -> dict:
             raise Recusa("super odd sem amostra")
         if p.get("market") not in _MERCADOS:
             raise Recusa(f"mercado {p.get('market')!r} fora da tabela da casa")
+        _mercado(p)                       # rótulo de gol em esporte sem regra recusa aqui
     status = _status(t, pernas)
     if status != "aberta":
         for p in pernas:
@@ -139,7 +160,7 @@ def adaptar(t: dict, casa_key: str) -> dict:
         "pernas": [{
             "esporte_casa": p.get("sport") or None,
             "evento": p.get("match") or " x ".join(x for x in (p.get("home"), p.get("away")) if x),
-            "mercado_casa": _MERCADOS[p.get("market")],
+            "mercado_casa": _mercado(p),
             "selecao_casa": _selecao(p),
             "odd": numero(p.get("odds")),
             "inicio": p.get("commence") or None,
