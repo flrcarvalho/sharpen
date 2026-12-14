@@ -60,9 +60,14 @@ dia; nada foi alterado em produção. Ordem = risco, o mais alto primeiro.
    senha de dicionário cai offline. Nenhum outro segredo vivo no histórico (DATABASE_URL,
    senha do Postgres, ANTHROPIC, SESSION_SECRET, tokens de Telegram e bot: 0 ocorrências);
    `.env` nunca foi commitado; os demais achados são placeholder ou valor falso de teste.
-   **Correção:** trocar a senha do Lava (o hash público deixa de valer) e tirar o hash do
-   arquivo no HEAD. Reescrever histórico não é necessário depois da troca. Precisa do OK do
-   Feca e do Lava.
+   **Decisão do Feca (13/12/2026): não trocar a senha; SUSPENDER a conta.** Cenário: o Lava
+   não grava nada no Sharpen desde 29/09/2026 (última escrita em `caixa_mov`/`bilhetes`;
+   não há registro de login) e é operador do Feca (`parent_owner='Feca'`), então o que
+   ele grava entra no painel consolidado do Feca. Feito em 14/12 01:20 UTC com o mesmo
+   `UPDATE` de `definir_status_usuario` (`status='suspenso'`); a semente é `ON CONFLICT DO
+   NOTHING` e não reativa no boot. A base dele segue visível ao Feca. **Se ele pedir para
+   voltar, troque a senha ANTES de reativar** (`/admin/usuarios/Lava/aprovar`): o hash
+   público continua no histórico do repo e volta a valer junto com a conta.
 2. **Senha do Postgres sem rotação registrada, com proxy TCP público ligado** (→ §1.1).
 3. **Deploy que cai no healthcheck por lock do schema, em silêncio** (→ §4.0f-b). Não derruba
    o site, mas o commit não chega à produção e ninguém é avisado.
