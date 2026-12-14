@@ -1077,6 +1077,11 @@ app.include_router(_kalshi_router)
 from ensino import router as _ensino_router  # noqa: E402
 app.include_router(_ensino_router)
 
+# Alerta de deploy que falhou (s479, BACKLOG 4.0f-b): webhook da Railway → Telegram do Feca.
+# Único ponto de registro; tudo mora em `app/alerta_deploy.py`. Sem Origin, passa no CSRF.
+from alerta_deploy import router as _alerta_deploy_router  # noqa: E402
+app.include_router(_alerta_deploy_router)
+
 
 # ── Cabeçalhos de segurança (CSP + hardening) ─────────────────────────────────
 # Defesa em profundidade junto do escaping do frontend. A CSP restringe as origens

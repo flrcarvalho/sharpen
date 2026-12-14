@@ -3947,7 +3947,8 @@ async def _aviso_limpo():
     await _reset()                                   # schema atual (init_db)
     pool = await get_pool()
     async with pool.acquire() as conn:
-        for t in ("semente_recusa", "aviso_admin", "virada_log", "ficha_virada", "semente_log"):
+        for t in ("semente_recusa", "aviso_admin", "virada_log", "ficha_virada", "semente_log",
+                  "cotacao_ptax"):
             await conn.execute(f"TRUNCATE {t}")
         await conn.execute("INSERT INTO semente_log (gatilho, termos, fontes) VALUES "
                            "('diaria', 10, '{\"preservadas\": 3}')")
@@ -4002,6 +4003,41 @@ def test_c4_aviso_conta_sem_dado_pessoal(monkeypatch):
     assert "Captura incompleta esgotada (24 h): 2 (MEGAPARI: 2)" in t
     assert "Semente das 04h: 10 termo(s) na rodada, 3 preservada(s)" in t
     assert "TDonoSecreto" not in t
+
+
+# s479: PTAX parado entra no aviso. Mutações: sem a seção → test_c4_ptax_parado_avisa; avisando
+# toda moeda (sem o corte de PTAX_DIAS_UTEIS) → test_c4_ptax_em_dia_nao_avisa.
+def _ptax_em(conn, dias: dict):
+    return conn.executemany("INSERT INTO cotacao_ptax (moeda, data, venda) VALUES ($1, $2, 5.0)",
+                            [(m, d) for m, d in dias.items()])
+
+
+def test_c4_ptax_parado_avisa(monkeypatch):
+    import aviso_diario
+    from datetime import date
+    monkeypatch.setattr(aviso_diario, "_hoje_brt", lambda: "2026-12-17")
+
+    async def rodar():
+        pool = await _aviso_limpo()
+        async with pool.acquire() as conn:
+            await _ptax_em(conn, {"USD": date(2026, 12, 11), "EUR": date(2026, 12, 16)})
+            return await aviso_diario.montar(conn)
+    t = _run(rodar())
+    assert "PTAX parado: USD desde 11/12 (3 dia(s) útil(eis))" in t
+    assert "EUR desde" not in t
+
+
+def test_c4_ptax_em_dia_nao_avisa(monkeypatch):
+    import aviso_diario
+    from datetime import date
+    monkeypatch.setattr(aviso_diario, "_hoje_brt", lambda: "2026-12-17")
+
+    async def rodar():
+        pool = await _aviso_limpo()
+        async with pool.acquire() as conn:
+            await _ptax_em(conn, {"USD": date(2026, 12, 14), "EUR": date(2026, 12, 16)})
+            return await aviso_diario.montar(conn)
+    assert _run(rodar()) is None                       # 2 úteis atrás: abaixo do corte, dia quieto
 
 
 def test_c4_falha_da_semente_entra(monkeypatch):
