@@ -11,7 +11,12 @@ erros. Uma mensagem por dia, no canal `TELEGRAM_ALERTA_*` (o mesmo do aviso de c
     que saíram;
   • a semente: rodou (termos, preservadas) ou falhou (`registrar_falha`, e a falta da rodada);
   • apostas pendentes há mais de 24 h (`ficha_virada.pendente_desde`, D39);
-  • captura incompleta esgotada nas últimas 24 h (`virada_log.captura_esgotada`, D39).
+  • captura incompleta esgotada nas últimas 24 h (`virada_log.captura_esgotada`, D39);
+  • PTAX parado (s479): moeda cujo último dia em `cotacao_ptax` ficou `PTAX_DIAS_UTEIS` dias
+    úteis ou mais atrás de ontem. O BCB recusa a Railway de forma intermitente e o servidor
+    grava quando consegue; se o BCB fechar de vez, o fallback (`_RECUO_MAX_DIAS` = 10 corridos)
+    vence e a conversão passa a recusar em silêncio. Com 3 úteis o aviso chega com folga, e um
+    feriado isolado não dispara. Tabela vazia não avisa: sem semente não há fallback a vencer.
 
 Só contagens por CASA e chaves de mercado: nenhum nome de usuário, conta ou valor (dado pessoal
 fica fora). Sem nada a dizer, não manda. No máximo UMA por dia: a tabela `aviso_admin` é reservada
@@ -24,10 +29,11 @@ mandada UMA vez pelo próprio app em produção, sem ninguém tocar no token.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 logger = logging.getLogger("scanner")
 
+PTAX_DIAS_UTEIS = 3
 REPETIDA_MIN = 3
 MAX_LINHAS = 6
 CHAVE_TESTE = "teste-s438"
@@ -43,6 +49,18 @@ def registrar_falha(onde: str, erro: BaseException) -> None:
 
 def _hoje_brt() -> str:
     return (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+
+
+def dias_uteis_sem_ptax(ultimo: date, hoje: date) -> int:
+    """Dias úteis (seg-sex) depois de `ultimo` e até ONTEM, inclusive, sem cotação gravada.
+    Até ontem porque o PTAX do dia sai ~13h e o aviso roda às 04h: hoje ainda não existe.
+    Feriado conta como útil de propósito: o limite de 3 já absorve um isolado."""
+    n, d = 0, ultimo + timedelta(days=1)
+    while d < hoje:
+        if d.weekday() < 5:
+            n += 1
+        d += timedelta(days=1)
+    return n
 
 
 async def travadas(conn, linhas) -> tuple[list, int]:
@@ -102,6 +120,15 @@ async def montar(conn) -> str | None:
     if esg:
         linhas.append(f"• Captura incompleta esgotada (24 h): {sum(r['n'] for r in esg)} ("
                       + ", ".join(f"{r['casa']}: {r['n']}" for r in esg[:MAX_LINHAS]) + ")")
+    hoje = date.fromisoformat(_hoje_brt())
+    ptax = [(r["moeda"], r["ult"], dias_uteis_sem_ptax(r["ult"], hoje)) for r in await conn.fetch(
+        "SELECT moeda, max(data) AS ult FROM cotacao_ptax GROUP BY moeda ORDER BY moeda")]
+    parado = [p for p in ptax if p[2] >= PTAX_DIAS_UTEIS]
+    if parado:
+        linhas.append("• PTAX parado: " + ", ".join(
+            f"{m} desde {u:%d/%m} ({n} dia(s) útil(eis))" for m, u, n in parado)
+            + ". O BCB recusa a Railway e o fallback vence 10 dias depois do último: "
+              "rode scripts/semear_ptax.py de uma máquina que alcance o BCB")
     if not linhas:
         return None
     if rodada is not None and not falhas:
