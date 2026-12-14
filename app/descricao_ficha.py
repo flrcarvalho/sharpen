@@ -802,7 +802,21 @@ def montar(f: dict, termos: dict, propria=None,
             partes.append(x)
     if perdida or not partes:
         return None, faltam
-    return PERNAS.join(partes), faltam
+    return PERNAS.join(_um_colchete_por_bet_builder(f.get("pernas") or [], partes)), faltam
+
+
+def _um_colchete_por_bet_builder(pernas: list, partes: list[str]) -> list[str]:
+    """s465 (`MASTER_DESCRICAO §16`): no bet builder as seleções vão com ` // ` e o `[Confronto]`
+    é UM só, no fim. As sub-pernas do mesmo bet builder (`bet_builder`, Altenar) perdem o
+    colchete, menos a última do grupo. Perna sem a marca não muda."""
+    if len(pernas) != len(partes):
+        return partes
+    out = list(partes)
+    for i in range(len(out) - 1):
+        g = pernas[i].get("bet_builder")
+        if g and pernas[i + 1].get("bet_builder") == g:
+            out[i] = re.sub(r"\s*\[[^\[\]]*\]$", "", out[i])
+    return out
 
 
 def alinhar(pernas: list[dict], descricao: str) -> list[tuple[dict, str]]:

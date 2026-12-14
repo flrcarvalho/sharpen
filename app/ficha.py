@@ -144,7 +144,11 @@ def validar(f, casa_key: str) -> list[str]:
             if not any(isinstance(p.get(k), str) and p[k].strip()
                        for k in ("mercado_casa", "selecao_casa")):
                 m.append(f"perna {i}: sem mercado nem seleção")
-            if _dec(p.get("odd")) is None:
+            # s465: a sub-perna de bet builder (`bet_builder`, Altenar) não tem odd própria; a
+            # do conjunto é a do bilhete. Sem a marca, perna sem odd continua recusando.
+            if p.get("odd") in (None, "") and p.get("bet_builder"):
+                pass
+            elif _dec(p.get("odd")) is None:
                 m.append(f"perna {i}: odd ausente ou fora do formato")
             if p.get("inicio") not in (None, "") and _instante(p.get("inicio")) is None:
                 m.append(f"perna {i}: inicio sem fuso")

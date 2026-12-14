@@ -117,6 +117,12 @@ def _jogo_v(ev: str) -> str:
 # (Partida)`. Medido nos 52 bilhetes da casa (25 a 31/10): só Pontos, Rebotes e Assistências, todos
 # de "Partida". Fora disso, a perna não tem forma própria e grava com o texto da casa (D40).
 BET_BUILDER = "bet builder"
+# s465: a Altenar escreve `BetBuilder` (normalizado `betbuilder`); é o mesmo mercado da D43.
+_GRAFIAS_BB = frozenset({BET_BUILDER, "betbuilder"})
+
+
+def _eh_bet_builder(merc: str) -> bool:
+    return merc in _GRAFIAS_BB
 _BB_SEL = re.compile(r"^(?P<stat>Pontos|Rebotes|Assistências) do jogador - (?P<jog>.+?) "
                      r"(?P<n>\d+\+) \(Partida\)$")
 
@@ -150,7 +156,7 @@ def descricao_perna(p: dict) -> str | None:
       • volta mais rápida (`fastest lap`): `<piloto> volta mais rápida [<prova>]`;
       • Bet Builder (D43): `descricao_bet_builder`."""
     merc = normalizar(p.get("mercado_casa"))
-    if merc == BET_BUILDER:
+    if _eh_bet_builder(merc):
         return descricao_bet_builder(p)
     sel, ev = _limpo(p.get("selecao_casa")), _limpo(p.get("evento"))
     fim = f" [{_jogo_v(ev)}]" if ev else ""
@@ -271,7 +277,7 @@ def traduzir(f: dict, termos: dict) -> tuple[str | None, str | None, list[tuple[
     esporte = None
     if not faltam and esportes:
         esporte = MULTIPLOS if len(esportes) > 1 or len(jogos) >= 3 else next(iter(esportes))
-    if any(normalizar(p.get("mercado_casa")) == BET_BUILDER for p in pernas):
+    if any(_eh_bet_builder(normalizar(p.get("mercado_casa"))) for p in pernas):
         categoria = MULTIPLA       # D43: Bet Builder é Múltipla, mesmo de um jogo só (MASTER_APOSTAS)
     elif f.get("tipo") != "simples" or len(pernas) != 1:
         categoria = MULTIPLA if pernas else None
@@ -452,7 +458,7 @@ def votar(pares, votos_texto=(), recusas: list | None = None) -> tuple[dict, dic
             p = pernas[0]
             merc = normalizar(p.get("mercado_casa"))
             # D43: o Bet Builder tem categoria por regra (Múltipla); o voto da IA não ensina nada
-            if merc and merc not in VAGOS and merc != TOTAL and merc != BET_BUILDER \
+            if merc and merc not in VAGOS and merc != TOTAL and not _eh_bet_builder(merc) \
                     and _merc_jogador(p) not in JOGADOR_PELA_LINHA:
                 votos[(casa, "categoria", merc)][cat_ia] += 1
                 votos[(casa, "categoria", _par(p))][cat_ia] += 1

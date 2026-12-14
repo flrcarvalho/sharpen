@@ -1,0 +1,293 @@
+[
+ {
+  "id": 5762821850,
+  "type": 0,
+  "bonus": 0,
+  "device": 0,
+  "status": 1,
+  "currency": "USD",
+  "totalWin": 160,
+  "bonusPart": 0,
+  "eventName": "Udinese vs. Frosinone",
+  "totalOdds": 4,
+  "unitStake": 40,
+  "boostedBet": {
+   "preBoostedWin": 101.82,
+   "boostPercentage": 0,
+   "preBoostedPotWin": 101.82
+  },
+  "combLength": 1,
+  "finalStake": 40,
+  "linesCount": 1,
+  "selections": [
+   {
+    "id": 21514887,
+    "dbId": 10,
+    "name": "1x2: Frosinone | Total: Mais de 2,5",
+    "catId": 502,
+    "price": 4,
+    "bbOdds": [
+     {
+      "id": 4899779997,
+      "spec": "",
+      "status": 1,
+      "oddName": "Frosinone",
+      "marketId": 1863090774,
+      "marketName": "1x2",
+      "marketTypeId": 1,
+      "sportMarketId": 70472,
+      "selectionTypeId": 3
+     },
+     {
+      "id": 4899782670,
+      "spec": "{\"1\":\"2.5\"}",
+      "status": 1,
+      "oddName": "Mais de 2,5",
+      "marketId": 1863091659,
+      "marketName": "Total",
+      "marketTypeId": 18,
+      "sportMarketId": 70520,
+      "selectionTypeId": 12
+     }
+    ],
+    "isLive": false,
+    "status": 1,
+    "champId": 2942,
+    "eventId": 17845480,
+    "sportId": 66,
+    "isBanker": false,
+    "marketId": 0,
+    "eventDate": "2026-12-11T19:45:00Z",
+    "eventName": "Udinese vs. Frosinone",
+    "isVirtual": false,
+    "priceType": 3,
+    "eventScore": "2:3",
+    "marketName": "BetBuilder",
+    "competitors": [
+     {
+      "id": 43653,
+      "name": "Udinese Calcio"
+     },
+     {
+      "id": 46896,
+      "name": "Frosinone Calcio"
+     }
+    ],
+    "sportTypeId": 1,
+    "isBetBuilder": true,
+    "marketTypeId": 1,
+    "isLiveOrVirtual": false,
+    "selectionTypeId": 3,
+    "boostedSelection": {
+     "boostProperty": 3,
+     "preBoostedPrice": 2.5455
+    },
+    "childMarketTypeId": 0
+   }
+  ],
+  "totalStake": 40,
+  "createdDate": "2026-12-10T12:08:32.78Z",
+  "cashOutValue": 0,
+  "initBonusPart": 0,
+  "bonusInsurance": 0,
+  "partialCashOut": 0,
+  "isCancelAllowed": false,
+  "partialCashouts": [],
+  "selectionsCount": 1,
+  "bonusPartPercent": 0
+ },
+ {
+  "id": 5762819335,
+  "type": 0,
+  "bonus": 0,
+  "device": 0,
+  "status": 2,
+  "currency": "USD",
+  "totalWin": 0,
+  "bonusPart": 0,
+  "eventName": "Miami Heat vs. Cleveland Cavaliers",
+  "totalOdds": 4.5,
+  "unitStake": 40,
+  "boostedBet": {
+   "preBoostedWin": 0,
+   "boostPercentage": 0,
+   "preBoostedPotWin": 144
+  },
+  "combLength": 1,
+  "finalStake": 40,
+  "linesCount": 1,
+  "selections": [
+   {
+    "id": 21649317,
+    "dbId": 10,
+    "name": "Pontos Mais de/Menos de (incluindo Prorrogação): Giannis Antetokounmpo (MIA) mais 27,5 | Rebotes Mais de/Menos de (incluindo Prorrogação): Giannis Antetokounmpo (MIA) mais 12,5",
+    "catId": 522,
+    "price": 4.5,
+    "bbOdds": [
+     {
+      "id": 4944506468,
+      "spec": "{\"1\":\"27.5\",\"29\":\"sa:player:nba-739957\",\"86\":\"MIA\"}",
+      "status": 2,
+      "oddName": "Giannis Antetokounmpo (MIA) mais 27,5",
+      "marketId": 1877677514,
+      "marketName": "Pontos Mais de/Menos de (incluindo Prorrogação)",
+      "marketTypeId": 768,
+      "sportMarketId": 72173,
+      "selectionTypeId": 2501
+     },
+     {
+      "id": 4923502211,
+      "spec": "{\"1\":\"12.5\",\"29\":\"sa:player:nba-739957\",\"86\":\"MIA\"}",
+      "status": 2,
+      "oddName": "Giannis Antetokounmpo (MIA) mais 12,5",
+      "marketId": 1870735734,
+      "marketName": "Rebotes Mais de/Menos de (incluindo Prorrogação)",
+      "marketTypeId": 772,
+      "sportMarketId": 72176,
+      "selectionTypeId": 2501
+     }
+    ],
+    "isLive": false,
+    "status": 2,
+    "champId": 2980,
+    "eventId": 18525478,
+    "sportId": 67,
+    "isBanker": false,
+    "marketId": 0,
+    "eventDate": "2026-12-11T00:30:00Z",
+    "eventName": "Miami Heat vs. Cleveland Cavaliers",
+    "isVirtual": false,
+    "priceType": 3,
+    "eventScore": "139:89",
+    "marketName": "BetBuilder",
+    "competitors": [
+     {
+      "id": 44362,
+      "name": "Miami Heat"
+     },
+     {
+      "id": 44350,
+      "name": "Cleveland Cavaliers"
+     }
+    ],
+    "sportTypeId": 12,
+    "isBetBuilder": true,
+    "marketTypeId": 768,
+    "isLiveOrVirtual": false,
+    "selectionTypeId": 2501,
+    "boostedSelection": {
+     "boostProperty": 3,
+     "preBoostedPrice": 3.6
+    },
+    "childMarketTypeId": 0
+   }
+  ],
+  "totalStake": 40,
+  "createdDate": "2026-12-10T12:07:15.66Z",
+  "cashOutValue": 0,
+  "initBonusPart": 0,
+  "bonusInsurance": 0,
+  "partialCashOut": 0,
+  "isCancelAllowed": false,
+  "partialCashouts": [],
+  "selectionsCount": 1,
+  "bonusPartPercent": 0
+ },
+ {
+  "id": 5769446631,
+  "type": 0,
+  "bonus": 0,
+  "device": 0,
+  "status": 2,
+  "currency": "USD",
+  "totalWin": 0,
+  "bonusPart": 0,
+  "eventName": "Napoli vs. AC Milan",
+  "totalOdds": 7.5,
+  "unitStake": 40,
+  "boostedBet": {
+   "preBoostedWin": 0,
+   "boostPercentage": 0,
+   "preBoostedPotWin": 168
+  },
+  "combLength": 1,
+  "finalStake": 40,
+  "linesCount": 1,
+  "selections": [
+   {
+    "id": 21660894,
+    "dbId": 10,
+    "name": "1x2: AC Milan | Total: Mais de 2,5",
+    "catId": 502,
+    "price": 7.5,
+    "bbOdds": [
+     {
+      "id": 4899784534,
+      "spec": "",
+      "status": 2,
+      "oddName": "AC Milan",
+      "marketId": 1863091357,
+      "marketName": "1x2",
+      "marketTypeId": 1,
+      "sportMarketId": 70472,
+      "selectionTypeId": 3
+     },
+     {
+      "id": 4899786528,
+      "spec": "{\"1\":\"2.5\"}",
+      "status": 2,
+      "oddName": "Mais de 2,5",
+      "marketId": 1863092004,
+      "marketName": "Total",
+      "marketTypeId": 18,
+      "sportMarketId": 70520,
+      "selectionTypeId": 12
+     }
+    ],
+    "isLive": false,
+    "status": 2,
+    "champId": 2942,
+    "eventId": 18384076,
+    "sportId": 66,
+    "isBanker": false,
+    "marketId": 0,
+    "eventDate": "2026-12-13T19:45:00Z",
+    "eventName": "Napoli vs. AC Milan",
+    "isVirtual": false,
+    "priceType": 3,
+    "eventScore": "1:1",
+    "marketName": "BetBuilder",
+    "competitors": [
+     {
+      "id": 43643,
+      "name": "SSC Napoli"
+     },
+     {
+      "id": 43645,
+      "name": "AC Milan"
+     }
+    ],
+    "sportTypeId": 1,
+    "isBetBuilder": true,
+    "marketTypeId": 1,
+    "isLiveOrVirtual": false,
+    "selectionTypeId": 3,
+    "boostedSelection": {
+     "boostProperty": 3,
+     "preBoostedPrice": 4.2
+    },
+    "childMarketTypeId": 0
+   }
+  ],
+  "totalStake": 40,
+  "createdDate": "2026-12-11T23:17:21.4Z",
+  "cashOutValue": 0,
+  "initBonusPart": 0,
+  "bonusInsurance": 0,
+  "partialCashOut": 0,
+  "isCancelAllowed": false,
+  "partialCashouts": [],
+  "selectionsCount": 1,
+  "bonusPartPercent": 0
+ }
+]

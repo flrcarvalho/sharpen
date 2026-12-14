@@ -19,11 +19,13 @@ escuta. A leitura de cada campo é a do `formatTicketVB` do `content.js` e da
     5 linhas, não 6; 5501645422: triplas = 2, não 4).
   • perna: `price` é a odd; `status` 0 aberta · 1 ganha · 2 perdida · 8 anulada. O esporte vem
     só como id (`sportTypeId`), e vai assim: traduzir é do dicionário, não do adaptador.
-  • Bet builder (`isBetBuilder`), bônus (`bonusPart`), cashout parcial (`partialCashouts`) e
-    `finalStake` diferente da stake não estão medidos nos 49 crus: RECUSA com o motivo.
+  • Bônus (`bonusPart`), cashout parcial (`partialCashouts`) e `finalStake` diferente da stake
+    não estão medidos nos 49 crus: RECUSA com o motivo.
+  • Bet builder (`isBetBuilder`, s465): sub-pernas sem odd, odd do bilhete; ver `_bet_builder`.
 """
 from __future__ import annotations
 
+import json
 from decimal import Decimal
 from itertools import combinations
 
@@ -83,10 +85,10 @@ def adaptar(t: dict, casa_key: str) -> dict:
     sels = t.get("selections") or []
     if not sels:
         raise Recusa("bilhete sem selections")
+    if any(s.get("isBetBuilder") for s in sels):
+        return _bet_builder(t, casa_key, status, sels)
     pernas, precos, jogos = [], [], []
     for s in sels:
-        if s.get("isBetBuilder"):
-            raise Recusa("bet builder ainda não medido na Altenar (a conferir)")
         if s.get("status") not in _PERNA:
             raise Recusa(f"perna com status {s.get('status')!r} não mapeado")
         p = _d(s.get("price"))
@@ -139,6 +141,78 @@ def adaptar(t: dict, casa_key: str) -> dict:
         "retorno": numero(t.get("totalWin")) if status != "aberta" else None,
         "tipo": "sistema" if sistema else ("multipla" if len(pernas) > 1 else "simples"),
         "sistema": rotulo,
+        "pernas": pernas,
+        "origem": "servidor:adaptador_vb",
+    }
+
+
+# s465 (consultoria, 14/12/2026): o BET BUILDER da Altenar. Medido nos 63 da Betbluff (2 da
+# Vavada): sempre UMA seleção com `isBetBuilder`, `marketName` "BetBuilder", `price` = `totalOdds`
+# (a odd do conjunto) e as seleções em `bbOdds` (`marketName`, `oddName`, `spec`, `status`), SEM
+# odd própria. Cada `bbOdd` vira uma sub-perna marcada com `bet_builder` (o id da seleção) e odd
+# vazia: a odd é a do bilhete (`totalOdds`), nunca um produto. A descrição junta as sub-pernas
+# com ` // ` e UM colchete (`MASTER_DESCRICAO §16`, `descricao_ficha.montar`); a categoria é
+# `Múltipla` (D43). A linha da seleção sai do `spec` com PONTO (`Mais de 2,5` → `Mais de 2.5`).
+# Sem amostra, RECUSA: bet builder dentro de múltipla ou sistema, com menos de 2 seleções, perna
+# com status fora do mapa ou linha do `spec` que não aparece no `oddName`.
+def _linha_do_spec(o: dict) -> str:
+    nome = " ".join(str(o.get("oddName") or "").split())
+    spec = o.get("spec")
+    if not spec:
+        return nome
+    try:
+        linha = str((json.loads(spec) if isinstance(spec, str) else spec).get("1") or "")
+    except (ValueError, AttributeError):
+        raise Recusa(f"bet builder com spec ilegível: {spec!r}")
+    if not linha:
+        return nome
+    if linha in nome:
+        return nome
+    virgula = linha.replace(".", ",")
+    if virgula not in nome:
+        raise Recusa(f"bet builder: linha {linha} do spec fora da seleção {nome!r}")
+    return nome.replace(virgula, linha)
+
+
+def _bet_builder(t: dict, casa_key: str, status: str, sels: list) -> dict:
+    if len(sels) != 1 or t.get("type") == 2:
+        raise Recusa("bet builder dentro de múltipla ou sistema, sem amostra (a conferir)")
+    s = sels[0]
+    odds = s.get("bbOdds") or []
+    if len(odds) < 2:
+        raise Recusa(f"bet builder com {len(odds)} seleção(ões), sem amostra (a conferir)")
+    if _d(t.get("totalOdds")) is None or _d(t.get("totalOdds")) <= 0:
+        raise Recusa("bet builder sem totalOdds")
+    pernas = []
+    for o in odds:
+        if o.get("status") not in _PERNA:
+            raise Recusa(f"seleção do bet builder com status {o.get('status')!r} não mapeado")
+        pernas.append({
+            "esporte_casa": f"sportTypeId {s.get('sportTypeId')}" if s.get("sportTypeId") is not None else None,
+            "evento": " ".join(str(s.get("eventName") or "").split()),
+            "mercado_casa": " ".join(str(o.get("marketName") or "").split()),
+            "selecao_casa": _linha_do_spec(o),
+            "odd": None,                       # a casa não precifica a seleção, só o conjunto
+            "inicio": s.get("eventDate") or None,
+            "status_perna": _PERNA[o.get("status")],
+            "bet_builder": str(s.get("id") or ""),
+        })
+    return {
+        "versao": "ficha/1",
+        "casa": casa_key,
+        "codigo": str(t["id"]),
+        "colocada_em": t.get("createdDate") or None,
+        "liquidada_em": None,
+        "status": status,
+        "status_casa": f"status {t.get('status')} · type {t.get('type')} · bet builder",
+        "moeda": (t.get("currency") or "").upper() or None,
+        "stake": numero(t.get("totalStake")),
+        "stake_freebet": None,
+        "odd": numero(t.get("totalOdds")),
+        "odd_calculada": False,
+        "retorno": numero(t.get("totalWin")) if status != "aberta" else None,
+        "tipo": "multipla",
+        "sistema": None,
         "pernas": pernas,
         "origem": "servidor:adaptador_vb",
     }
