@@ -47,6 +47,28 @@ o `docs/HISTORICO.md`. Este arquivo só guarda o que está **aberto**.
 
 *(bloco herdado do `STATUS §5`, verbatim — a varredura de 10/08, s261.)*
 
+### 1.0 Auditoria de riscos de 13/12/2026 (s479): a ordem de correção. **VIVA, medida**
+
+Repo `flrcarvalho/sharpen` é **PUBLIC** (`gh repo view`, 13/12). Tudo abaixo foi medido nesse
+dia; nada foi alterado em produção. Ordem = risco, o mais alto primeiro.
+
+1. **Hash bcrypt VIVO da senha do `Lava` está no repo público.** Varredura das 1.872 revisões
+   cruzando cada variável do Railway (`extrator` e `Postgres`) com o histórico, sem imprimir
+   valor: **só `SENHA_LAVA_HASH` aparece (5 vezes)**, desde `1247714` (29/06), e segue no HEAD
+   em `docs/historico/HISTORICO_s061-s149.md`. É o mesmo hash da linha `Lava` (ativo) na
+   tabela `usuarios`, ou seja, **autentica hoje**. Custo `$2b$12`: senha forte resiste,
+   senha de dicionário cai offline. Nenhum outro segredo vivo no histórico (DATABASE_URL,
+   senha do Postgres, ANTHROPIC, SESSION_SECRET, tokens de Telegram e bot: 0 ocorrências);
+   `.env` nunca foi commitado; os demais achados são placeholder ou valor falso de teste.
+   **Correção:** trocar a senha do Lava (o hash público deixa de valer) e tirar o hash do
+   arquivo no HEAD. Reescrever histórico não é necessário depois da troca. Precisa do OK do
+   Feca e do Lava.
+2. **Senha do Postgres sem rotação registrada, com proxy TCP público ligado** (→ §1.1).
+3. **Deploy que cai no healthcheck por lock do schema, em silêncio** (→ §4.0f-b). Não derruba
+   o site, mas o commit não chega à produção e ninguém é avisado.
+4. **CI: o commit que sobe a versão da extensão pula todos os gates** (→ §4.0f).
+5. **PTAX:** resolvido na prática; sobra um alarme (→ item PTAX logo abaixo).
+
 ### Bloqueado por ação humana (não é bilhete)
 
 - **PTAX: semear a `cotacao_ptax` de forma automatica (s458, 18/11/2026).** O firewall do BCB
@@ -54,10 +76,16 @@ o `docs/HISTORICO.md`. Este arquivo só guarda o que está **aberto**.
   aplicada (b): o servidor le o PTAX gravado no Postgres quando o BCB recusa, e o
   `scripts/semear_ptax.py` grava a partir de uma maquina que alcanca o BCB. **O fallback cobre so
   10 dias alem do ultimo dia gravado** (`_RECUO_MAX_DIAS`); depois disso a linha volta a ser
-  recusada, com o motivo no log. Ultimo dia gravado: 17/11/2026, entao **rodar de novo ate
-  27/11** (`python scripts/semear_ptax.py 2026-11-01` com `DATABASE_URL` = URL publica). Falta
-  tirar a mao do Feca: tarefa agendada na maquina dele ou cron externo (Cloudflare, precisa do
-  acesso dele). Se o BCB desbloquear a Railway, o caminho normal volta sozinho e este item fecha.
+  recusada, com o motivo no log.
+  **Estado em 13/12 (s479): a semeadura a mao deixou de ser necessaria.** O BCB recusa a
+  Railway de forma INTERMITENTE, nao sempre: perto das 13h BRT uma chamada passa e o proprio
+  servidor grava o dia no Postgres (log `httpx ... olinda ... 200` as 16:19Z de 11/12, mesmo
+  segundo do `gravada_em`); no resto do dia le do banco (centenas de `PTAX ... lido do banco
+  (BCB recusou)` na noite de 13/12). De 18/11 a 11/12 estao os 17 dias uteis, nas 3 moedas,
+  sem buraco. Nenhuma tarefa agendada na maquina do Feca grava isso. **Risco que sobra:** se
+  o BCB fechar de vez, o fallback segura 10 dias e depois a conversao recusa em silencio.
+  **Proposta:** alarme no Telegram (`TELEGRAM_ALERTA_*` ja existe) quando `max(data)` de
+  `cotacao_ptax` ficar 3 dias uteis atras. O item fecha quando o alarme existir.
 
 - **Ficha (s411): conferir a 1ª captura de cada casa VIRADA.** Em 12/10 ~19h40 UTC viraram
   MyStake, DEX, Bet Panda, Duel, Shuffle, Vavada, BetMartini e Megapari
@@ -177,6 +205,15 @@ Runbook pronto e sem segredo nenhum dentro:
 blip no app durante o redeploy; fazer em horário de baixo uso. As variáveis de conexão no
 Railway são **literais** (não referências `${{}}`), então cada uma precisa ser atualizada à
 mão.
+
+**Estado em 13/12 (s479): NÃO feita.** O motivo original era a URL do banco ter passado pelo
+chat em junho (`HISTORICO_s014-s062_estado`, `HISTORICO_s061-s149`), e não há registro de
+rotação em lugar nenhum desde então. A senha atual de produção **não está no git** (conferido
+nas 1.872 revisões) e é a mesma do `.env` local. Não dá para provar se é a de junho: as
+transcrições daquela época já foram podadas. **O proxy TCP público do Postgres segue ligado**,
+então o banco responde na internet só com essa senha. Proposta: rodar o runbook num horário
+calmo, **sem nenhum push nem script de banco durante** (ver §4.0f-b), e atualizar o `.env`
+local junto. Precisa do OK do Feca.
 
 ### 1.4 A validação ao vivo da adoção do código (s338). **VIVA — o reparo já foi APLICADO**
 
@@ -1988,16 +2025,46 @@ Feca em 05/10/2026 eram 14 combos abertas fora da lista e da contagem. O cash e 
 portfólio (`/value`) não dependem disso. Saída: o painel usar o mesmo `_fetch_combos` só
 com `status=OPEN`. Também sem prova: combo vendida antes de liquidar (nenhuma medida).
 
-### 4.0f O harness da Bet365 falha em UTC: o CI para nele (s397). **VIVA, reproduzida**
+### 4.0f O CI: o commit que sobe a versão da extensão pula TODOS os gates (s479). **VIVA, medida**
 
-`TZ=UTC node extensor/harness/run.mjs` → `FALHA Bet365` (resolver: "não achou o
-bilhete", "esperava achar o carimbo 20260923135000 paginando"); no fuso de Brasília
-passa. O CI roda em UTC e estava vermelho desde 04/10 por outro motivo (o
-`test_contas_status`, consertado na s397), então este passo nem rodava; agora é ele que
-para o CI, e os passos seguintes (auditoria do SharpenUp, tokens, gate de docs) seguem
-pulados. Decidir se é só o teste ou o código: o resolver roda no navegador do usuário,
-e a Bet365 AU (s392) tem usuário fora do fuso de Brasília. **Não mascarar com `TZ` no
-workflow antes de saber qual dos dois é.**
+**A Bet365 em UTC não reproduz mais** (13/12): `TZ=UTC node extensor/harness/run.mjs` passa
+local (`CONH. Bet365`, 3 bilhetes) e o passo "Regressão da captura" está verde em todo run
+verde do CI. Quem consertou não registrou aqui (o defeito original, da s397: resolver não
+achava o carimbo paginando em UTC).
+
+**O vermelho de hoje é outro, e é um só.** Das 22 falhas desde 04/12 (gh run list), as 22
+são `tests/test_changelog.py` (`test_repo_esta_verde`, `test_a_copia_intocada_tambem_esta_verde`,
+`test_render_da_home_em_node`): o commit da casa nova sobe o `manifest` e a nota do changelog
+só entra depois do "pode mandar" do Feca. O commit seguinte (o do changelog) volta verde. **O
+CI não está quebrado em todo push:** 13/12 teve 4 verdes seguidos. O gate está certo; o
+defeito é de ORDEM: ele roda dentro do 1º passo de pytest e, falhando, **o GitHub pula o
+harness de DB, o harness da captura, o contrato de liquidação, a auditoria do SharpenUp, os
+tokens e o gate de docs**, justamente no commit que mexe em `extensor/`. De 04/12 a 09/12
+foram 5 dias sem nenhum desses gates rodar, e o deploy da Railway não espera o CI.
+
+**Correção mínima proposta:** `if: ${{ !cancelled() }}` em cada passo depois do pytest no
+`.github/workflows/ci.yml` (todos os gates rodam e o run continua vermelho). Alternativa:
+tirar o `test_changelog` do 1º pytest para um passo próprio no fim. Não mascarar o gate.
+
+### 4.0f-b Deploy que cai no healthcheck por lock do schema (s479). **VIVA, medida**
+
+Dois deploys do `extrator` falharam no healthcheck: `fedcd732` (10/12 18:08Z) e `b3b29c7b`
+(13/12 16:37Z, falha às 16:42Z = 13h42 BRT, commit `b281feb`, só o `changelog.json`). Os dois
+pelo mesmo motivo: o boot roda `init_db` → `SCHEMA_SQL` (78 `ALTER TABLE`, lock exclusivo),
+outra transação segurava a tabela, e o `lock_timeout` de 5 s esgotou 6 tentativas em dois
+boots seguidos até estourar a janela de 300 s (`LockNotAvailableError`, log
+"lock do schema não saiu em 6 tentativas; o boot falha e o deploy anterior segue no ar").
+**É a proteção da s438 funcionando**: o site não caiu, ao contrário de 25/10. Causa provável
+em 13/12: a s476 rodou `semear_dicionario --aplicar` em produção e deu push da nota do
+changelog no meio, o mesmo padrão de 25/10 (por timing, sem log com o pid). `/eventos` foi
+descartado (filas em memória; o LISTEN não trava tabela). Nada aberto no banco ao medir.
+
+**Vai voltar a acontecer** sempre que houver push durante script de banco ou transação longa.
+O dano é silencioso: o commit fica fora do ar (em 13/12 a home ficou ~3 h com a nota velha até
+o deploy das 19:46Z) e os pushes seguintes só de docs são SKIPPED, então nada reaplica.
+**Proposta:** (a) regra já existente, reforçar no runbook de scripts: nada de push com script
+de banco rodando; (b) alerta no Telegram quando um deploy terminar FAILED (webhook da Railway
+ou o vigia checando `/extensao/versao` × HEAD).
 
 ### 4.0i Betcoin e Betrebels: validar ao vivo e trocar a fixture emprestada (s395). **VIVA, só no harness**
 
