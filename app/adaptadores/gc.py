@@ -28,9 +28,18 @@ Escrito ANTES do 1º cru real chegar ao banco.
   • Sem amostra, RECUSA: aberta (`accepted`/`pending`/`placing`/`cashing`/`voiding`),
     `rejected` (não é aposta), cashout (`cashed_out` ou `cashedCents` > 0), freebet,
     `kind` fora de `single`/`multiple` (o `builder`) e status desconhecido.
+  • JOGADOR (s465, consultoria 15/12/2026): a casa escreve o jogador no MEIO do mercado
+    (`Placar (incl. prorrogação) Alex Caruso do jogador 9.5`), e o `{jogador}` do dicionário só
+    o achava no começo: cada jogador novo era uma chave nova, à IA (78 termos fora em 07 a
+    13/12). O nome vem limpo no `pick`, antes do `Mais de`/`Menos de` (`Alex Caruso Mais de
+    9.5`), e vai no campo `jogador` da perna, como na Stake.com. Só com 2 palavras ou mais
+    (`Panamá Mais de 4.5`, nas `escanteios por equipe`, é time) e escrito no mercado; o
+    `descricao_ficha._jogador_da_perna` ainda tira o time do jogo. Medido nos 78: 62 cobertos
+    por 16 chaves genéricas, nenhuma com alvo em conflito.
 """
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 
 from . import Recusa, numero
@@ -39,6 +48,18 @@ _PERNA = {"open": "aberta", "won": "ganha", "lost": "perdida", "void": "anulada"
           "half_won": "meio_ganha", "half_lost": "meio_perdida"}
 _ABERTA = frozenset({"accepted", "pending", "placing", "cashing", "voiding"})
 _CENTAVO = Decimal(1)          # em CENTAVOS: a casa corta o pagamento no centavo (para baixo)
+_PICK_JOGADOR = re.compile(r"^(?P<nome>.+?)\s+(?:mais|menos)\s+de\b", re.I)
+
+
+def _jogador(l: dict) -> str | None:
+    """O jogador da perna pelo `pick` (`Alex Caruso Mais de 9.5`): o nome antes do lado, com 2
+    palavras ou mais e escrito no mercado. Senão None (o mercado segue como hoje)."""
+    m = _PICK_JOGADOR.match(" ".join(str(l.get("pick") or "").split()))
+    if not m:
+        return None
+    nome = m.group("nome").strip()
+    mercado = " ".join(str(l.get("market") or "").split())
+    return nome if len(nome.split()) >= 2 and nome in mercado else None
 
 
 def bilhetes_da_resposta(resposta) -> list:
@@ -130,6 +151,7 @@ def adaptar(t: dict, casa_key: str) -> dict:
         "evento": l.get("event") or "",
         "mercado_casa": l.get("market") or "",
         "selecao_casa": l.get("pick") or "",
+        "jogador": _jogador(l),
         "odd": numero(l.get("odds")),
         "inicio": l.get("startsAt") or None,
         "status_perna": _PERNA[l["status"]],
