@@ -76,7 +76,12 @@ _MERC_LADO = re.compile(rf"\b(?P<lado>{_PAL_LADO})\b(?:\s+de)?\s*\(?(?P<num>\d+(
 # seleção que é CÓDIGO (Feca, s413): `1`/`2` viram o nome do time, `X` vira `Empate`
 _CODIGO = {"1": 0, "2": 1, "w1": 0, "w2": 1, "v1": 0, "v2": 1, "p1": 0, "p2": 1}
 _EMPATE = {"x", "empate", "draw"}
-_SEP_JOGO = (" vs. ", " vs ", " v ", " - ")
+# ` x ` (consultoria, 15/12/2026): Oddsturbo, GiroCerto, Deu Sorte, Chute da Sorte/Superscore e
+# Superbeteiros mandam o evento como `Casa x Fora`, e sem ele a Ficha gravou 391 linhas sem
+# `[A v B]`. Por último e minúsculo, com espaços: só decide quando nenhum separador de antes
+# aparece, então o jogo das outras casas não muda (backtest nos crus das 39 casas, s465: só
+# essas 6 mudam). Vale só para o EVENTO: `_times` é o único leitor desta tupla.
+_SEP_JOGO = (" vs. ", " vs ", " v ", " - ", " x ")
 _SUFIXO = re.compile(r"\s+(\d+\.[ªº]\s+\w+)$")          # `1.ª parte`, `3.º quarto` (1xBet)
 # D42 (E2, s438): o período e a prorrogação que a Megapari escreve no nome do time 2
 # (`Dallas Cowboys 2 Half`, `Houston Texans (Including Overtime)`, `(Incluindo prorrogação)`) são

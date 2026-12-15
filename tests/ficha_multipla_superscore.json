@@ -1,0 +1,1004 @@
+{
+ "origem": "captura_crua, casa SUPERSCORE, dono Gabriel, último cru de cada código (lido em 14/12/2026, s465)",
+ "crus": [
+  {
+   "id": 25029751,
+   "code": "2VGXGSS8",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Santa Clara",
+     "home": "Estoril Praia",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Santa Clara",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.98,
+       "priceFinal": 2.98,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 86664,
+     "pricePre": 2.98,
+     "startsAt": "2026-12-12T15:30:00.000Z",
+     "priceSeen": 2.98,
+     "priceFinal": 2.98,
+     "boostPercent": null
+    },
+    {
+     "away": "Rayo Vallecano",
+     "home": "Villarreal",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Villarreal",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 1.83,
+       "priceFinal": 1.83,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 78956,
+     "pricePre": 1.83,
+     "startsAt": "2026-12-12T15:15:00.000Z",
+     "priceSeen": 1.83,
+     "priceFinal": 1.83,
+     "boostPercent": null
+    },
+    {
+     "away": "Paris",
+     "home": "Paris Saint-Germain",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Paris Saint-Germain",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 1.62,
+       "priceFinal": 1.62,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 79200,
+     "pricePre": 1.62,
+     "startsAt": "2026-12-12T16:15:00.000Z",
+     "priceSeen": 1.62,
+     "priceFinal": 1.62,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 8.83,
+   "createdAt": "2026-12-12T10:32:14.376Z",
+   "expiresAt": "2026-12-12T15:15:00.000Z",
+   "settledAt": "2026-12-12T17:37:07.530Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 8.83,
+   "validatedAt": "2026-12-12T10:32:14.415Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 2766.45
+  },
+  {
+   "id": 25031461,
+   "code": "69BXWQF3",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Standard Liege",
+     "home": "SV Zulte Waregem",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Standard Liege",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 3.12,
+       "priceFinal": 3.12,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 77178,
+     "pricePre": 3.12,
+     "startsAt": "2026-12-12T19:45:00.000Z",
+     "priceSeen": 3.12,
+     "priceFinal": 3.12,
+     "boostPercent": null
+    },
+    {
+     "away": "Eintracht Frankfurt",
+     "home": "Borussia Monchengladbach",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Eintracht Frankfurt",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.4,
+       "priceFinal": 2.4,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79260,
+     "pricePre": 2.4,
+     "startsAt": "2026-12-12T17:30:00.000Z",
+     "priceSeen": 2.4,
+     "priceFinal": 2.4,
+     "boostPercent": null
+    },
+    {
+     "away": "Sporting CP",
+     "home": "Gil Vicente",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Sporting CP",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 1.95,
+       "priceFinal": 1.95,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 85844,
+     "pricePre": 1.95,
+     "startsAt": "2026-12-12T20:30:00.000Z",
+     "priceSeen": 1.95,
+     "priceFinal": 1.95,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 14.6,
+   "createdAt": "2026-12-12T10:37:15.206Z",
+   "expiresAt": "2026-12-12T17:30:00.000Z",
+   "settledAt": "2026-12-12T19:26:50.086Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 14.6,
+   "validatedAt": "2026-12-12T10:37:15.234Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 4584
+  },
+  {
+   "id": 25030381,
+   "code": "FGZC2U6B",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Grasshopper Club Zurich",
+     "home": "FC Zurich",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Grasshopper Club Zurich",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 4.27,
+       "priceFinal": 4.27,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 85714,
+     "pricePre": 4.27,
+     "startsAt": "2026-12-12T17:00:00.000Z",
+     "priceSeen": 4.27,
+     "priceFinal": 4.27,
+     "boostPercent": null
+    },
+    {
+     "away": "Cercle Brugge KSV",
+     "home": "SK Beveren",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "SK Beveren",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 2.86,
+       "priceFinal": 2.86,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 77179,
+     "pricePre": 2.86,
+     "startsAt": "2026-12-12T19:45:00.000Z",
+     "priceSeen": 2.86,
+     "priceFinal": 2.86,
+     "boostPercent": null
+    },
+    {
+     "away": "SCR Altach",
+     "home": "WSG Tirol",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "SCR Altach",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 3.23,
+       "priceFinal": 3.23,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 79100,
+     "pricePre": 3.23,
+     "startsAt": "2026-12-12T16:00:00.000Z",
+     "priceSeen": 3.23,
+     "priceFinal": 3.23,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 39.45,
+   "createdAt": "2026-12-12T10:34:02.157Z",
+   "expiresAt": "2026-12-12T16:00:00.000Z",
+   "settledAt": "2026-12-12T19:01:18.775Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 39.45,
+   "validatedAt": "2026-12-12T10:34:02.190Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 12411.75
+  },
+  {
+   "id": 25030709,
+   "code": "GXTH7VTQ",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Sassuolo",
+     "home": "Lecce",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Lecce",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 3.05,
+       "priceFinal": 3.05,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79060,
+     "pricePre": 3.05,
+     "startsAt": "2026-12-12T17:00:00.000Z",
+     "priceSeen": 3.05,
+     "priceFinal": 3.05,
+     "boostPercent": null
+    },
+    {
+     "away": "Lommel SK",
+     "home": "KV Kortrijk",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Lommel SK",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 3.83,
+       "priceFinal": 3.83,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 77176,
+     "pricePre": 3.83,
+     "startsAt": "2026-12-12T15:00:00.000Z",
+     "priceSeen": 3.83,
+     "priceFinal": 3.83,
+     "boostPercent": null
+    },
+    {
+     "away": "Stade Reims",
+     "home": "Metz",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Metz",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.89,
+       "priceFinal": 2.89,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79201,
+     "pricePre": 2.89,
+     "startsAt": "2026-12-12T19:00:00.000Z",
+     "priceSeen": 2.89,
+     "priceFinal": 2.89,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 33.76,
+   "createdAt": "2026-12-12T10:35:02.046Z",
+   "expiresAt": "2026-12-12T15:00:00.000Z",
+   "settledAt": "2026-12-12T16:58:33.819Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 33.76,
+   "validatedAt": "2026-12-12T10:35:02.074Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 10619.4
+  },
+  {
+   "id": 25031265,
+   "code": "JWJN5G5R",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Le Mans",
+     "home": "Le Havre",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Le Mans",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.91,
+       "priceFinal": 2.91,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79203,
+     "pricePre": 2.91,
+     "startsAt": "2026-12-12T19:45:00.000Z",
+     "priceSeen": 2.91,
+     "priceFinal": 2.91,
+     "boostPercent": null
+    },
+    {
+     "away": "Venezia",
+     "home": "Cagliari",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Cagliari",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 3.29,
+       "priceFinal": 3.29,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79059,
+     "pricePre": 3.29,
+     "startsAt": "2026-12-12T14:00:00.000Z",
+     "priceSeen": 3.29,
+     "priceFinal": 3.29,
+     "boostPercent": null
+    },
+    {
+     "away": "Rio Ave",
+     "home": "CS Maritimo",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "CS Maritimo",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.25,
+       "priceFinal": 2.25,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 85751,
+     "pricePre": 2.25,
+     "startsAt": "2026-12-12T18:00:00.000Z",
+     "priceSeen": 2.25,
+     "priceFinal": 2.25,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 21.54,
+   "createdAt": "2026-12-12T10:36:39.359Z",
+   "expiresAt": "2026-12-12T14:00:00.000Z",
+   "settledAt": "2026-12-12T15:52:54.327Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 21.54,
+   "validatedAt": "2026-12-12T10:36:39.402Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 6770.1
+  },
+  {
+   "id": 25031727,
+   "code": "MC2HAKBT",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Chelsea",
+     "home": "Manchester City",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Manchester City",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 1.75,
+       "priceFinal": 1.75,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79132,
+     "pricePre": 1.75,
+     "startsAt": "2026-12-12T17:30:00.000Z",
+     "priceSeen": 1.75,
+     "priceFinal": 1.75,
+     "boostPercent": null
+    },
+    {
+     "away": "Celta de Vigo B",
+     "home": "UD Las Palmas",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "UD Las Palmas",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 1.78,
+       "priceFinal": 1.78,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 85843,
+     "pricePre": 1.78,
+     "startsAt": "2026-12-12T20:00:00.000Z",
+     "priceSeen": 1.78,
+     "priceFinal": 1.78,
+     "boostPercent": null
+    },
+    {
+     "away": "Newcastle United",
+     "home": "Ipswich Town",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Newcastle United",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 2.22,
+       "priceFinal": 2.22,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 79136,
+     "pricePre": 2.22,
+     "startsAt": "2026-12-12T15:00:00.000Z",
+     "priceSeen": 2.22,
+     "priceFinal": 2.22,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 6.92,
+   "createdAt": "2026-12-12T10:37:59.528Z",
+   "expiresAt": "2026-12-12T15:00:00.000Z",
+   "settledAt": "2026-12-12T19:41:09.488Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 6.92,
+   "validatedAt": "2026-12-12T10:37:59.560Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 2164.8
+  },
+  {
+   "id": 25032827,
+   "code": "R26WRTWK",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 299.5,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "West Bromwich Albion",
+     "home": "Stoke City",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "West Bromwich Albion",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.84,
+       "priceFinal": 2.84,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 85678,
+     "pricePre": 2.84,
+     "startsAt": "2026-12-12T12:30:00.000Z",
+     "priceSeen": 2.84,
+     "priceFinal": 2.84,
+     "boostPercent": null
+    },
+    {
+     "away": "CE Sabadell FC",
+     "home": "Cadiz CF",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Cadiz CF",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.99,
+       "priceFinal": 2.99,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 85535,
+     "pricePre": 2.99,
+     "startsAt": "2026-12-12T15:15:00.000Z",
+     "priceSeen": 2.99,
+     "priceFinal": 2.99,
+     "boostPercent": null
+    },
+    {
+     "away": "FC Aberdeen",
+     "home": "Falkirk FC",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Falkirk FC",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.72,
+       "priceFinal": 2.72,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 78850,
+     "pricePre": 2.72,
+     "startsAt": "2026-12-12T15:00:00.000Z",
+     "priceSeen": 2.72,
+     "priceFinal": 2.72,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 23.1,
+   "createdAt": "2026-12-12T10:41:27.752Z",
+   "expiresAt": "2026-12-12T12:30:00.000Z",
+   "settledAt": "2026-12-12T14:37:13.100Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 23.1,
+   "validatedAt": "2026-12-12T10:41:27.788Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 7249.4
+  },
+  {
+   "id": 25032171,
+   "code": "RQSR9U5Z",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Fujian Sturgeons",
+     "home": "Jilin Northeast Tigers",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|winner|away|",
+       "label": "Fujian Sturgeons",
+       "market": "Vencedor do jogo",
+       "result": "lost",
+       "pricePre": 3.85,
+       "priceFinal": 3.85,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "basketball",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 91505,
+     "pricePre": 3.85,
+     "startsAt": "2026-12-12T11:35:00.000Z",
+     "priceSeen": 3.85,
+     "priceFinal": 3.85,
+     "boostPercent": null
+    },
+    {
+     "away": "Hannover 96",
+     "home": "Holstein Kiel",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Hannover 96",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 3.1,
+       "priceFinal": 3.1,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 85299,
+     "pricePre": 3.1,
+     "startsAt": "2026-12-12T12:00:00.000Z",
+     "priceSeen": 3.1,
+     "priceFinal": 3.1,
+     "boostPercent": null
+    },
+    {
+     "away": "Real Sociedad B",
+     "home": "Real Oviedo",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Real Oviedo",
+       "market": "Resultado Final",
+       "result": "won",
+       "pricePre": 2.25,
+       "priceFinal": 2.25,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "won",
+     "matchId": 85715,
+     "pricePre": 2.25,
+     "startsAt": "2026-12-12T17:30:00.000Z",
+     "priceSeen": 2.25,
+     "priceFinal": 2.25,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 26.85,
+   "createdAt": "2026-12-12T10:39:26.789Z",
+   "expiresAt": "2026-12-12T11:35:00.000Z",
+   "settledAt": "2026-12-12T13:40:06.947Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 26.85,
+   "validatedAt": "2026-12-12T10:39:26.816Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 8442.75
+  },
+  {
+   "id": 25030995,
+   "code": "S4M4STG3",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 300,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "SBV Excelsior",
+     "home": "PEC Zwolle",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "PEC Zwolle",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.62,
+       "priceFinal": 2.62,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 78855,
+     "pricePre": 2.62,
+     "startsAt": "2026-12-12T20:00:00.000Z",
+     "priceSeen": 2.62,
+     "priceFinal": 2.62,
+     "boostPercent": null
+    },
+    {
+     "away": "Leeds United",
+     "home": "Liverpool",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|home|",
+       "label": "Liverpool",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.16,
+       "priceFinal": 2.16,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79131,
+     "pricePre": 2.16,
+     "startsAt": "2026-12-12T15:00:00.000Z",
+     "priceSeen": 2.16,
+     "priceFinal": 2.16,
+     "boostPercent": null
+    },
+    {
+     "away": "AS Saint-Etienne",
+     "home": "Pau FC",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "AS Saint-Etienne",
+       "market": "Resultado Final",
+       "result": "lost",
+       "pricePre": 2.01,
+       "priceFinal": 2.01,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 79198,
+     "pricePre": 2.01,
+     "startsAt": "2026-12-12T13:00:00.000Z",
+     "priceSeen": 2.01,
+     "priceFinal": 2.01,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 11.37,
+   "createdAt": "2026-12-12T10:35:47.912Z",
+   "expiresAt": "2026-12-12T13:00:00.000Z",
+   "settledAt": "2026-12-12T15:04:11.386Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 11.37,
+   "validatedAt": "2026-12-12T10:35:47.942Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 3566.55
+  }
+ ]
+}

@@ -19,9 +19,17 @@ esperado dos testes sai do dinheiro do JSON.
   • código = `code` (8 caracteres), nunca o `id` numérico (que é o cursor `antes=` da lista).
   • esporte: `groups[].sport` (`soccer`), cru em `esporte_casa`. Evento = `home x away`.
   • moeda: a API não manda. Vale a da conta.
-  • Sem amostra, RECUSA: `kind` fora de `simples`, mais de um grupo ou de uma perna, `turbo`,
-    `freeBet`, `bonusStake`, `cashoutValue`, `closedReason`, boost, pagamento antecipado,
-    `status` fora de `validated`, `result` desconhecido.
+  • MÚLTIPLA (s465, consultoria 14/12/2026; amostra: as 9 da Superscore, Gabriel, 12/12, 3 grupos
+    de 1 perna, todas perdidas): `kind` `multipla`, um grupo por jogo (`kind` `single`, 1 perna),
+    cada grupo vira uma perna com a odd dele (`priceFinal`). A odd do bilhete é o `priceFinal`
+    do bilhete (o produto arredondado pela casa). Perdida precisa de ao menos uma perna perdida.
+    O `turbo` da múltipla (5% sobre o lucro, `payoutPotential` = stake + lucro × 1,05) só passa
+    com `bonus` 0: ele não mexe no dinheiro de perdida nem de aberta. Ganha com turbo paga acima
+    de stake × odd e cai na recusa do dinheiro, que é onde deve cair até haver amostra.
+  • Sem amostra, RECUSA: `kind` fora de `simples`/`multipla`, simples com mais de um grupo,
+    grupo com mais de uma perna ou `kind` fora de `single`, múltipla de um grupo só, `turbo` na
+    simples ou com bônus, `freeBet`, `bonusStake`, `cashoutValue`, `closedReason`, boost,
+    pagamento antecipado, `status` fora de `validated`, `result` desconhecido.
 """
 from __future__ import annotations
 
@@ -71,29 +79,23 @@ def _status(t: dict) -> str:
     raise Recusa(f"{cru}: payout {ret} sobre stake {stake} @ {odd} não fecha (a conferir)")
 
 
-def adaptar(t: dict, casa_key: str) -> dict:
-    if not isinstance(t, dict) or not t.get("code"):
-        raise Recusa("bilhete sem code")
-    if t.get("kind") != "simples":
-        raise Recusa(f"kind {t.get('kind')!r} sem amostra (só `simples` medido)")
-    if t.get("status") != "validated":
-        raise Recusa(f"status {t.get('status')!r} sem amostra (só `validated` medido)")
-    for campo in ("turbo", "freeBet", "bonusStake", "cashoutValue", "closedReason"):
-        if t.get(campo) not in (None, 0, False, ""):
-            raise Recusa(f"{campo} {t.get(campo)!r} sem amostra")
-    grupos = [g for g in (t.get("groups") or []) if isinstance(g, dict)]
-    if len(grupos) != 1:
-        raise Recusa(f"{len(grupos)} grupo(s): só a simples de 1 grupo foi medida")
-    g = grupos[0]
+def _turbo_sem_efeito(t: dict) -> bool:
+    """Múltipla: o turbo só passa sem bônus creditado (ele não mexe no dinheiro conferido)."""
+    tb = t.get("turbo")
+    return isinstance(tb, dict) and tb.get("bonus") in (None, 0)
+
+
+def _perna(g: dict, status: str) -> dict:
     if g.get("boost") is not None or g.get("boostPercent") is not None:
         raise Recusa("boost sem amostra")
+    if g.get("kind") not in (None, "single"):
+        raise Recusa(f"grupo de kind {g.get('kind')!r} sem amostra")
     pernas = [p for p in (g.get("legs") or []) if isinstance(p, dict)]
     if len(pernas) != 1:
-        raise Recusa(f"{len(pernas)} perna(s) no grupo: só a simples foi medida")
+        raise Recusa(f"{len(pernas)} perna(s) no grupo: só o grupo de 1 perna foi medido")
     perna = pernas[0]
     if perna.get("earlyPayout") is not None:
         raise Recusa("pagamento antecipado sem amostra")
-    status = _status(t)
     rp = perna.get("result") if perna.get("result") is not None else g.get("result")
     if rp is None and status != "aberta":
         raise Recusa("perna sem result numa aposta liquidada")
@@ -101,29 +103,54 @@ def adaptar(t: dict, casa_key: str) -> dict:
     if status_perna is None:
         raise Recusa(f"perna com result {rp!r} não mapeado")
     return {
+        "esporte_casa": g.get("sport") or None,
+        "evento": " x ".join(x for x in (g.get("home"), g.get("away")) if x),
+        "mercado_casa": perna.get("market") or "",
+        "selecao_casa": perna.get("label") or "",
+        "odd": numero(perna.get("priceFinal")),
+        "inicio": g.get("startsAt") or None,
+        "status_perna": status_perna,
+    }
+
+
+def adaptar(t: dict, casa_key: str) -> dict:
+    if not isinstance(t, dict) or not t.get("code"):
+        raise Recusa("bilhete sem code")
+    kind = t.get("kind")
+    if kind not in ("simples", "multipla"):
+        raise Recusa(f"kind {kind!r} sem amostra (só `simples` e `multipla` medidos)")
+    if t.get("status") != "validated":
+        raise Recusa(f"status {t.get('status')!r} sem amostra (só `validated` medido)")
+    for campo in ("turbo", "freeBet", "bonusStake", "cashoutValue", "closedReason"):
+        if campo == "turbo" and kind == "multipla" and _turbo_sem_efeito(t):
+            continue
+        if t.get(campo) not in (None, 0, False, ""):
+            raise Recusa(f"{campo} {t.get(campo)!r} sem amostra")
+    grupos = [g for g in (t.get("groups") or []) if isinstance(g, dict)]
+    if kind == "simples" and len(grupos) != 1:
+        raise Recusa(f"{len(grupos)} grupo(s): a simples medida tem 1 grupo")
+    if kind == "multipla" and len(grupos) < 2:
+        raise Recusa(f"múltipla com {len(grupos)} grupo(s): a medida tem um grupo por jogo")
+    status = _status(t)
+    pernas = [_perna(g, status) for g in grupos]
+    if status == "perdida" and not any(p["status_perna"] == "perdida" for p in pernas):
+        raise Recusa("perdida sem perna perdida (a conferir)")
+    return {
         "versao": "ficha/1",
         "casa": casa_key,
         "codigo": str(t["code"]),
         "colocada_em": t.get("createdAt") or None,
         "liquidada_em": t.get("settledAt") or None,
         "status": status,
-        "status_casa": f"result {t.get('result')} · status {t.get('status')} · kind {t.get('kind')}",
+        "status_casa": f"result {t.get('result')} · status {t.get('status')} · kind {kind}",
         "moeda": None,
         "stake": numero(t.get("stake")),
         "stake_freebet": None,
         "odd": numero(t.get("priceFinal")),
         "odd_calculada": False,
         "retorno": None if status == "aberta" else numero(t.get("payout")),
-        "tipo": "simples",
+        "tipo": kind,
         "sistema": None,
-        "pernas": [{
-            "esporte_casa": g.get("sport") or None,
-            "evento": " x ".join(x for x in (g.get("home"), g.get("away")) if x),
-            "mercado_casa": perna.get("market") or "",
-            "selecao_casa": perna.get("label") or "",
-            "odd": numero(perna.get("priceFinal")),
-            "inicio": g.get("startsAt") or None,
-            "status_perna": status_perna,
-        }],
+        "pernas": pernas,
         "origem": "servidor:adaptador_cds",
     }

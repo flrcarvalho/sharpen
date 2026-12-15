@@ -16,13 +16,15 @@ Mutações provadas (aplicadas, teste ao lado vermelho), 04/12/2026: 10 aplicada
   4. `won` vira ganha sem conferir o dinheiro             → test_dinheiro_que_nao_fecha_recusa
   5. sem a anulada pelo dinheiro                          → test_anulada_pelo_dinheiro
   6. odd = `pricePre`                                     → test_odd_e_a_final
-  7. múltipla (2 grupos) aceita                           → test_sem_amostra_recusa
+  7. simples de 2 grupos aceita                           → test_multipla_de_dois_grupos_recusa
   8. turbo aceito                                         → test_sem_amostra_recusa
   9. cashout aceito                                       → test_sem_amostra_recusa
  10. evento sem o `away`                                  → test_ganha_fecha_stake_vezes_odd
 
+A MÚLTIPLA (s465) tem gate próprio, com os 9 crus reais da Superscore: test_adaptador_cds_multipla.py.
+
 O QUE NÃO COBRE: o card, qual código ele mostra, o `liquidada_em` contra a tela, e TODO caso sem
-amostra real (múltipla, anulada, cashout, turbo, freebet, boost): os testes desses usam clone
+amostra real (anulada, cashout, turbo, freebet, boost): os testes desses usam clone
 dos reais com o campo trocado e só provam a recusa ou a conta do dinheiro.
 """
 import copy
@@ -116,7 +118,7 @@ def test_dinheiro_que_nao_fecha_recusa(campos):
 
 
 @pytest.mark.parametrize("campos,grupo,perna,motivo", [
-    ({"kind": "multipla"}, None, None, "kind"),
+    ({"kind": "sistema"}, None, None, "kind"),
     ({"status": "cancelled"}, None, None, "status"),
     ({"result": "void"}, None, None, "sem amostra"),
     ({"result": "cashout"}, None, None, "sem amostra"),
@@ -144,5 +146,5 @@ def test_multipla_de_dois_grupos_recusa():
 
 
 def test_recusa_grava_o_code_nunca_o_id():
-    f, motivos = ficha.montar_ficha("cds", _clone(kind="multipla"), "CHUTEDASORTE")
+    f, motivos = ficha.montar_ficha("cds", _clone(kind="sistema"), "CHUTEDASORTE")
     assert motivos and f == {"codigo": GANHA, "cru_recusado": True}

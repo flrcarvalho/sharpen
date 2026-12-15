@@ -71,6 +71,10 @@ Mutações provadas (aplicadas, teste ao lado vermelho):
   nome → test_d29_a_ordem_das_regras, 2 de 2 detectadas (`scratchpad/mutar7.py`).
   (bateria: `scratchpad/mutar6.py` da s416; W3, W9, R1 e R2 no harness de banco e em
   `test_virada.py`)
+  s465 (` x ` no evento, consultoria 15/12/2026), 3 de 3 detectadas:
+  X1. sem o ` x ` na tupla                               → test_evento_com_x_vira_jogo
+  X2. o ` x ` antes do ` - ` (passa a decidir primeiro)  → test_evento_com_x_vira_jogo
+  X3. o ` x ` sem diferenciar caixa (`X` também parte)   → test_evento_com_x_vira_jogo
 
 O QUE NÃO COBRE: se o nome do mercado que a IA escreveu está CERTO (o dicionário aprende o que
 ela escreve; o erro se conserta depois, D24, `corrigir_termo.py descricao`), a ordem dos nomes
@@ -167,6 +171,21 @@ def test_separador_do_jogo_e_sempre_v():
         assert D.montar({"pernas": [_p("X", ev, "Vencedor", "B")]}, termos)[0] == "B [A v B]"
     # evento que não é confronto não vira jogo (`MASTER_DESCRICAO §8`)
     assert D.jogo("Grande Prêmio do Bahrein. Corrida. Apostas Especiais") == ""
+
+
+def test_evento_com_x_vira_jogo():
+    """s465: Oddsturbo, GiroCerto, Deu Sorte, Chute da Sorte/Superscore e Superbeteiros mandam
+    `Casa x Fora`. O ` x ` vem por último: só decide quando nenhum separador de antes aparece,
+    e o jogo das outras casas não muda (backtest em todas as casas: só essas 6 mudam)."""
+    termos = {("descricao", "x | vencedor"): "{ent}"}
+    p = _p("X", "Estoril Praia x Santa Clara", "Vencedor", "Santa Clara")
+    assert D.montar({"pernas": [p]}, termos)[0] == "Santa Clara [Estoril Praia v Santa Clara]"
+    assert D.jogo("Cincinnati Bengals x Kansas City Chiefs") == \
+        "Cincinnati Bengals v Kansas City Chiefs"
+    # o separador de antes continua mandando: o ` x ` dentro de um nome não parte o jogo
+    assert D.jogo("Time x Sub - Outro Time") == "Time x Sub v Outro Time"
+    # maiúsculo é nome, não separador
+    assert D.jogo("Malcolm X United") == ""
 
 
 def test_o_periodo_vira_marca():
