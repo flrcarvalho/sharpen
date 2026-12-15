@@ -74,6 +74,19 @@ dia; nada foi alterado em produção. Ordem = risco, o mais alto primeiro.
 4. **CI: o commit que sobe a versão da extensão pula todos os gates** (→ §4.0f).
 5. **PTAX:** resolvido na prática; sobra um alarme (→ item PTAX logo abaixo).
 
+**Retomada (s479, parou em 15/12 com outra sessão segurando o banco).** Itens 3 e 5 estão
+PRONTOS no ramo `espera/s479-alertas` (`ca0fa64`, no origin, sem deploy): `app/alerta_deploy.py`
+(webhook `POST /railway/webhook/{segredo}` → Telegram do Feca em `Deployment.failed/crashed/oom_killed`)
+e o alarme de PTAX com 3 dias úteis no `app/aviso_diario.py`, com testes. Ordem, com o banco
+LIVRE (`pg_stat_activity` sem transação aberta) e sem outra sessão dando push: (a) criar
+`RAILWAY_WEBHOOK_SEGREDO` no `extrator` com `--skip-deploys`; (b) juntar o ramo no `main` e
+conferir o deploy SUCCESS; (c) `test-webhook` em `https://www.sharpen.bet/railway/webhook/<segredo>`
+e `create-webhook` nos 3 eventos; (d) só então o item 2 pelo runbook. **Antes do item 2, falta
+confirmar que nenhum dos outros 9 projetos da Railway usa este Postgres** (a leitura das
+variáveis deles foi barrada pela verificação de permissões). Depois do merge, remover o
+worktree `Planilhador-s479`.
+
+
 ### Bloqueado por ação humana (não é bilhete)
 
 - **PTAX: semear a `cotacao_ptax` de forma automatica (s458, 18/11/2026).** O firewall do BCB
