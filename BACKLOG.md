@@ -1955,15 +1955,19 @@ A chave do jogador (`<nome> <mercado>`, semente) vence a genérica `{jogador} <m
 - → `Jardas`, `rushingyards` (15): austin ekeler, baker mayfield, cam ward, chase brown, chris rodriguez jr., j.j. mccarthy, javonte williams, josh allen, kirk cousins, kyle mccord, mac jones, samaje perine, seth mcgowan, travis etienne jr., tyjae spears.
 Caminho possível: `corrigir_termo` em cada uma, ou a semente parar de votar na chave por nome quando existe linha feca na genérica.
 
-### 4.0zo Bet builder da Altenar: mercados do MESMO jogador saem com ` // `, não com ` / ` (s465, 14/12/2026). **VIVA, medida; decisão da consultoria: fica assim por ora**
+### 4.0zo Bet builder da Altenar: mercados do MESMO jogador saem com ` // `, não com ` / ` (s465, 14/12/2026). **VIVA, medida; PRIORIDADE ALTA, depois de 21/12** (consultoria, 14/12)
 O `MASTER_DESCRICAO §16` junta mercados do mesmo jogador com ` / ` (a D43 da Sportsbet.io faz `Amen Thompson - 10+ Rebotes / 10+ Pontos`). No bet builder da Altenar (s465) o nome do jogador vem na SELEÇÃO (`Giannis Antetokounmpo (MIA) mais 27,5`), o `decompor` não o reconhece, e juntar por texto foi recusado (consultoria, 14/12). Hoje sai cada seleção com o nome, separadas por ` // `, com um colchete. Os 6 casos no backtest de 14/12:
 - Betbluff, Feca: 5762819335 (Giannis Antetokounmpo, Pontos + Rebotes), 5769435431 (Paul George, Pontos + 3pt), 5769436102 (Jayson Tatum, Pontos + Rebotes), 5769444894 (Victor Wembanyama, Pontos + Rebotes).
 - Betbluff, Gabriel: 5769338900 (Paul George, Pontos + 3pt).
 - Vavada, Feca: 5604296328 (Gui Santos, Assistências + Rebotes, depois de Georges Niang).
 Resolver exige o jogador como dado da perna (o adaptador o tem no `spec`, chave `29`, `sa:player:…`), nunca por comparação de texto.
+Frequência: na 1ª captura da Betbluff depois do deploy (arrudex, 14/12 15:23 UTC), **8 dos 10** bet builders eram do mesmo jogador. Por isso a prioridade.
 
 ### 4.0zp Total da Altenar com vírgula na descrição da Ficha (`Over 61,5`) (s465, 14/12/2026). **VIVA, medida**
 A forma fixa do `Total` (`dicionario.descricao_perna`, s412) copia a linha da seleção da casa, e a Altenar escreve `Mais de 61,5`; sai `Over 61,5 [Viking TIF v Elverum Handball]`, contra o ponto do resto da base. Linhas da Ficha com `Over|Under N,N` na descrição em 14/12: **24, em 2 casas** (Vavada 19, Betbluff 5), **6 delas de dezembro**. O bet builder (s465) já tira a linha do `spec` com ponto; a aposta simples não. Corrigir no adaptador `vb` (linha do `spec`, como no bet builder) e regravar as linhas do mês corrente pela régua de sempre (D10/D23: mês fechado não se toca).
+
+### 4.0zq `virada_log.pela_ficha` não conta o que a Ficha grava pela ROTA DO CRU (s465, 15/12/2026). **VIVA, medida**
+`pela_ficha` conta só o que a Ficha resolve DENTRO do `/extrair` (`resolver_no_extrair`). Quando o cru chega antes do texto, a rota do cru (`virada.gravar_aceitas`) grava primeiro, e no `/extrair` a aposta já está no banco: entra em `ja_no_banco`. GiroCerto: `pela_ficha = 0` todo dia desde 02/12. Prova (Jonathan, 14/12): a rota do cru marcou 10 códigos `ficha` às 11:51:54 e gravou as linhas com `origem='ficha'`; o log das 11:52:01 saiu com `pela_ficha 0`, `ja_no_banco 32`. Semana 07 a 13/12, `pela_ficha` do log × decisões `ficha` na `ficha_virada` (aproximado: a `ficha_virada` guarda só o último estado): 20BET 64 × 238, Stake.com 150 × 276, Oddsturbo 58 × 171, GiroCerto 0 × 31, Cloudbet 1 × 22. A medição diária da consultoria lê esse campo. Falta: contador EXATO da rota do cru no `virada_log`, e a **Thunderpick ao contrário** (286 no log × 0 decisões na `ficha_virada`), não investigada.
 
 ### 4.0d 219 apostas antigas sem data (s466, 24/11/2026). **VIVA, medida**
 219 apostas antigas sem data (WilliamOliveira/Lottu 187 de 26/08; Betfair de realtrial, Jonathan, Marques19981, Jaao26 e ViniciusOliveira). Não vêm da edição em lote. Investigar a origem depois do marco zero.
