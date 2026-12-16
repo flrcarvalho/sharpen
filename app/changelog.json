@@ -300,6 +300,15 @@
   ],
   "sharpenup": [
     {
+      "id": "su-088",
+      "v": "v0.8.8",
+      "data": "2026-12-16",
+      "texto": "**Betaro Bet** entrou na captura automática.",
+      "itens": [
+        "Atualize o SharpenUp para a 0.8.8, recarregue o painel do Sharpen (Ctrl+Shift+R) e a aba da Betaro Bet, e capture pela extensão."
+      ]
+    },
+    {
       "id": "su-087",
       "v": "v0.8.7",
       "data": "2026-12-13",
