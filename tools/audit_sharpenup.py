@@ -132,6 +132,8 @@ CODIGO_EXEMPLO: dict[str, str] = {
     "VELVETSPIN": "5735682361",
     # 14a casa Altenar (s474). Codigo REAL do pacote de ensino #5 (Feca, perdida, 09/12/2026).
     "BETBLUFF":   "5757202546",
+    # 15a casa Altenar (s480). Codigo REAL do pacote de ensino #9 (Gabriel, ganha, 15/12/2026).
+    "BETAROBET":  "5784598793",
     "BET365":     "JR8714690761I",
     # Motor Rogue (s335) — ids reais das três contas, todos `PurchaseTicketId` numérico de
     # 18 dígitos, reconhecidos pela regex GENÉRICA do repository (não há regex por casa).

@@ -96,7 +96,7 @@ MAX_SESSOES = 300                  # teto global de sessões vivas
 # histórico dispara o `widgetExpandedBetHistory` sozinha, na window de topo, e o clone passivo
 # resolve. O que ela tem de próprio é o CORS do gateway, que recusa `credentials:"include"`
 # para o tenant dela; quem trata é o `pedirPagina` do `vb_inject.js`. Mesmo inject.
-_MODO_POR_CASA = {"BETANO": "texto", "SUPERBET": "texto", "BET365": "texto", "BETESPORTE": "texto", "BETFAIR": "texto", "PINNACLE": "texto", "KTO": "texto", "TIVO": "texto", "VAIDEBET": "texto", "BETFAST": "texto", "FAZ1BET": "texto", "BETNACIONAL": "texto", "JONBET": "texto", "BETBOOM": "texto", "BLAZE": "texto", "BETPANDA": "texto", "BETFURY": "texto", "DUEL": "texto", "BETCOIN": "texto", "ROOBET": "texto","DEXSPORT": "texto", "SHUFFLE": "texto", "1WIN": "texto", "ESPORTIVA": "texto", "JOGODEOURO": "texto", "STAKE": "texto", "BETPIX365": "texto", "ESTRELABET": "texto", "BETREBELS": "texto", "BETMARTINI": "texto", "VAVADA": "texto", "KIKOBET": "texto", "TORNADOBET": "texto", "SPORTAZA": "texto", "99PLAY": "texto", "VELVETSPIN": "texto", "BETBLUFF": "texto","PITACO": "texto", "NOVIBET": "texto", "SPORTINGBET": "texto", "LOTTU": "texto", "1XBET": "texto", "SAPPHIREBET": "texto", "PARIPESA": "texto", "MEGAPARI": "texto", "1XBIT": "texto", "MELBET": "texto", "MYSTAKE": "texto", "JACK": "texto", "GOLDENBET": "texto", "LOCASBET": "texto", "DONBET": "texto","VAVE": "texto", "20BET": "texto", "SPORTSBETIO": "texto", "STAKECOM": "texto", "THUNDERPICK": "texto", "3ET": "texto", "CLOUDBET": "texto", "COPAWIN": "texto", "GIROCERTO": "texto", "ODDSTURBO": "texto", "CHUTEDASORTE": "texto", "SUPERSCORE": "texto", "SUPERBETEIROS": "texto", "DEUSORTE": "texto", "EPICBET": "texto", "VEMCOMSORTE": "texto",
+_MODO_POR_CASA = {"BETANO": "texto", "SUPERBET": "texto", "BET365": "texto", "BETESPORTE": "texto", "BETFAIR": "texto", "PINNACLE": "texto", "KTO": "texto", "TIVO": "texto", "VAIDEBET": "texto", "BETFAST": "texto", "FAZ1BET": "texto", "BETNACIONAL": "texto", "JONBET": "texto", "BETBOOM": "texto", "BLAZE": "texto", "BETPANDA": "texto", "BETFURY": "texto", "DUEL": "texto", "BETCOIN": "texto", "ROOBET": "texto","DEXSPORT": "texto", "SHUFFLE": "texto", "1WIN": "texto", "ESPORTIVA": "texto", "JOGODEOURO": "texto", "STAKE": "texto", "BETPIX365": "texto", "ESTRELABET": "texto", "BETREBELS": "texto", "BETMARTINI": "texto", "VAVADA": "texto", "KIKOBET": "texto", "TORNADOBET": "texto", "SPORTAZA": "texto", "99PLAY": "texto", "VELVETSPIN": "texto", "BETBLUFF": "texto", "BETAROBET": "texto","PITACO": "texto", "NOVIBET": "texto", "SPORTINGBET": "texto", "LOTTU": "texto", "1XBET": "texto", "SAPPHIREBET": "texto", "PARIPESA": "texto", "MEGAPARI": "texto", "1XBIT": "texto", "MELBET": "texto", "MYSTAKE": "texto", "JACK": "texto", "GOLDENBET": "texto", "LOCASBET": "texto", "DONBET": "texto","VAVE": "texto", "20BET": "texto", "SPORTSBETIO": "texto", "STAKECOM": "texto", "THUNDERPICK": "texto", "3ET": "texto", "CLOUDBET": "texto", "COPAWIN": "texto", "GIROCERTO": "texto", "ODDSTURBO": "texto", "CHUTEDASORTE": "texto", "SUPERSCORE": "texto", "SUPERBETEIROS": "texto", "DEUSORTE": "texto", "EPICBET": "texto", "VEMCOMSORTE": "texto",
                    # Betboo (s372) — espelho da SportingBet: mesmo inject, mesmo formatador,
                    # logo o mesmo modo. So muda a marca.
                    "BETBOO": "texto",
@@ -244,6 +244,9 @@ _HOSTS_POR_CASA = {
     # `integration=betbluff.io`, cluster `altenar2`. Espelho NUMERADO: a gravação foi feita em
     # `betbluff10.io`; `betbluff.io` é o domínio da marca (os dois dão 403 fora do navegador).
     "BETBLUFF":   ("betbluff10.io", "betbluff.io"),
+    # 15ª casa Altenar (s480), a 3ª Altenar que chegou pelo ENSINO (pacote #9, Gabriel, 15/12/2026).
+    # `integration=apuesterapido4` (da PLATAFORMA, o mesmo da Velvetspin): a casa é o HOST da aba.
+    "BETAROBET":  ("betarobet.com",),
     # A Betfast serve tanto `betfast.bet.br` quanto `www.betfast.bet.br` (as duas devolvem
     # 200, sem redirecionar). O `casa_de_host` abaixo casa subdomínio, então uma entrada cobre.
     "BETFAST":    ("betfast.bet.br",),
@@ -377,7 +380,7 @@ CASAS_COM_FICHA = frozenset({
     "1WIN", "99PLAY", "1XBIT", "20BET", "3ET", "BETCOIN", "BETFURY", "BETMARTINI", "BETPANDA", "BETREBELS",
     "CLOUDBET", "COPAWIN", "DEXSPORT", "EPICBET", "GIROCERTO", "DUEL", "GOLDENBET", "JACK", "KIKOBET", "LOCASBET", "DONBET", "MEGAPARI",
     "MELBET", "MYSTAKE", "ODDSTURBO", "CHUTEDASORTE", "SUPERSCORE", "SUPERBETEIROS", "DEUSORTE", "PARIPESA", "ROOBET", "SAPPHIREBET", "SHUFFLE", "SPORTAZA", "SPORTSBETIO",
-    "STAKECOM", "THUNDERPICK", "TORNADOBET", "VAVADA", "VAVE", "VELVETSPIN", "BETBLUFF", "VEMCOMSORTE",
+    "STAKECOM", "THUNDERPICK", "TORNADOBET", "VAVADA", "VAVE", "VELVETSPIN", "BETBLUFF", "BETAROBET", "VEMCOMSORTE",
 })
 MSG_PRINT_BLOQUEADO = ("Esta casa é extraída pela extensão SharpenUp. Abra a aba da casa e "
                        "capture por ela.")
@@ -399,10 +402,11 @@ MSG_PRINT_BLOQUEADO = ("Esta casa é extraída pela extensão SharpenUp. Abra a 
 # Chute da Sorte (s473, 04/12/2026): mesmo cenário da Velvetspin (ensino #2, Gabriel).
 # Superscore (s474, 09/12/2026): espelho da Chute da Sorte (ensino #3, Gabriel); mesmo cenário.
 # Betbluff (s474, 09/12/2026): espelho Altenar (ensino #5, Feca); sai na 1ª captura conferida.
+# Betaro Bet (s480, 16/12/2026): espelho Altenar (ensino #9, Gabriel); mesmo cenário.
 # Super Beteiros (s474, 09/12/2026): plataforma OddsIQ (ensino #4, Gabriel, conta com 1 aposta).
 # DeuSorte (s475, 10/12/2026): plataforma própria (ensino #6, Gabriel, 9 apostas todas abertas).
 PRINT_LIBERADO = frozenset({"DONBET", "GIROCERTO", "99PLAY", "ODDSTURBO", "VELVETSPIN", "CHUTEDASORTE", "SUPERSCORE",
-                            "BETBLUFF", "SUPERBETEIROS", "DEUSORTE"})
+                            "BETBLUFF", "SUPERBETEIROS", "DEUSORTE", "BETAROBET"})
 
 
 def casa_com_ficha(casa_key: str) -> bool:

@@ -1750,7 +1750,7 @@
                casa === "betmartini" || casa === "vavada" ||
                casa === "kikobet" || casa === "tornadobet" || casa === "sportaza" ||
                casa === "99play" || casa === "velvetspin" ||
-               casa === "betbluff") {
+               casa === "betbluff" || casa === "betarobet") {
       // Passivo + replay paginado (vb_inject). A lista NÃO carrega sozinha (a tela tem
       // "Mostrar mais apostas") e vem de 10 em 10 — o inject pagina por `pageNumber` nas duas
       // abas até `isLastPage`. SEM fallback de texto: os cards da VaideBet ficam colados num
@@ -1808,6 +1808,9 @@
       //
       // A Betbluff (s474) é a 14ª e a 2ª do ENSINO (pacote #5): `integration=betbluff.io`, espelho
       // NUMERADO (`betbluff10.io`), conta em USD, mercados em inglês (`culture=en-AU`).
+      //
+      // A Betaro Bet (s480) é a 15ª e a 3ª Altenar do ENSINO (pacote #9): `integration=apuesterapido4`,
+      // o mesmo da Velvetspin (é da plataforma), host `betarobet.com`, conta em BRL.
       blocos = await roboVBPassive(ctx);
     } else if (casa === "sportingbet" || casa === "betboo") {
       // Passivo + replay paginado (spb_inject, motor bwin/Entain — o primeiro deste motor
@@ -2174,6 +2177,11 @@
                         : "" },
         // Sportaza: 11ª casa Altenar (s434), mesmo inject/contadores.
         sportaza:   { nome: "Sportaza",   hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
+                      extra: vbRespostas === 0
+                        ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
+                        : "" },
+        // Betaro Bet: 15ª casa Altenar (s480), mesmo inject/contadores.
+        "betarobet": { nome: "Betaro Bet", hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
                       extra: vbRespostas === 0
                         ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
                         : "" },

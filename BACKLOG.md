@@ -1690,7 +1690,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 8 pacotes (3.24 a 3.30, e o #8 da Jack)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 9 pacotes (3.24 a 3.31, e o #8 da Jack)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1751,6 +1751,14 @@ e pelo auditor. Corrigido na s477 (`recon_casa.js`: `authToken`/`token`/`jwt`/`s
 de credencial, que agora vale também para campo de corpo, e `user_id`/`player_id`/`customer_id`/
 `userprofileid` no de identidade; `auditar_pacote_ensino.py` acusa "token na URL"), com mutação
 nos dois testes. **New Bookies 1.0.1**: quem grava com a 1.0.0 ainda deixa passar.
+Pacote #9 (Betaro Bet, Gabriel, 11 respostas, 15/12): espelho Altenar (3.31), com amostra
+liquidada de verdade (1 W com bônus, 2 L; a aba de abertas veio vazia), e a fixture é dado da
+própria casa. IA guia **não foi chamada** (zero linhas `caminho='ensino'` depois de 13/12),
+custo US$ 0,00. **Vazamento (não acusado pelo auditor):** o `GET api.koraigaming.com/bonus/balance`
+entrou com o SALDO da conta (`data.real`, `data.total`), e o `WidgetAuth/SignIn` com
+`encryptedPlayerId`/`encryptedExtId`. Nada disso foi para a fixture (só a resposta da lista). **A
+fazer:** `real`/`total`/`balance` e `encrypted*Id` no crivo do `recon_casa.js` + o auditor, com
+mutação, como na s477. O pacote se apaga sozinho em 14/01/2027.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1908,6 +1916,19 @@ fixture EMPRESTADA da MyStake (o `gethistory` não está no pacote, 3.23), `CODI
 ~~`_casaConectavel('DonBet')` em produção~~ provado em 13/12 (true, e false no controle
 negativo); (c) ~~nota da 0.8.7 + aviso ao grupo~~ publicados em 13/12 (mensagem 5449,
 `b281feb`); Ficha virada (deploy `a06d942f`); (d) sair do `PRINT_LIBERADO`.
+
+### 3.31 Betaro Bet (`betarobet.com`), ensinada pelo Gabriel em 15/12/2026 (pacote #9). **No SharpenUp 0.8.8, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nenhum padrão formatado vazou; o saldo vazou por outro nome de
+campo (3.23). **Espelho Altenar**, 15ª casa: `widgetExpandedBetHistory` no gateway `altenar2`,
+`integration=apuesterapido4`, o MESMO da Velvetspin (é da plataforma; a casa é o host), `pt-BR`,
+BRL. Grafia da BASE `Betaro Bet` (1 conta em `parceiros`/`casas_meta`, nenhum bilhete, 16/12).
+Registrada no SharpenUp 0.8.8 (s480): mesmo `vb_inject.js`/`formatTicketVB`/adaptador `vb`
+(3 de 3 crus aceitos), `CASAS_COM_FICHA` + `PRINT_LIBERADO`, versão mínima 0.8.8, harness
+`casos/betarobet.mjs` com as respostas REAIS (mutação 2/2 no inject), `CODIGO_EXEMPLO`
+`5784598793`. **Falta:** (a) a 1ª captura do Gabriel (abertas, código do card, nome da seleção,
+`CASA_BETAROBET §14`); (b) `_casaConectavel('Betaro Bet')` em produção; (c) nota da 0.8.8 +
+aviso ao grupo (pede o "pode mandar"); (d) sair do `PRINT_LIBERADO`.
 
 ## 4. Dívida técnica medida
 

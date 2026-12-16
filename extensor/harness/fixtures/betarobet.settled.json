@@ -1,0 +1,377 @@
+{
+ "bets": [
+  {
+   "id": 5784804643,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "BRL",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 4.00911,
+   "unitStake": 500,
+   "combLength": 2,
+   "finalStake": 500,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4982298388,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 2.1,
+     "isLive": false,
+     "status": 2,
+     "champId": 35507,
+     "eventId": 18712163,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1889520323,
+     "eventDate": "2026-12-15T16:00:00Z",
+     "eventName": "Jakub Lamperski vs. Filip Kujawa",
+     "isVirtual": false,
+     "eventScore": "3:2",
+     "marketName": "Vencedor",
+     "competitors": [
+      {
+       "id": 3649030,
+       "name": "(omitido)"
+      },
+      {
+       "id": 2285446,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4983090965,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"11\":\"3\",\"1\":\"43.5\"}",
+     "catId": 1061,
+     "price": 1.9091,
+     "isLive": false,
+     "status": 1,
+     "champId": 2995,
+     "eventId": 18629882,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1889684794,
+     "eventDate": "2026-12-15T19:45:00Z",
+     "eventName": "Real Madrid vs. Bayern Munich",
+     "isVirtual": false,
+     "eventScore": "99:100",
+     "marketName": "Terceiro quarto - total",
+     "competitors": [
+      {
+       "id": 45870,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45810,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 236,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 500,
+   "createdDate": "2026-12-15T14:19:14.28Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 2,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5784660488,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "BRL",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 7.015943,
+   "unitStake": 500,
+   "combLength": 3,
+   "finalStake": 500,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4982041450,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"19\":\"-2.5\"}",
+     "catId": 1015,
+     "price": 2.1,
+     "isLive": false,
+     "status": 1,
+     "champId": 34305,
+     "eventId": 18563216,
+     "sportId": 69,
+     "isBanker": false,
+     "marketId": 1889467815,
+     "eventDate": "2026-12-15T19:30:00Z",
+     "eventName": "Perugia Umbria Volêi vs. Sada Cruzeiro",
+     "isVirtual": false,
+     "eventScore": "3:0",
+     "marketName": "Handicap de sets",
+     "competitors": [
+      {
+       "id": 48327,
+       "name": "(omitido)"
+      },
+      {
+       "id": 51598,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 19,
+     "isBetBuilder": false,
+     "marketTypeId": 188,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1714,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4979726789,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"0.5\"}",
+     "catId": 502,
+     "price": 1.75,
+     "isLive": false,
+     "status": 1,
+     "champId": 3102,
+     "eventId": 17758942,
+     "sportId": 66,
+     "isBanker": false,
+     "marketId": 1888738833,
+     "eventDate": "2026-12-15T20:00:00Z",
+     "eventName": "Bologna vs. Palermo",
+     "isVirtual": false,
+     "eventScore": "1:1",
+     "marketName": "1º tempo - total cartões",
+     "competitors": [
+      {
+       "id": 43642,
+       "name": "(omitido)"
+      },
+      {
+       "id": 52255,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 1,
+     "isBetBuilder": false,
+     "marketTypeId": 152,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4983090968,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"11\":\"4\",\"1\":\"47.5\"}",
+     "catId": 1061,
+     "price": 1.9091,
+     "isLive": false,
+     "status": 2,
+     "champId": 2995,
+     "eventId": 18629882,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1889684795,
+     "eventDate": "2026-12-15T19:45:00Z",
+     "eventName": "Real Madrid vs. Bayern Munich",
+     "isVirtual": false,
+     "eventScore": "99:100",
+     "marketName": "Quarto quarto - total",
+     "competitors": [
+      {
+       "id": 45870,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45810,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 236,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 500,
+   "createdDate": "2026-12-15T13:16:40.59Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5784598793,
+   "type": 1,
+   "bonus": 63.14,
+   "device": 0,
+   "status": 1,
+   "currency": "BRL",
+   "totalWin": 3577.39,
+   "bonusPart": 0,
+   "eventName": null,
+   "totalOdds": 9.84,
+   "unitStake": 357.14,
+   "combLength": 3,
+   "finalStake": 357.14,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 4979891293,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"11\":\"1\",\"1\":\"24.5\"}",
+     "catId": 1061,
+     "price": 2.4,
+     "isLive": false,
+     "status": 1,
+     "champId": 2995,
+     "eventId": 18629882,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1888822709,
+     "eventDate": "2026-12-15T19:45:00Z",
+     "eventName": "Real Madrid vs. Bayern Munich",
+     "isVirtual": false,
+     "eventScore": "99:100",
+     "marketName": "Primeiro quarto - 1 total",
+     "competitors": [
+      {
+       "id": 45870,
+       "name": "(omitido)"
+      },
+      {
+       "id": 45810,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 756,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4975241112,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"44.5\",\"11\":\"1\"}",
+     "catId": 524,
+     "price": 2,
+     "isLive": false,
+     "status": 1,
+     "champId": 3073,
+     "eventId": 18667329,
+     "sportId": 67,
+     "isBanker": false,
+     "marketId": 1887328999,
+     "eventDate": "2026-12-15T20:15:00Z",
+     "eventName": "UD Oliveirense vs. NB Queluz",
+     "isVirtual": false,
+     "eventScore": "107:78",
+     "marketName": "Primeiro quarto - total",
+     "competitors": [
+      {
+       "id": 46803,
+       "name": "(omitido)"
+      },
+      {
+       "id": 115569,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 12,
+     "isBetBuilder": false,
+     "marketTypeId": 236,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 4978865897,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"45.5\",\"17\":\"1\"}",
+     "catId": 692,
+     "price": 2.05,
+     "isLive": false,
+     "status": 1,
+     "champId": 3530,
+     "eventId": 17180807,
+     "sportId": 69,
+     "isBanker": false,
+     "marketId": 1888400846,
+     "eventDate": "2026-12-15T16:30:00Z",
+     "eventName": "AC Oulu vs. Tiikerit",
+     "isVirtual": false,
+     "eventScore": "1:3",
+     "marketName": "Primeiro set - total pontos",
+     "competitors": [
+      {
+       "id": 1512065,
+       "name": "(omitido)"
+      },
+      {
+       "id": 53660,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 19,
+     "isBetBuilder": false,
+     "marketTypeId": 310,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 357.14,
+   "createdDate": "2026-12-15T12:43:39.1Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "selectionsCount": 3,
+   "bonusPartPercent": 0
+  }
+ ],
+ "isLastPage": true
+}

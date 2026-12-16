@@ -434,6 +434,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # 14ª casa Altenar (s474), a 2ª que veio pelo ENSINO (pacote #5, Feca). Grafia nova: nenhuma
     # linha com `bluff` em `bilhetes` nem em `parceiros` (medido em 09/12/2026).
     "BETBLUFF":       "Betbluff",
+    # 15ª casa Altenar (s480), veio pelo ENSINO (pacote #9, Gabriel). Grafia da BASE: `Betaro Bet`
+    # em `parceiros` e `casas_meta` (1 linha cada, 16/12/2026); nenhum bilhete. O host é betarobet.com.
+    "BETAROBET":      "Betaro Bet",
     "JOGODEOURO":     "Jogo de Ouro",
     "JONBET":         "Jonbet",
     "KINGPANDA":      "KingPanda",
@@ -1496,6 +1499,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     "VELVETSPIN",
     # Betbluff (s474) — 14ª casa Altenar. Numérico de 10 dígitos (`5757202546`, pacote de ensino #5).
     "BETBLUFF",
+    # Betaro Bet (s480) — 15ª casa Altenar. Numérico de 10 dígitos (`5784598793`, pacote de ensino #9).
+    "BETAROBET",
     "PITACO",
     "NOVIBET",
     "SPORTINGBET",
@@ -3560,6 +3565,8 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            "SUPERBETEIROS": "0.8.5",
                            # DEUSORTE 0.8.6 (s475): antes não há inject nem ramo da casa.
                            "DEUSORTE": "0.8.6",
+                           # BETAROBET 0.8.8 (s480): antes não há host no manifest nem ramo da casa.
+                           "BETAROBET": "0.8.8",
                            # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
                            "DONBET": "0.8.7"}
 
