@@ -1,4 +1,6 @@
-// Mundo MAIN (só na Oddsturbo, `oddsturbo.com`): ESCUTA a lista de apostas que a própria página
+// Mundo MAIN (casas Solutiplay: Oddsturbo `oddsturbo.com` e, desde a s481, os espelhos Craque VIP
+// `craque.vip` e Acerta Gol `acertagol.vip`, onde o caminho real `/api/conta/apostas` foi VISTO
+// na gravação de ensino #10/#11): ESCUTA a lista de apostas que a própria página
 // pede, aprende a URL e repagina, repassando ao content script. Plataforma PRÓPRIA (s473,
 // recon de 02/12/2026 por um usuário com conta, Copy response do DevTools; nós NÃO temos conta):
 //
@@ -49,6 +51,10 @@
   let respostas = 0;                           // respostas VÁLIDAS do endpoint (autodiagnóstico)
   let loopAtivo = false, fimBusca = false, repetir = false, esperando = false;
   let caminho = null;                          // pathname aprendido da requisição real
+  // A TELA dos espelhos (s481, Craque VIP e Acerta Gol) pede a aba aberta como
+  // `aba=aberto&status=aberto&page=1`; a da Oddsturbo, em 02/12, só `aba=aberto`. O replay
+  // repete a forma que a tela usou: só liga quando a tela mandar `status=aberto`.
+  let abertoComStatus = false;
   let cabecalhos = {};                         // os da requisição real (o cookie vai sozinho)
   const LOG = (...a) => { try { console.log("[SharpenUp ot_inject]", ...a); } catch (e) {} };
   LOG("hook instalado em", location.href);
@@ -154,6 +160,9 @@
     if (!x) return;
     if (!caminho) LOG("lista aprendida em", x.pathname);
     caminho = x.pathname;
+    if (hdrs !== null && x.searchParams.get("aba") === "aberto" && x.searchParams.get("status") === "aberto") {
+      abertoComStatus = true;                   // requisição da TELA (o replay passa hdrs null)
+    }
     if (hdrs && typeof hdrs === "object") {
       const h = {};
       for (const k of Object.keys(hdrs)) {
@@ -194,7 +203,8 @@
       const u = new URL(caminho, location.href);
       u.searchParams.set("aba", aba);
       if (aba === "resolvidas") u.searchParams.set("status", "resolvidas");
-      if (aba === "resolvidas" || pg > 1) u.searchParams.set("page", String(pg));
+      if (aba === "aberto" && abertoComStatus) u.searchParams.set("status", "aberto");
+      if (aba === "resolvidas" || pg > 1 || (aba === "aberto" && abertoComStatus)) u.searchParams.set("page", String(pg));
       return u.href;
     } catch (e) { return null; }
   }

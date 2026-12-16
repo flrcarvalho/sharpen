@@ -111,6 +111,10 @@ export async function rodar() {
     falhas.push(`a aba Resolvidas não foi pedida como a tela pede (status=resolvidas&page=1): ${res && res.url}`);
   }
   if (!replay.every((p) => p.url.startsWith(BASE + "?"))) falhas.push("o replay não usou o caminho APRENDIDO (armadilha 5)");
+  // s481: a tela da Oddsturbo pede só `aba=aberto`, e o replay repete ISSO. O `status=aberto&page=1`
+  // dos espelhos (craquevip.mjs) só entra quando a tela o manda.
+  const abe = replay.find((p) => aba(p.url) === "aberto");
+  if (!abe || new URL(abe.url).search !== "?aba=aberto") falhas.push(`a aba Em aberto não foi pedida como a tela pede (só aba=aberto): ${abe && abe.url}`);
   if (!Array.isArray(ultima.cru) || ultima.cru.length !== total) falhas.push("o inject não mandou o cru de cada bilhete");
   else {
     const c = ultima.cru.find((x) => x.codigo === "JLV7SD36");

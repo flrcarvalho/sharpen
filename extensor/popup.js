@@ -132,6 +132,9 @@ const CASA_HOSTS = {
   "GiroCerto":   ["girocerto.fun"],
   // Oddsturbo (s473): plataforma própria, API `…/apostas?aba=` no MESMO domínio da aba.
   "Oddsturbo":   ["oddsturbo.com"],
+  // Espelhos da Oddsturbo (s481, Solutiplay), vindos do ensino (pacotes #10 e #11).
+  "Craque VIP":  ["craque.vip"],
+  "Acerta Gol":  ["acertagol.vip"],
   // Chute da Sorte (s473, veio pelo ensino): plataforma própria, API `/api/my-slips` no MESMO domínio.
   "Chute da Sorte": ["br-chutedasorte.com"],
   // Superscore (s474, veio pelo ensino): ESPELHO da Chute da Sorte, mesma API `/api/my-slips`.
@@ -515,6 +518,9 @@ async function capturar() {
                 : casa === "GiroCerto" ? "gc_inject.js"
                 // Oddsturbo: plataforma própria (s473). `ot_`, das letras da marca.
                 : casa === "Oddsturbo" ? "ot_inject.js"
+                // Craque VIP e Acerta Gol (s481): espelhos da Oddsturbo, o MESMO inject.
+                : casa === "Craque VIP" ? "ot_inject.js"
+                : casa === "Acerta Gol" ? "ot_inject.js"
                 // Chute da Sorte: plataforma própria (s473). `cds_`, das iniciais da marca.
                 : casa === "Chute da Sorte" ? "cds_inject.js"
                 // Superscore: espelho da Chute da Sorte (s474), o mesmo inject.

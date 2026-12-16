@@ -1,0 +1,414 @@
+{
+ "pagina": 1,
+ "temMais": false,
+ "bilhetes": [
+  {
+   "id": "b21d9ade-6782-4699-91cb-b9304c7a17cd",
+   "code": "6ZURNGQF",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21192234",
+     "odd": 2.5,
+     "casa": "Besiktas",
+     "fora": "Olimpia Milano",
+     "jogo": "Besiktas x Olimpia Milano",
+     "liga": "Euroleague",
+     "grupo": null,
+     "opcao": "Olimpia Milano -3.5",
+     "inicio": "2026-12-16T17:00:00+00:00",
+     "paAlvo": null,
+     "placar": "77-84",
+     "status": "won",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/1266.png",
+       "camisa": {
+        "cor": "#111111",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/722.png",
+       "camisa": {
+        "cor": "#e84a43",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21192234_342_206412983721192234",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21233148",
+     "odd": 2,
+     "casa": "Chattanooga Mocs",
+     "fora": "South Carolina State",
+     "jogo": "Chattanooga Mocs x South Carolina State",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "South Carolina State +13.0",
+     "inicio": "2026-12-17T00:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/2359.png"
+      },
+      "fora": null
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21233148_342_67093112021233148",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21205715",
+     "odd": 2.5,
+     "casa": "Toronto Raptors",
+     "fora": "San Antonio Spurs",
+     "jogo": "Toronto Raptors x San Antonio Spurs",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Toronto Raptors -1.5",
+     "inicio": "2026-12-17T00:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/159.png",
+       "camisa": {
+        "cor": "#a6181d",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/158.png",
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#000000"
+       }
+      }
+     },
+     "mercado": "1º Quarto - Handicap de Pontos Alternativo",
+     "opcaoId": "21205715_64_57932939221205715",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T15:01:40.787Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "12.500",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "3750.00"
+  },
+  {
+   "id": "bbc645fb-fce8-4b58-8f6a-f6b49d9f4aab",
+   "code": "BGCP44JJ",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21243830",
+     "odd": 2.12,
+     "casa": "Saint Joseph's Hawks",
+     "fora": "Maryland-Eastern Shore",
+     "jogo": "Saint Joseph's Hawks x Maryland-Eastern Shore",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 131.5",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243830_28_148807668821243830",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21241970",
+     "odd": 1.9,
+     "casa": "Minnesota Golden Gophers",
+     "fora": "Texas Southern",
+     "jogo": "Minnesota Golden Gophers x Texas Southern",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 148.5",
+     "inicio": "2026-12-17T01:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": {
+       "src": "/api/escudos/basketball/teams/246.png"
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21241970_28_108716225921241970",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21193515",
+     "odd": 2.12,
+     "casa": "Bourg-En-Bresse",
+     "fora": "Neptunas Klaipeda",
+     "jogo": "Bourg-En-Bresse x Neptunas Klaipeda",
+     "liga": "Euro Cup",
+     "grupo": null,
+     "opcao": "Neptunas Klaipeda +10.5",
+     "inicio": "2026-12-16T18:30:00+00:00",
+     "paAlvo": null,
+     "placar": "91-84",
+     "status": "won",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#222226"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#222226"
+       }
+      }
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21193515_342_149115077321193515",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:58:08.086Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "8.539",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "2561.70"
+  },
+  {
+   "id": "e32cb5c0-ff4a-49eb-9ba8-5c3c94bfff2d",
+   "code": "ERBQ76AH",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21243839",
+     "odd": 2.55,
+     "casa": "Ball State",
+     "fora": "Ohio Bobcats",
+     "jogo": "Ball State x Ohio Bobcats",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Mais de 155.5",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243839_28_186609531921243839",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21233148",
+     "odd": 2.4,
+     "casa": "Chattanooga Mocs",
+     "fora": "South Carolina State",
+     "jogo": "Chattanooga Mocs x South Carolina State",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 142.5",
+     "inicio": "2026-12-17T00:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/2359.png"
+      },
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21233148_28_140155879921233148",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21243202",
+     "odd": 2.5,
+     "casa": "Northwestern Wildcats",
+     "fora": "Mercyhurst Lakers",
+     "jogo": "Northwestern Wildcats x Mercyhurst Lakers",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Mais de 136.5",
+     "inicio": "2026-12-17T01:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243202_28_178078820821243202",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:55:30.021Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "15.300",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "4590.00"
+  },
+  {
+   "id": "5bd4c109-8f13-495b-9ae9-e6bf7f34af95",
+   "code": "7QLEKE4U",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21243835",
+     "odd": 2.6,
+     "casa": "West Florida Argonauts",
+     "fora": "Alabama State Hornets",
+     "jogo": "West Florida Argonauts x Alabama State Hornets",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 135.5",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/3339.png"
+      },
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243835_28_98282697921243835",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21243053",
+     "odd": 1.86,
+     "casa": "Troy",
+     "fora": "Louisiana Tech",
+     "jogo": "Troy x Louisiana Tech",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 135.5",
+     "inicio": "2026-12-17T01:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243053_28_75185000921243053",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21243249",
+     "odd": 3.15,
+     "casa": "Rutgers Scarlet Knights",
+     "fora": "St. Peter's",
+     "jogo": "Rutgers Scarlet Knights x St. Peter's",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Mais de 142.5",
+     "inicio": "2026-12-16T23:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243249_28_44985048221243249",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:53:58.145Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "15.233",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "4569.90"
+  }
+ ]
+}

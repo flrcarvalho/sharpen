@@ -1,0 +1,395 @@
+{
+ "pagina": 1,
+ "temMais": false,
+ "bilhetes": [
+  {
+   "id": "a74eb181-19cf-4331-acb1-394409ecd42d",
+   "code": "37W6C3RX",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21192270",
+     "odd": 3.75,
+     "casa": "Castellon",
+     "fora": "Albacete Balompie",
+     "jogo": "Castellon x Albacete Balompie",
+     "liga": "Copa del Rey",
+     "grupo": null,
+     "opcao": "Mais de 1.5",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "3-1",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/5254.png",
+       "camisa": {
+        "cor": "#ef853e",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/722.png",
+       "camisa": {
+        "cor": "#cc7d7f",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Total de Gols - Albacete Balompie",
+     "opcaoId": "21192270_102_144899737021192270",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192296",
+     "odd": 5,
+     "casa": "Girona",
+     "fora": "Deportivo Alaves",
+     "jogo": "Girona x Deportivo Alaves",
+     "liga": "Copa del Rey",
+     "grupo": null,
+     "opcao": "Deportivo Alaves -1",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-3",
+     "status": "won",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/547.png",
+       "camisa": {
+        "cor": "#cd2534",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/542.png",
+       "camisa": {
+        "cor": "#0761af",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Handicap - Resultado",
+     "opcaoId": "21192296_13_89046234021192296",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "20693659",
+     "odd": 2.6,
+     "casa": "Liverpool",
+     "fora": "AFC Bournemouth",
+     "jogo": "Liverpool x AFC Bournemouth",
+     "liga": "EFL Cup",
+     "grupo": null,
+     "opcao": "Liverpool -1.0",
+     "inicio": "2026-12-16T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": "4-1",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/40.png",
+       "camisa": {
+        "cor": "#c8102e",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/35.png",
+       "camisa": {
+        "cor": "#da291c",
+        "cor2": "#111111",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "20693659_3_18200182320693659",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "lost",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T17:48:04.517Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": "2026-12-16T19:55:39.314Z",
+   "total_odds": "48.750",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": "0.00",
+   "potential_payout": "14625.00"
+  },
+  {
+   "id": "d59d58c2-163e-4410-b54e-abba02d5764f",
+   "code": "L3N45624",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21205751",
+     "odd": 2.16,
+     "casa": "Memphis Grizzlies",
+     "fora": "Miami Heat",
+     "jogo": "Memphis Grizzlies x Miami Heat",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Menos de 227.0",
+     "inicio": "2026-12-17T01:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/146.png",
+       "camisa": {
+        "cor": "#27325e",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/147.png",
+       "camisa": {
+        "cor": "#a93036",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21205751_28_51526586521205751",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192268",
+     "odd": 2.625,
+     "casa": "Arosa SC",
+     "fora": "Atletico Madrid",
+     "jogo": "Arosa SC x Atletico Madrid",
+     "liga": "Copa del Rey",
+     "grupo": null,
+     "opcao": "Sim",
+     "inicio": "2026-12-16T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-3",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/9605.png",
+       "camisa": {
+        "cor": "#d9061c",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/530.png",
+       "camisa": {
+        "cor": "#ce3524",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Ambos Marcam",
+     "opcaoId": "21192268_17_170003004921192268",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192411",
+     "odd": 2,
+     "casa": "Reus FC Reddis",
+     "fora": "Real Sociedad",
+     "jogo": "Reus FC Reddis x Real Sociedad",
+     "liga": "Copa del Rey",
+     "grupo": null,
+     "opcao": "Real Sociedad -0.5,-1.0",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "1-2",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/22136.png",
+       "camisa": {
+        "cor": "#db1a23",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/548.png",
+       "camisa": {
+        "cor": "#0067b1",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "1º Tempo - Handicap Asiático",
+     "opcaoId": "21192411_64_194329350721192411",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "lost",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T13:29:12.893Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": "2026-12-16T18:50:29.289Z",
+   "total_odds": "11.340",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": "0.00",
+   "potential_payout": "3402.00"
+  },
+  {
+   "id": "e39af4ed-b3ea-49c6-afde-5c4ff85641a9",
+   "code": "WW54FGRN",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21193440",
+     "odd": 2.5,
+     "casa": "Vianense",
+     "fora": "CD Mafra",
+     "jogo": "Vianense x CD Mafra",
+     "liga": "Taca de Portugal",
+     "grupo": null,
+     "opcao": "Mais de 1.5",
+     "inicio": "2026-12-16T14:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-1",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#0000ff",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#aafdaa"
+       }
+      }
+     },
+     "mercado": "Total de Gols - CD Mafra",
+     "opcaoId": "21193440_102_143298130621193440",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192414",
+     "odd": 2.675,
+     "casa": "Al Masry",
+     "fora": "Ghazl El Mahallah",
+     "jogo": "Al Masry x Ghazl El Mahallah",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "Menos de 1.5",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "2-2",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#fcfcfc",
+        "numero": "#222226"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#97d0ec",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Linha Asiática (Gols)",
+     "opcaoId": "21192414_835_139151355321192414",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192268",
+     "odd": 1.85,
+     "casa": "Arosa SC",
+     "fora": "Atletico Madrid",
+     "jogo": "Arosa SC x Atletico Madrid",
+     "liga": "Copa del Rey",
+     "grupo": null,
+     "opcao": "Arosa SC +3.0",
+     "inicio": "2026-12-16T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-3",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/9605.png",
+       "camisa": {
+        "cor": "#d9061c",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/530.png",
+       "camisa": {
+        "cor": "#ce3524",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "21192268_3_206690438921192268",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "lost",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T13:25:11.451Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": "2026-12-16T16:01:13.646Z",
+   "total_odds": "12.372",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": "0.00",
+   "potential_payout": "3711.60"
+  }
+ ]
+}

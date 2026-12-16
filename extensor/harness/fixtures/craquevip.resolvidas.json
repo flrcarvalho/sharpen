@@ -1,0 +1,344 @@
+{
+ "pagina": 1,
+ "temMais": false,
+ "bilhetes": [
+  {
+   "id": "b0fd0660-e015-469f-9c4e-002f86b0c87b",
+   "code": "35G6P544",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21193530",
+     "odd": 2.05,
+     "casa": "Turk Telekom Basketball",
+     "fora": "Umana Reyer Venezia",
+     "jogo": "Turk Telekom Basketball x Umana Reyer Venezia",
+     "liga": "Euro Cup",
+     "grupo": null,
+     "opcao": "Turk Telekom Basketball -4.5",
+     "inicio": "2026-12-16T16:30:00+00:00",
+     "paAlvo": null,
+     "placar": "97-100",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#0000cd",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#ffffff",
+        "numero": "#cec499"
+       }
+      }
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21193530_342_157733749721193530",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21243838",
+     "odd": 2.55,
+     "casa": "Georgia Southern Eagles",
+     "fora": "Coastal Carolina",
+     "jogo": "Georgia Southern Eagles x Coastal Carolina",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Mais de 157.5",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": {
+       "src": "/api/escudos/basketball/teams/212.png",
+       "camisa": {
+        "cor": "#026465",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21243838_28_58230990621243838",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21242300",
+     "odd": 1.86,
+     "casa": "Elon",
+     "fora": "Longwood",
+     "jogo": "Elon x Longwood",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Elon -2.0",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21242300_342_192813755021242300",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "lost",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T16:04:27.133Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": "2026-12-16T18:57:17.285Z",
+   "total_odds": "9.723",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": "0.00",
+   "potential_payout": "2916.90"
+  },
+  {
+   "id": "d52c87bf-73c4-49d6-af3a-840b14d85912",
+   "code": "3LQ28DSD",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21244123",
+     "odd": 2.55,
+     "casa": "Western Kentucky",
+     "fora": "Lipscomb",
+     "jogo": "Western Kentucky x Lipscomb",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 157.5",
+     "inicio": "2026-12-17T00:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21244123_28_193642682821244123",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21241589",
+     "odd": 2.6,
+     "casa": "Temple",
+     "fora": "Dartmouth",
+     "jogo": "Temple x Dartmouth",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Menos de 145.5",
+     "inicio": "2026-12-16T23:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/2140.png",
+       "camisa": {
+        "cor": "#a12236",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/1883.png",
+       "camisa": {
+        "cor": "#01693e",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21241589_28_104989673221241589",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21201978",
+     "odd": 2.4,
+     "casa": "BK Pardubice",
+     "fora": "Juventus",
+     "jogo": "BK Pardubice x Juventus",
+     "liga": "FIBA Champions League",
+     "grupo": null,
+     "opcao": "BK Pardubice -2.5",
+     "inicio": "2026-12-16T17:00:00+00:00",
+     "paAlvo": null,
+     "placar": "91-96",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/449.png",
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#222226"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/789.png",
+       "camisa": {
+        "cor": "#111111",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21201978_342_117692603321201978",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "lost",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:59:13.628Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": "2026-12-16T18:58:44.463Z",
+   "total_odds": "15.912",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": "0.00",
+   "potential_payout": "4773.60"
+  },
+  {
+   "id": "b96f23c1-6191-452c-8733-bc6488fd9887",
+   "code": "WU3RVVTQ",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21219266",
+     "odd": 1.9,
+     "casa": "Southern Indiana Screaming Eagles",
+     "fora": "Bellarmine Knights",
+     "jogo": "Southern Indiana Screaming Eagles x Bellarmine Knights",
+     "liga": "NCAA | Basketball | Men",
+     "grupo": null,
+     "opcao": "Southern Indiana Screaming Eagles +3.5",
+     "inicio": "2026-12-17T01:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Handicap de Pontos",
+     "opcaoId": "21219266_342_170604362621219266",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21193524",
+     "odd": 2.05,
+     "casa": "Buducnost Voli Podgorica",
+     "fora": "Tofas",
+     "jogo": "Buducnost Voli Podgorica x Tofas",
+     "liga": "Euro Cup",
+     "grupo": null,
+     "opcao": "Menos de 172.5",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "103-90",
+     "status": "lost",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#222226"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#222226"
+       }
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21193524_28_48877348921193524",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192233",
+     "odd": 2.1,
+     "casa": "Saski Baskonia",
+     "fora": "Barcelona",
+     "jogo": "Saski Baskonia x Barcelona",
+     "liga": "Euroleague",
+     "grupo": null,
+     "opcao": "Menos de 86.5",
+     "inicio": "2026-12-16T19:30:00+00:00",
+     "paAlvo": null,
+     "placar": "69-64",
+     "status": "won",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#222226"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/2329.png",
+       "camisa": {
+        "cor": "#a50044",
+        "cor2": "#004d98",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "1º Tempo - Total - Alternativas",
+     "opcaoId": "21192233_77_111022061521192233",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "lost",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:56:28.625Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": "2026-12-16T19:52:39.154Z",
+   "total_odds": "8.179",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": "0.00",
+   "potential_payout": "2453.70"
+  }
+ ]
+}

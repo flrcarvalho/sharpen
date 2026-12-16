@@ -84,6 +84,8 @@ const CASA_ICONS={
   'Velvetspin':'https://www.google.com/s2/favicons?sz=128&domain=velvetspin.io',   // s473, veio pelo ensino
   'Betbluff':'https://www.google.com/s2/favicons?sz=128&domain=betbluff10.io',   // s474, veio pelo ensino
   'Betaro Bet':'https://www.google.com/s2/favicons?sz=128&domain=betarobet.com',   // s480, veio pelo ensino
+  'Craque VIP':'https://www.google.com/s2/favicons?sz=128&domain=craque.vip',   // s481, ensino #10
+  'Acerta Gol':'https://www.google.com/s2/favicons?sz=128&domain=acertagol.vip',   // s481, ensino #11
   'Faz1bet':'https://www.google.com/s2/favicons?sz=128&domain=faz1.bet.br',
   'MyStake':'https://www.google.com/s2/favicons?sz=128&domain=mystake.bet',
   'Jack':'https://www.google.com/s2/favicons?sz=128&domain=jack.com',
@@ -225,6 +227,8 @@ const HOUSE_DOMAIN={
   'Velvetspin':'velvetspin.io',   // s473, domínio da gravação de ensino
   'Betbluff':'betbluff10.io',   // s474, domínio da gravação de ensino (espelho numerado)
   'Betaro Bet':'betarobet.com',   // s480, domínio da gravação de ensino (pacote #9)
+  'Craque VIP':'craque.vip',   // s481, domínio da gravação de ensino (pacote #10)
+  'Acerta Gol':'acertagol.vip',   // s481, domínio da gravação de ensino (pacote #11)
   'Faz1bet':'faz1.bet.br',   // grafia unificada no banco (s284); a s204 elegera 'Faz1Bet',
                              // mas imports posteriores viraram a maioria e a marca escreve minúsculo
   'MyStake':'mystake.bet',     // 4ª casa BetConstruct (s392)

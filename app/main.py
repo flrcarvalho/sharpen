@@ -331,6 +331,11 @@ _CASA_DISPLAY: dict[str, str] = {
     # casas_meta, 28 correcoes, 6 uso_tokens, uma grafia só), então vale a da base, não a da
     # marca (`OddsTurbo` deixaria a conta do Gabriel sem enxergar a captura, s249).
     "ODDSTURBO":      "Oddsturbo",
+    # Espelhos da Oddsturbo (s481, Solutiplay), vindos do ENSINO (pacotes #10 e #11, Gabriel).
+    # Grafia da BASE, não do domínio: `Craque VIP` (craque.vip) e `Acerta Gol` (acertagol.vip),
+    # 1 conta, 1 casas_meta e 7 bilhetes por print cada, uma grafia só (medido em 16/12/2026).
+    "CRAQUEVIP":      "Craque VIP",
+    "ACERTAGOL":      "Acerta Gol",
     # Plataforma própria (s473), a 2ª que veio pelo ENSINO (pacote #2, Gabriel). Grafia da BASE:
     # `Chute da Sorte` em `parceiros` e `casas_meta` (1 linha cada, 04/12/2026); nenhum bilhete.
     "CHUTEDASORTE":   "Chute da Sorte",
@@ -1463,6 +1468,10 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # Oddsturbo (s473) — plataforma própria. ID = `code` do bilhete, 8 caracteres [A-Z0-9]
     # (`JLV7SD36`), o mesmo dos 14 bilhetes que a base já tinha por print. O `id` (UUID) é interno.
     "ODDSTURBO",
+    # Craque VIP e Acerta Gol (s481) — espelhos da Oddsturbo. Mesmo `code` de 8 caracteres
+    # (`35G6P544`, `37W6C3RX`), o mesmo que os prints de 16/12/2026 já gravaram.
+    "CRAQUEVIP",
+    "ACERTAGOL",
     # Chute da Sorte (s473) — plataforma própria. ID = `code`, 8 caracteres [A-Z0-9] (`V5A8NSCQ`).
     # O `id` numérico (8 dígitos) é o cursor da lista, interno.
     "CHUTEDASORTE",
@@ -3567,6 +3576,8 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            "DEUSORTE": "0.8.6",
                            # BETAROBET 0.8.8 (s480): antes não há host no manifest nem ramo da casa.
                            "BETAROBET": "0.8.8",
+                           # CRAQUEVIP/ACERTAGOL 0.8.9 (s481): antes o manifest não injeta o ot_inject.
+                           "CRAQUEVIP": "0.8.9", "ACERTAGOL": "0.8.9",
                            # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
                            "DONBET": "0.8.7"}
 

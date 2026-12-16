@@ -1690,7 +1690,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 9 pacotes (3.24 a 3.31, e o #8 da Jack)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 11 pacotes (3.24 a 3.32, e o #8 da Jack)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1759,6 +1759,14 @@ entrou com o SALDO da conta (`data.real`, `data.total`), e o `WidgetAuth/SignIn`
 `encryptedPlayerId`/`encryptedExtId`. Nada disso foi para a fixture (só a resposta da lista). **A
 fazer:** `real`/`total`/`balance` e `encrypted*Id` no crivo do `recon_casa.js` + o auditor, com
 mutação, como na s477. O pacote se apaga sozinho em 14/01/2027.
+Pacotes #10 (Craque VIP, Gabriel, 7 respostas) e #11 (Acerta Gol, Gabriel, 20 respostas), os
+dois em 16/12: **espelhos da Oddsturbo** (Solutiplay, 3.32), achados pela rota `apostas?aba=` e
+pelas chaves idênticas, não pelo rodapé. Amostra de 7 múltiplas cada, abertas e perdidas, sem
+ganha. 1ª vez que o **caminho** da Solutiplay foi visto (`/api/conta/apostas`). O Gabriel subiu
+as duas casas também por PRINT no mesmo dia, e o print serviu de conferência do card: os 14
+`code` batem com a API, menos um erro de OCR (`7LSHWHKG` × `7LSWWHKG`). Nenhum dado pessoal
+achado pelo auditor nem na leitura do 1º item. IA guia **não chamada** (nenhuma linha
+`caminho='ensino'` depois de 13/12): US$ 0,00. Os pacotes se apagam sozinhos em 30 dias.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1929,6 +1937,24 @@ Registrada no SharpenUp 0.8.8 (s480): mesmo `vb_inject.js`/`formatTicketVB`/adap
 `5784598793`. **Falta:** (a) a 1ª captura do Gabriel (abertas, código do card, nome da seleção,
 `CASA_BETAROBET §14`); (b) `_casaConectavel('Betaro Bet')` em produção; (c) nota da 0.8.8 +
 aviso ao grupo (pede o "pode mandar"); (d) sair do `PRINT_LIBERADO`.
+
+### 3.32 Craque VIP (`craque.vip`) e Acerta Gol (`acertagol.vip`), ensinadas pelo Gabriel em 16/12/2026 (pacotes #10 e #11). **No SharpenUp 0.8.9, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nada pessoal. **Espelhos da Oddsturbo** (Solutiplay): mesma API
+`/api/conta/apostas?aba=`, as mesmas 19 chaves do bilhete e 18 da perna. Grafia da BASE
+`Craque VIP` e `Acerta Gol` (1 conta e 7 bilhetes por print cada, 16/12). Registradas no SharpenUp
+0.8.9 (s481): mesmo `ot_inject.js`/`formatTicketOT`/adaptador `ot` (14 de 14 crus aceitos),
+`CASAS_COM_FICHA` + `PRINT_LIBERADO`, versão mínima 0.8.9, harness `casos/craquevip.mjs` e
+`casos/acertagol.mjs` com as respostas REAIS, `CODIGO_EXEMPLO` `35G6P544`/`37W6C3RX`. **Inject:**
+a tela dos espelhos pede a aba aberta com `status=aberto&page=1` e o replay agora repete essa
+forma quando a vê (`abertoComStatus`); a Oddsturbo segue com `aba=aberto` (o `oddsturbo.mjs`
+ganhou a checagem; mutação 2/2, 1 inócua). **Achado:** perna sem escudo leva o `sportId` cru
+(`48242`) ao `esporte_casa` (`CASA_CRAQUEVIP §9`). **Falta:** (a) a 1ª captura do Gabriel (ganha,
+contagem, dedup com as 14 linhas do print, adoção da `7LSHWHKG`; `§14` de cada casa); (b)
+`_casaConectavel` das duas em produção; (c) nota da 0.8.9 + aviso ao grupo (pede o "pode
+mandar"); (d) sair do `PRINT_LIBERADO`. **Gate cego, anterior a esta sessão:** o
+`audit_sharpenup` não acha mais o mapa `diag` do `content.js` e dá "sem autodiagnóstico" para
+toda casa (Oddsturbo inclusive).
 
 ## 4. Dívida técnica medida
 

@@ -1,0 +1,515 @@
+{
+ "pagina": 1,
+ "temMais": false,
+ "bilhetes": [
+  {
+   "id": "a01263b8-12b3-4b62-a084-f6f22348abee",
+   "code": "6XP65WDQ",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21204114",
+     "odd": 2.16,
+     "casa": "Indiana Pacers",
+     "fora": "Golden State Warriors",
+     "jogo": "Indiana Pacers x Golden State Warriors",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Menos de 230.0",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/143.png",
+       "camisa": {
+        "cor": "#eeb532",
+        "numero": "#1e1e1e"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/141.png",
+       "camisa": {
+        "cor": "#1a408b",
+        "numero": "#d9a635"
+       }
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21204114_28_74764721521204114",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21204100",
+     "odd": 3.3,
+     "casa": "Orlando Magic",
+     "fora": "Cleveland Cavaliers",
+     "jogo": "Orlando Magic x Cleveland Cavaliers",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Orlando Magic -6.5",
+     "inicio": "2026-12-17T00:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/153.png",
+       "camisa": {
+        "cor": "#3661a3",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/137.png",
+       "camisa": {
+        "cor": "#b4955a",
+        "numero": "#72253d"
+       }
+      }
+     },
+     "mercado": "1º Tempo - Handicap",
+     "opcaoId": "21204100_53_14135264621204100",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21205740",
+     "odd": 3.3,
+     "casa": "Brooklyn Nets",
+     "fora": "Dallas Mavericks",
+     "jogo": "Brooklyn Nets x Dallas Mavericks",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Dallas Mavericks -6.5",
+     "inicio": "2026-12-17T00:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/134.png",
+       "camisa": {
+        "cor": "#ffffff",
+        "numero": "#000000"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/138.png",
+       "camisa": {
+        "cor": "#2568a7",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "1º Tempo - Handicap",
+     "opcaoId": "21205740_53_24801162621205740",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:48:05.986Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "23.522",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "7056.60"
+  },
+  {
+   "id": "b5f39561-7485-4d0c-91e8-fe7f74e5e001",
+   "code": "7LSWWHKG",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21192414",
+     "odd": 1.65,
+     "casa": "Al Masry",
+     "fora": "Ghazl El Mahallah",
+     "jogo": "Al Masry x Ghazl El Mahallah",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "Ghazl El Mahallah +1.0",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "2-2",
+     "status": "won",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#fcfcfc",
+        "numero": "#222226"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#97d0ec",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "21192414_3_75500165721192414",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "20693660",
+     "odd": 2,
+     "casa": "Crystal Palace",
+     "fora": "Sunderland",
+     "jogo": "Crystal Palace x Sunderland",
+     "liga": "EFL Cup",
+     "grupo": null,
+     "opcao": "Menos de 3.5",
+     "inicio": "2026-12-16T19:30:00+00:00",
+     "paAlvo": null,
+     "placar": "1-0",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/52.png",
+       "camisa": {
+        "cor": "#1b458f",
+        "cor2": "#c4122e",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/746.png",
+       "camisa": {
+        "cor": "#eb172b",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Mais/Menos Asiático - Cartões",
+     "opcaoId": "20693660_936_157921991720693660",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21192295",
+     "odd": 2.375,
+     "casa": "ENPPI",
+     "fora": "Talaea El Gaish",
+     "jogo": "ENPPI x Talaea El Gaish",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "Menos de 1.5",
+     "inicio": "2026-12-16T18:00:00+00:00",
+     "paAlvo": null,
+     "placar": "1-0",
+     "status": "won",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/1037.png",
+       "camisa": {
+        "cor": "#330099",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#ffffff",
+        "numero": "#020202"
+       }
+      }
+     },
+     "mercado": "Gols Mais/Menos",
+     "opcaoId": "21192295_2_203228414221192295",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:27:38.038Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "7.837",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "2351.10"
+  },
+  {
+   "id": "5634cef0-f7ee-4107-85ff-d57c899d4815",
+   "code": "ASGBMGEG",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21205748",
+     "odd": 2.5,
+     "casa": "Oklahoma City Thunder",
+     "fora": "Sacramento Kings",
+     "jogo": "Oklahoma City Thunder x Sacramento Kings",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Menos de 221.5",
+     "inicio": "2026-12-17T01:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/152.png",
+       "camisa": {
+        "cor": "#093f77",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/157.png",
+       "camisa": {
+        "cor": "#592880",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Total de Pontos",
+     "opcaoId": "21205748_28_113271946021205748",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21130367",
+     "odd": 2,
+     "casa": "Napoli",
+     "fora": "Fiorentina",
+     "jogo": "Napoli x Fiorentina",
+     "liga": "Coppa Italia",
+     "grupo": null,
+     "opcao": "Menos de 3.0",
+     "inicio": "2026-12-16T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-1",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/492.png",
+       "camisa": {
+        "cor": "#12a0d7",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/502.png",
+       "camisa": {
+        "cor": "#482e92",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Mais/Menos Asiático - Cartões",
+     "opcaoId": "21130367_936_30720633121130367",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21233286",
+     "odd": 1.975,
+     "casa": "FC Bayern München W",
+     "fora": "FC Barcelona W",
+     "jogo": "FC Bayern München W x FC Barcelona W",
+     "liga": "UEFA Champions League | Women",
+     "grupo": null,
+     "opcao": "FC Barcelona W -1.0",
+     "inicio": "2026-12-16T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": "4-1",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#ff0000",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#000000",
+        "numero": "#c8b437"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "21233286_3_101403167921233286",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T14:24:11.204Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "9.875",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "2962.50"
+  },
+  {
+   "id": "1ebb317c-363c-4c9f-862c-317baebd66e1",
+   "code": "KH6DN93S",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21233284",
+     "odd": 2.2,
+     "casa": "Oud-Heverlee Leuven W",
+     "fora": "Chelsea W",
+     "jogo": "Oud-Heverlee Leuven W x Chelsea W",
+     "liga": "UEFA Champions League | Women",
+     "grupo": null,
+     "opcao": "Chelsea W -3.5",
+     "inicio": "2026-12-16T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-4",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#ffffff",
+        "numero": "#000000"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#054191",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "21233284_3_132105819821233284",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "20693660",
+     "odd": 2.2,
+     "casa": "Crystal Palace",
+     "fora": "Sunderland",
+     "jogo": "Crystal Palace x Sunderland",
+     "liga": "EFL Cup",
+     "grupo": null,
+     "opcao": "Mais de 1.5",
+     "inicio": "2026-12-16T19:30:00+00:00",
+     "paAlvo": null,
+     "placar": "1-0",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/52.png",
+       "camisa": {
+        "cor": "#1b458f",
+        "cor2": "#c4122e",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/746.png",
+       "camisa": {
+        "cor": "#eb172b",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Total de Gols - Crystal Palace",
+     "opcaoId": "20693660_101_212769696920693660",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21205742",
+     "odd": 2,
+     "casa": "Minnesota Timberwolves",
+     "fora": "L.A. Lakers",
+     "jogo": "Minnesota Timberwolves x L.A. Lakers",
+     "liga": "NBA",
+     "grupo": null,
+     "opcao": "Mais de 55.5",
+     "inicio": "2026-12-17T02:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/basketball/teams/149.png",
+       "camisa": {
+        "cor": "#063466",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/basketball/teams/145.png",
+       "camisa": {
+        "cor": "#e6a92a",
+        "numero": "#1e1e1e"
+       }
+      }
+     },
+     "mercado": "Mais/Menos 3º Período",
+     "opcaoId": "21205742_46_108318291321205742",
+     "sportId": 48242,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-16T13:26:35.972Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "9.680",
+   "stake_bonus": "0.00",
+   "total_stake": "300.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "2904.00"
+  }
+ ]
+}
