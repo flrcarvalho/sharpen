@@ -765,6 +765,37 @@ def test_linha_asiatica():
     assert D.aprender(p, "Under 1.75 Gols [GC Mascara v NA Hussein Dey]") == "{ou} Gols"
 
 
+# s465 (4.0zr, 16/12/2026): a Oddsturbo manda a linha partida com VÍRGULA (`Mais de 2.5,3.0`), e o
+# `_num` fazia `Over 2.5.3.0 Gols` (12 linhas de dezembro regravadas assim pela semente). Pela
+# `MASTER_DESCRICAO §10.1.1` vira o quarto de linha. Mutações provadas:
+#   L1. sem a regra da vírgula                              → linha_partida_com_virgula
+#   L2. sem a trava da meia linha (`1.5,2.5` vira média)    → virgula_que_nao_e_linha_partida
+#   L3. sem a trava de 3 números (lista partida ao meio)    → virgula_que_nao_e_linha_partida
+#   L4. o sinal negativo se perde                           → linha_partida_com_virgula
+#   L5. sem exigir ponto nos dois lados: INÓCUA. Decimal com vírgula sozinho (`2,5`, `1,5`)
+#       não tem meia linha de distância entre as metades, e a trava L2 já o barra.
+def test_linha_partida_com_virgula():
+    p = _p("Futebol", "Leicester City - Sheffield Wednesday", "Linha Asiática (Gols)",
+           "Mais de 2.5,3.0")
+    d = D.decompor(p)
+    assert d["ou"] == "Over 2.75" and d["fieis"] == ["2.75"]
+    t = {("descricao", "futebol | linha asiática (gols)"): "{ou} Gols"}
+    assert D.montar({"pernas": [p]}, t)[0] == "Over 2.75 Gols [Leicester City v Sheffield Wednesday]"
+    assert D._asiatica("Menos de 0.5,1.0") == "Menos de 0.75"
+    assert D._asiatica("Mais de 2.5, 3.0") == "Mais de 2.75"
+    assert D._asiatica("-0.5,-1.0") == "-0.75"
+    assert D._asiatica("0.0,-0.5") == "-0.25"
+    assert D._asiatica("+0.0,+0.5") == "+0.25"
+
+
+def test_virgula_que_nao_e_linha_partida():
+    assert D._asiatica("Mais de 2,5") == "Mais de 2,5"            # decimal com vírgula
+    assert D._asiatica("1.5,2.5") == "1.5,2.5"                    # uma linha inteira de distância
+    assert D._asiatica("+0.5,-0.5") == "+0.5,-0.5"                # lados opostos
+    assert D._asiatica("1.5, 2.0, 2.5") == "1.5, 2.0, 2.5"        # lista, não par
+    assert D._asiatica("1.5,2.0,2.5") == "1.5,2.0,2.5"
+
+
 def test_nome_invertido_sem_virgula():
     assert "Vsevolod Kheresko" in D._variantes("Kheresko Vsevolod")
     assert D._achar("Vsevolod Kheresko - 1º Set", "Kheresko Vsevolod") == (0, len("Kheresko Vsevolod"))

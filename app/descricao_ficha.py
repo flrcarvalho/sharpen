@@ -116,6 +116,10 @@ _ORD_NUM = {"primeir": "1", "first": "1", "segund": "2", "second": "2", "terceir
             "third": "3", "quart": "4", "fourth": "4", "quint": "5", "fifth": "5"}
 # D42 (s438): linha asiática `1.5/2` é a média (1.75), como a IA escreve
 _ASIATICA = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)(?![\d.])")
+# s465 (4.0zr): a Oddsturbo manda a linha partida com VÍRGULA (`Mais de 2.5,3.0`). Os dois
+# lados com ponto decimal e a meia linha de distância separam isso do decimal com vírgula
+# (`2,5`); sem esta regra o `_num` fazia `2.5.3.0`. `MASTER_DESCRICAO §10.1.1`: quarto de linha.
+_ASIATICA_VIRG = re.compile(r"(?<![\d.,])(?<!,\s)([+-]?\d+\.\d+),\s?([+-]?\d+\.\d+)(?![\d.,])(?!,\s?\d)")
 # D42 (E3, s438): seleção que é só Sim/Não não ensina descrição que seja só ela (`Sim [jogo]`)
 _SIM_NAO = frozenset({"sim", "não", "nao", "yes", "no"})
 # s415: `Individual Total 1 (0.5)` (Megapari) também diz QUAL time
@@ -354,7 +358,15 @@ def _asiatica(s: str) -> str:
     def media(m):
         v = (float(m.group(1)) + float(m.group(2))) / 2
         return f"{v:.2f}".rstrip("0").rstrip(".")
-    return _ASIATICA.sub(media, s or "")
+
+    def media_virg(m):
+        a, b = float(m.group(1)), float(m.group(2))
+        if abs(abs(a) - abs(b)) != 0.5 or a * b < 0:
+            return m.group(0)                          # não é linha partida: fica como veio
+        v = f"{abs(a + b) / 2:.2f}".rstrip("0").rstrip(".")
+        sinal = "-" if a < 0 or b < 0 else ("+" if m.group(1)[0] == "+" else "")
+        return sinal + v
+    return _ASIATICA_VIRG.sub(media_virg, _ASIATICA.sub(media, s or ""))
 
 
 def _so_sim_nao(d: dict, valor: str) -> bool:
