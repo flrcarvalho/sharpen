@@ -86,7 +86,6 @@ confirmar que nenhum dos outros 9 projetos da Railway usa este Postgres** (a lei
 variáveis deles foi barrada pela verificação de permissões). Depois do merge, remover o
 worktree `Planilhador-s479`.
 
-
 ### Bloqueado por ação humana (não é bilhete)
 
 - **PTAX: semear a `cotacao_ptax` de forma automatica (s458, 18/11/2026).** O firewall do BCB

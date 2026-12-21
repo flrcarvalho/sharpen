@@ -1459,12 +1459,6 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # GiroCerto (s455) — plataforma própria. ID = `code` do bilhete, 10 caracteres [A-Z0-9]
     # (`ZHUUMZ423Z`), o mesmo do rodapé do card e do print. O `id` (UUID) é interno.
     "GIROCERTO",
-    # EpicBet (s462) — plataforma própria. ID = `sequence` do ticket, o "ID" do card (1, 2, 3…
-    # por conta), o mesmo código que a base já tinha por print. O `bet.id` (8 dígitos) é interno.
-    "EPICBET",
-    # Vem com Sorte (s467) — plataforma própria. ID = `id` da aposta, numérico de 7 dígitos
-    # (`3602620`). As pernas têm `id` próprio de outra série (10 dígitos), que não é código.
-    "VEMCOMSORTE",
     # Oddsturbo (s473) — plataforma própria. ID = `code` do bilhete, 8 caracteres [A-Z0-9]
     # (`JLV7SD36`), o mesmo dos 14 bilhetes que a base já tinha por print. O `id` (UUID) é interno.
     "ODDSTURBO",
@@ -1484,6 +1478,12 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # DeuSorte (s475) — plataforma própria. ID = `reference` (`sb_4gjayra47j3wgp80mr8c`), o "ID da
     # aposta" que o card estampa (lido no JS público da casa). O `id` (768) é interno.
     "DEUSORTE",
+    # EpicBet (s462) — plataforma própria. ID = `sequence` do ticket, o "ID" do card (1, 2, 3…
+    # por conta), o mesmo código que a base já tinha por print. O `bet.id` (8 dígitos) é interno.
+    "EPICBET",
+    # Vem com Sorte (s467) — plataforma própria. ID = `id` da aposta, numérico de 7 dígitos
+    # (`3602620`). As pernas têm `id` próprio de outra série (10 dígitos), que não é código.
+    "VEMCOMSORTE",
     "BETPIX365",
     # Estrela Bet (s303) — 5ª casa Altenar. Mesmo espaço de IDs do motor: numérico de 10
     # dígitos, o mesmo número que o rodapé do card estampa como `ID:`.
@@ -3559,6 +3559,7 @@ def _versao_tupla(v: str) -> tuple:
 #   · THUNDERPICK 0.7.86 — antes o inject usa a rota de liquidadas que a casa desligou (404);
 #   · EPICBET 0.7.91 — antes não há ramo da casa e o robô genérico manda o texto da página;
 #   · VEMCOMSORTE 0.7.93 — idem: antes não há inject nem ramo da casa.
+#   · ODDSTURBO 0.8.0 — idem (s473).
 # `EXT_VERSAO_MINIMA` (env) vale para todas as casas, para o dia em que o contrato geral mudar.
 _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPICBET": "0.7.91", "VEMCOMSORTE": "0.7.93",
                            "ODDSTURBO": "0.8.0",
@@ -3584,7 +3585,6 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
 
 def _versao_minima(casa_key: str) -> str:
     por_casa = _VERSAO_MINIMA_POR_CASA.get((casa_key or "").upper(), "")
-#   · ODDSTURBO 0.8.0 — idem (s473).
     geral = os.environ.get("EXT_VERSAO_MINIMA", "").strip()
     return max([v for v in (por_casa, geral) if v], key=_versao_tupla, default="")
 
