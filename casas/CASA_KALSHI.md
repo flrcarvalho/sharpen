@@ -69,6 +69,13 @@ carregada.
 - Paginação por **`cursor`** até vir vazio, em todos os endpoints de lista.
 - **O histórico mora em dois lugares.** O live tem só o recente; o resto vai para
   `/historical/*`. Coletor que lê só o live perde o passado **sem erro nenhum**.
+- **O MERCADO também sai do live (s482).** Em 18/12/2026 o `GET /markets/KXNHLGOAL-26DEC…`
+  do tester JH deu **404** e a sincronização inteira parou desde 05/12. Hoje o coletor
+  (`kalshi._mercado`) tenta `/historical/markets/{ticker}` no 404 do live. **Não medido:**
+  o formato desse endpoint (assumido `{"market": {...}}`, como o live) e se a causa foi
+  mesmo arquivamento. Mercado, evento ou série com 404 tira **só aquela ordem** do lote,
+  nomeada no aviso; 5xx e timeout continuam derrubando o sync (lote parcial ali seria
+  silêncio). O primeiro aviso `fora do lote` que aparecer é a medição que falta.
 
 ### 2.4 Ordem do output
 

@@ -53,6 +53,11 @@ class KalshiChaveInvalida(KalshiErro):
     """A chave não carrega, não autentica ou não é só de leitura."""
 
 
+class KalshiNaoEncontrado(KalshiErro):
+    """A Kalshi respondeu 404: o recurso não está onde o coletor procurou. Num mercado,
+    tira só a ordem dele do lote (s482); nunca derruba a sincronização inteira."""
+
+
 # ── Chave e assinatura ──────────────────────────────────────────────────────
 
 def carregar_chave(pem: str):
@@ -128,6 +133,8 @@ async def _get(client: httpx.AsyncClient, cred: Credencial, rota: str, params: d
                                           "chave privada, ou crie uma chave nova.")
             if r.status_code == 200:
                 return r.json()
+            if r.status_code == 404:
+                raise KalshiNaoEncontrado(f"A Kalshi respondeu 404 em /{rota}.")
             if r.status_code not in (429, 500, 502, 503, 504):
                 raise KalshiErro(f"A Kalshi respondeu {r.status_code} em /{rota}.")
             ultimo = KalshiErro(f"A Kalshi respondeu {r.status_code} em /{rota}.")
@@ -177,8 +184,25 @@ _CACHE_SERIE: dict[str, dict] = {}
 
 
 async def _mercado(client, cred, ticker: str) -> dict:
+    """O mercado pelo live e, se o live der 404, pelo arquivo (`/historical/markets`).
+
+    O passado sai do live como os fills (`CASA_KALSHI §2.3`): o 404 da s482 (JH, 18/12,
+    perna de gol da NHL) derrubava a sincronização inteira. O formato do arquivo NÃO foi
+    medido: sem o `market` esperado, levanta `KalshiNaoEncontrado` (a ordem sai do lote,
+    nomeada no aviso) em vez de descrever a aposta com um dicionário vazio."""
     if ticker not in _CACHE_MERCADO:
-        _CACHE_MERCADO[ticker] = (await _get(client, cred, f"markets/{ticker}")).get("market") or {}
+        try:
+            m = (await _get(client, cred, f"markets/{ticker}")).get("market") or {}
+        except KalshiNaoEncontrado:
+            try:
+                m = (await _get(client, cred, f"historical/markets/{ticker}")).get("market")
+            except KalshiNaoEncontrado:
+                raise KalshiNaoEncontrado("a Kalshi não encontrou o mercado "
+                                          f"{ticker} (nem no histórico arquivado)") from None
+            if not isinstance(m, dict) or not m:
+                raise KalshiNaoEncontrado(f"o mercado {ticker} veio do histórico arquivado "
+                                          "num formato ainda não medido")
+        _CACHE_MERCADO[ticker] = m
     return _CACHE_MERCADO[ticker]
 
 
@@ -429,7 +453,14 @@ async def coletar(cred: Credencial, parceiro: str) -> dict:
             except KalshiErro as exc:
                 alertas.append(f"Mercado {o['ticker']} fora do lote: {exc}.")
                 continue
-            d = await _descrever(client, cred, o["ticker"], o["lado"])
+            try:
+                d = await _descrever(client, cred, o["ticker"], o["lado"])
+            except KalshiNaoEncontrado as exc:
+                # Um mercado que a Kalshi não serve tira só ESTA ordem do lote. Com a
+                # Kalshi fora do ar (5xx, timeout) o erro continua subindo: o lote
+                # parcial ali seria silêncio, não aviso.
+                alertas.append(f"Mercado {o['ticker']} fora do lote: {exc}.")
+                continue
             for t in d["tags"]:
                 if t not in ESPORTE_POR_TAG:
                     nao_mapeado["tags"].add(t)
