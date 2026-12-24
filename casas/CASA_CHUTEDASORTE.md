@@ -74,19 +74,29 @@ O `result` da aposta, conferido pelo **dinheiro** (`payout`):
 |---|---|---|
 | `open` | `payout` null | aberta |
 | `won` | `payout` = stake × `priceFinal` no centavo | `W` |
+| `won` com perna `half_won`, simples | `payout` = stake × odd efetiva | `HW`, com a odd do bilhete |
+| `won` com perna `half_won`, múltipla | `payout` = stake × odd efetiva (+ turbo) | `W`, odd = `payout` ÷ stake |
 | `lost` | `payout` = 0 | `L` |
 | qualquer | `payout` = stake | `V` (rede do dinheiro) |
 | outro / não fecha | — | a conferir (o texto leva à IA) |
 
-`status` da aposta: só `validated` medido. A perna tem `result` próprio (`won`/`lost`, null na
-aberta).
+`status` da aposta: só `validated` medido. A perna tem `result` próprio (`won`/`lost`/
+`half_won`, null na aberta).
+
+> **Meia vitória (s483, `GX6RHZ29`, card do Gabriel):** o `result` do bilhete continua `won` e o
+> `priceFinal` continua o CHEIO (5,26); só o `payout` conta a meia. A odd efetiva é o produto com
+> a perna meia valendo (1 + odd) ÷ 2, em 2 casas, metade para cima: 2,20 × 1,695 → 3,73. Na
+> simples `J7BP8ZE6`, 1,575 → 1,58 (225 × 1,58 = 355,50).
 
 ---
 
 ## 6. Boost / promoção
 
-`turbo`, `groups[].boost`/`boostPercent` existem e vieram nulos. **Sem amostra**: sobe "a
-conferir" e o adaptador recusa.
+**TurboOdds (s483):** só na múltipla, `turbo` = `{percent: 5, bonus}`, percentual sobre o LUCRO.
+Na aberta o `bonus` é previsão; na ganha é o creditado (`GX6RHZ29`: 475 × 3,73 + 64,84 =
+1.836,59); na perdida é 0. A Ficha só aceita a ganha se a conta fechar no centavo.
+
+`groups[].boost`/`boostPercent` vieram nulos. **Sem amostra**: o adaptador recusa.
 
 ---
 
@@ -135,7 +145,7 @@ stake × odd no centavo.
 
 1. **Captura não validada** — veio pelo ensino; a 1ª captura do Gabriel é a prova (§14).
 2. **Código assumido** — `code` e não o `id`; conferir no card (§3).
-3. **Só simples medida** — múltipla, cashout, turbo, freebet e boost vão a conferir.
+3. **Sem amostra** — cashout, freebet, boost e perna anulada em múltipla vão a conferir.
 4. **Domínio com `br-`** — `br-chutedasorte.com`; outro domínio exige registro novo.
 
 ---

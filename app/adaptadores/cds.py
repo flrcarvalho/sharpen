@@ -23,21 +23,30 @@ esperado dos testes sai do dinheiro do JSON.
     de 1 perna, todas perdidas): `kind` `multipla`, um grupo por jogo (`kind` `single`, 1 perna),
     cada grupo vira uma perna com a odd dele (`priceFinal`). A odd do bilhete é o `priceFinal`
     do bilhete (o produto arredondado pela casa). Perdida precisa de ao menos uma perna perdida.
-    O `turbo` da múltipla (5% sobre o lucro, `payoutPotential` = stake + lucro × 1,05) só passa
-    com `bonus` 0: ele não mexe no dinheiro de perdida nem de aberta. Ganha com turbo paga acima
-    de stake × odd e cai na recusa do dinheiro, que é onde deve cair até haver amostra.
+    O `turbo` da múltipla é um percentual sobre o LUCRO (`payoutPotential` = stake + lucro ×
+    1,05). Na ABERTA o `bonus` já vem preenchido e é PREVISÃO (`SDD5PZ49`: 134,33): não entra em
+    conta nenhuma. Na perdida é 0. Na GANHA (s483, `GX6RHZ29`) é o que a casa creditou, e só
+    passa se for mesmo o percentual do lucro E se stake × odd efetiva + bônus der o `payout`.
+  • PERNA MEIO GANHA (`half_won`, s483): o `result` do bilhete continua `won` e o `priceFinal`
+    continua o CHEIO; só o `payout` conta a meia. A odd efetiva é o produto com a perna meia
+    valendo (1 + odd) ÷ 2, arredondado a 2 casas, metade para cima (medido nos dois:
+    `GX6RHZ29` 2,20 × 1,695 = 3,729 → 3,73, 475 × 3,73 + 64,84 = 1.836,59; `J7BP8ZE6`, simples,
+    1,575 → 1,58, 225 × 1,58 = 355,50). Na múltipla é `ganha`, e o `ficha._odd` grava retorno ÷
+    stake; na simples é `meio_ganha` (HW). `half_lost` vale 1/2 pela mesma conta, SEM
+    amostra: só entra na múltipla e só se o dinheiro fechar.
   • Sem amostra, RECUSA: `kind` fora de `simples`/`multipla`, simples com mais de um grupo,
     grupo com mais de uma perna ou `kind` fora de `single`, múltipla de um grupo só, `turbo` na
-    simples ou com bônus, `freeBet`, `bonusStake`, `cashoutValue`, `closedReason`, boost,
+    simples ou com bônus que a conta não prova, `freeBet`, `bonusStake`, `cashoutValue`, `closedReason`, boost,
     pagamento antecipado, `status` fora de `validated`, `result` desconhecido.
 """
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from . import Recusa, numero
 
-_PERNA = {"open": "aberta", "won": "ganha", "lost": "perdida"}
+_PERNA = {"open": "aberta", "won": "ganha", "lost": "perdida", "half_won": "meio_ganha",
+          "half_lost": "meio_perdida"}
 _CENTAVO = Decimal("0.01")
 
 
@@ -56,10 +65,48 @@ def _d(v) -> Decimal | None:
     return Decimal(n) if n is not None else None
 
 
+def _resultado_perna(g: dict, perna: dict):
+    return perna.get("result") if perna.get("result") is not None else g.get("result")
+
+
+def _centavos(v: Decimal) -> Decimal:
+    return v.quantize(_CENTAVO, rounding=ROUND_HALF_UP)
+
+
+def _odd_paga(t: dict) -> tuple[Decimal | None, bool]:
+    """(odd que a casa pagou, tem perna meia). Sem perna meia é o `priceFinal`; com ela, o
+    produto das pernas com a meia valendo a metade, em 2 casas. None = não há como provar."""
+    fatores, meia = [], False
+    for g in (t.get("groups") or []):
+        for p in ((g or {}).get("legs") or []):
+            r, odd = _resultado_perna(g, p), _d(p.get("priceFinal"))
+            if odd is None or odd <= 1 or r not in ("won", "half_won", "half_lost"):
+                return None, meia          # ganha com perna perdida, anulada ou sem resultado
+            meia = meia or r != "won"
+            fatores.append({"won": odd, "half_won": (1 + odd) / 2, "half_lost": Decimal("0.5")}[r])
+    if not meia:
+        return _d(t.get("priceFinal")), False
+    prod = Decimal(1)
+    for x in fatores:
+        prod *= x
+    return _centavos(prod), True
+
+
+def _bonus_turbo(t: dict, stake: Decimal, odd: Decimal) -> Decimal:
+    """O que o turbo creditou na ganha. Só vale se for o percentual do lucro que a casa diz."""
+    tb = t.get("turbo")
+    if not isinstance(tb, dict) or tb.get("bonus") in (None, 0):
+        return Decimal(0)
+    bonus, pct = _d(tb.get("bonus")), _d(tb.get("percent"))
+    if bonus is None or pct is None or abs(bonus - stake * (odd - 1) * pct / 100) > _CENTAVO:
+        raise Recusa(f"turbo {tb!r} não é o percentual do lucro (a conferir)")
+    return bonus
+
+
 def _status(t: dict) -> str:
     st = t.get("result")
     cru = f"result {st!r}"
-    stake, ret, odd = _d(t.get("stake")), _d(t.get("payout")), _d(t.get("priceFinal"))
+    stake, ret = _d(t.get("stake")), _d(t.get("payout"))
     if stake is None or stake <= 0:
         raise Recusa(f"{cru}: sem stake")
     if st == "open":
@@ -74,15 +121,19 @@ def _status(t: dict) -> str:
         return "anulada"
     if st == "lost" and ret == 0:
         return "perdida"
-    if st == "won" and odd is not None and odd > 1 and abs(ret - stake * odd) <= _CENTAVO:
-        return "ganha"
+    odd, meia = _odd_paga(t)
+    if st == "won" and odd is not None and odd > 1 \
+            and abs(ret - stake * odd - _bonus_turbo(t, stake, odd)) <= _CENTAVO:
+        return "meio_ganha" if meia and t.get("kind") == "simples" else "ganha"
     raise Recusa(f"{cru}: payout {ret} sobre stake {stake} @ {odd} não fecha (a conferir)")
 
 
-def _turbo_sem_efeito(t: dict) -> bool:
-    """Múltipla: o turbo só passa sem bônus creditado (ele não mexe no dinheiro conferido)."""
+def _turbo_passa(t: dict) -> bool:
+    """Múltipla: na aberta o bônus é previsão; na ganha quem o prova é o `_bonus_turbo`; em
+    qualquer outra, só sem bônus creditado."""
     tb = t.get("turbo")
-    return isinstance(tb, dict) and tb.get("bonus") in (None, 0)
+    return isinstance(tb, dict) and (t.get("result") in ("open", "won")
+                                     or tb.get("bonus") in (None, 0))
 
 
 def _perna(g: dict, status: str) -> dict:
@@ -96,7 +147,7 @@ def _perna(g: dict, status: str) -> dict:
     perna = pernas[0]
     if perna.get("earlyPayout") is not None:
         raise Recusa("pagamento antecipado sem amostra")
-    rp = perna.get("result") if perna.get("result") is not None else g.get("result")
+    rp = _resultado_perna(g, perna)
     if rp is None and status != "aberta":
         raise Recusa("perna sem result numa aposta liquidada")
     status_perna = "aberta" if rp is None else _PERNA.get(rp)
@@ -122,7 +173,7 @@ def adaptar(t: dict, casa_key: str) -> dict:
     if t.get("status") != "validated":
         raise Recusa(f"status {t.get('status')!r} sem amostra (só `validated` medido)")
     for campo in ("turbo", "freeBet", "bonusStake", "cashoutValue", "closedReason"):
-        if campo == "turbo" and kind == "multipla" and _turbo_sem_efeito(t):
+        if campo == "turbo" and kind == "multipla" and _turbo_passa(t):
             continue
         if t.get(campo) not in (None, 0, False, ""):
             raise Recusa(f"{campo} {t.get(campo)!r} sem amostra")

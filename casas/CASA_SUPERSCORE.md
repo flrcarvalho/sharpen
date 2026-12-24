@@ -75,7 +75,8 @@ O mesmo de-para da `CASA_CHUTEDASORTE §5` (`result` conferido pelo `payout`). M
 
 ## 6. Boost / promoção
 
-`turbo`, `boost` e `boostPercent` existem e vieram nulos. **Sem amostra**: "a conferir".
+`turbo` nas múltiplas (5%): mesma leitura da `CASA_CHUTEDASORTE §6` (s483). `boost` e
+`boostPercent` vieram nulos. **Sem amostra**: "a conferir".
 
 ---
 

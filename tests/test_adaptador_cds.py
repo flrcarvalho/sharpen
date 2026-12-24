@@ -129,7 +129,7 @@ def test_dinheiro_que_nao_fecha_recusa(campos):
     ({"closedReason": "cashout"}, None, None, "closedReason"),
     (None, {"boost": {"pct": 5}}, None, "boost"),
     (None, None, {"earlyPayout": {"at": 2}}, "antecipado"),
-    (None, None, {"result": "half_won"}, "não mapeado"),
+    (None, None, {"result": "half_won"}, "não fecha"),
     ({"code": ""}, None, None, "sem code"),
     ({"stake": 0}, None, None, "sem stake"),
 ])

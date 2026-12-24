@@ -1806,6 +1806,13 @@ respostas reais (7 mutações, 6 detectadas, a 7ª inócua), versão mínima 0.8
 `code` (assumido, como a Oddsturbo); (b) `_casaConectavel('Chute da Sorte')` em produção; (c) sair
 do `PRINT_LIBERADO` e entrar nas 3 listas da Ficha (`CASA_CHUTEDASORTE §14`).
 
+**Aberto da s483 (24/12/2026), para a próxima versão da extensão:** o `_resultadoCDS`
+(`extensor/content.js`) devolve "sem amostra (a conferir)" ANTES de imprimir o `payout`. Quando a
+Ficha recusa ou falta termo, a IA e o gate de odd/resultado ficam sem o valor pago, e foi assim que
+a `GX6RHZ29` entrou W @ 5,26. Imprimir o retorno nesse ramo dá ao `_veredito_do_retorno` o número
+que falta. O caso medido já é da Ficha; isto é a rede para formato ainda não visto. Junto: `result`
+`void` tem 3 amostras (simples, `payout` = stake) e o adaptador ainda o recusa.
+
 ### 3.26 Superscore (`superscore.pro`), ensinada pelo Gabriel em 09/12/2026 (pacote #3). **No SharpenUp 0.8.3, falta a 1ª captura real**
 
 Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou (o `/api/conta` veio com nome, CPF,

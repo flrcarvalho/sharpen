@@ -1,0 +1,338 @@
+{
+ "origem": "captura_crua, casa CHUTEDASORTE, dono Gabriel, último cru de cada código (lido em 24/12/2026, s483)",
+ "crus": [
+  {
+   "id": 30353472,
+   "code": "GX6RHZ29",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 475,
+   "turbo": {
+    "from": null,
+    "bonus": 64.84,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Lokomotiv Plovdiv",
+     "home": "Neftchi BC",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|handicap|home|-12",
+       "label": "Neftchi BC -12",
+       "market": "Handicap de pontos",
+       "result": "won",
+       "pricePre": 2.2,
+       "priceFinal": 2.2,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "basketball",
+     "crests": {
+      "away": "https://statistics.bcapps.org/images/e/b/389/778075.png",
+      "home": "https://statistics.bcapps.org/images/e/b/396/792933.png"
+     },
+     "liveAt": null,
+     "result": "won",
+     "matchId": 101901,
+     "pricePre": 2.2,
+     "startsAt": "2026-12-23T16:30:00.000Z",
+     "priceSeen": 2.2,
+     "priceFinal": 2.2,
+     "boostPercent": null
+    },
+    {
+     "away": "FK Vora",
+     "home": "KF Vllaznia Shkoder",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "n|Total de gols Asiático|Menos de|2.25",
+       "label": "Menos de 2.25",
+       "market": "Total de gols Asiático",
+       "result": "half_won",
+       "pricePre": 2.39,
+       "priceFinal": 2.39,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "crests": {
+      "away": "https://b8vkr25zex.com/team-icons/10-50036322.webp",
+      "home": "https://b8vkr25zex.com/team-icons/10-4621.webp"
+     },
+     "liveAt": null,
+     "result": "half_won",
+     "matchId": 101558,
+     "pricePre": 2.39,
+     "startsAt": "2026-12-23T17:30:00.000Z",
+     "priceSeen": 2.39,
+     "priceFinal": 2.39,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 1836.59,
+   "result": "won",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 5.26,
+   "createdAt": "2026-12-23T16:23:09.454Z",
+   "expiresAt": "2026-12-23T16:30:00.000Z",
+   "settledAt": "2026-12-23T19:26:39.698Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 5.26,
+   "validatedAt": "2026-12-23T16:23:09.506Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 2599.68
+  },
+  {
+   "id": 30470071,
+   "code": "SDD5PZ49",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 995,
+   "turbo": {
+    "from": null,
+    "bonus": 134.33,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Kocaelispor",
+     "home": "Ankara Keciorengucu",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|1x2|away|",
+       "label": "Kocaelispor",
+       "market": "Resultado Final",
+       "result": null,
+       "pricePre": 2.08,
+       "priceFinal": 2.08,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "crests": {
+      "away": "https://b8vkr25zex.com/team-icons/10-1127.webp",
+      "home": "https://b8vkr25zex.com/icons/0fa41b17c05f902a20da21f87e923b6807ba4735.webp"
+     },
+     "liveAt": null,
+     "result": null,
+     "matchId": 102151,
+     "pricePre": 2.08,
+     "startsAt": "2026-12-24T12:00:00.000Z",
+     "priceSeen": 2.08,
+     "priceFinal": 2.08,
+     "boostPercent": null
+    },
+    {
+     "away": "Atlanta Hawks",
+     "home": "Detroit Pistons",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "n|1° Quarto - Total de pontos|Mais de|54.5",
+       "label": "Mais de 54.5",
+       "market": "1° Quarto - Total de pontos",
+       "result": "won",
+       "pricePre": 1.78,
+       "priceFinal": 1.78,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "basketball",
+     "crests": {
+      "away": "https://statistics.bcapps.org/images/e/b/2/4419.png",
+      "home": "https://statistics.bcapps.org/images/e/b/2/4411.png"
+     },
+     "liveAt": null,
+     "result": "won",
+     "matchId": 102165,
+     "pricePre": 1.78,
+     "startsAt": "2026-12-24T00:00:00.000Z",
+     "priceSeen": 1.78,
+     "priceFinal": 1.78,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": null,
+   "result": "open",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 3.7,
+   "createdAt": "2026-12-23T22:04:36.226Z",
+   "expiresAt": "2026-12-24T00:00:00.000Z",
+   "settledAt": null,
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 3.7,
+   "validatedAt": "2026-12-23T22:04:36.260Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 3815.83
+  },
+  {
+   "id": 29980283,
+   "code": "RAKAR46A",
+   "kind": "multipla",
+   "phase": "prematch",
+   "stake": 830,
+   "turbo": {
+    "from": null,
+    "bonus": 0,
+    "percent": 5
+   },
+   "groups": [
+    {
+     "away": "Prachuap FC",
+     "home": "Rasi Salai United",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|asian_handicap|away|1.5",
+       "label": "Prachuap FC -1.5",
+       "market": "Handicap de Gols",
+       "result": "lost",
+       "pricePre": 2.95,
+       "priceFinal": 2.95,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "crests": {
+      "away": "https://b8vkr25zex.com/team-icons/10-50024369.webp",
+      "home": "https://b8vkr25zex.com/team-icons/10-52840778.webp"
+     },
+     "liveAt": null,
+     "result": "lost",
+     "matchId": 101138,
+     "pricePre": 2.95,
+     "startsAt": "2026-12-23T11:00:00.000Z",
+     "priceSeen": 2.95,
+     "priceFinal": 2.95,
+     "boostPercent": null
+    },
+    {
+     "away": "Amedspor SK",
+     "home": "Adana 01 FK",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "c|asian_handicap|away|1.75",
+       "label": "Amedspor SK -1.75",
+       "market": "Handicap de Gols Asiático",
+       "result": "half_won",
+       "pricePre": 1.92,
+       "priceFinal": 1.92,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "crests": {
+      "away": "https://statistics.bcapps.org/images/e/b/112/224204.png",
+      "home": "https://statistics.bcapps.org/images/e/b/430/861964.png"
+     },
+     "liveAt": null,
+     "result": "half_won",
+     "matchId": 101363,
+     "pricePre": 1.92,
+     "startsAt": "2026-12-22T15:00:00.000Z",
+     "priceSeen": 1.92,
+     "priceFinal": 1.92,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 0,
+   "result": "lost",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 5.66,
+   "createdAt": "2026-12-22T14:07:27.248Z",
+   "expiresAt": "2026-12-22T15:00:00.000Z",
+   "settledAt": "2026-12-23T12:59:46.347Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 5.66,
+   "validatedAt": "2026-12-22T14:07:27.271Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 4891.19
+  },
+  {
+   "id": 25755465,
+   "code": "J7BP8ZE6",
+   "kind": "simples",
+   "phase": "prematch",
+   "stake": 225,
+   "turbo": null,
+   "groups": [
+    {
+     "away": "CD Motagua",
+     "home": "CD Marathon",
+     "kind": "single",
+     "legs": [
+      {
+       "key": "n|Total de gols Asiático|Mais de|2.75",
+       "label": "Mais de 2.75",
+       "market": "Total de gols Asiático",
+       "result": "half_won",
+       "pricePre": 2.15,
+       "priceFinal": 2.15,
+       "earlyPayout": null
+      }
+     ],
+     "live": false,
+     "boost": null,
+     "sport": "soccer",
+     "crests": {
+      "away": "https://b8vkr25zex.com/team-icons/10-174158.webp",
+      "home": "https://b8vkr25zex.com/team-icons/10-52834816.webp"
+     },
+     "liveAt": null,
+     "result": "half_won",
+     "matchId": 90184,
+     "pricePre": 2.15,
+     "startsAt": "2026-12-13T21:00:00.000Z",
+     "priceSeen": 2.15,
+     "priceFinal": 2.15,
+     "boostPercent": null
+    }
+   ],
+   "online": true,
+   "payout": 355.5,
+   "result": "won",
+   "status": "validated",
+   "freeBet": null,
+   "pricePre": 2.15,
+   "createdAt": "2026-12-13T09:26:18.343Z",
+   "expiresAt": "2026-12-13T21:00:00.000Z",
+   "settledAt": "2026-12-13T23:03:40.645Z",
+   "bonusStake": null,
+   "oddsPolicy": "none",
+   "priceFinal": 2.15,
+   "validatedAt": "2026-12-13T09:26:18.362Z",
+   "cashoutValue": null,
+   "closedReason": null,
+   "payoutPotential": 483.75
+  }
+ ]
+}
