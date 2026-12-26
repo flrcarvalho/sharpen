@@ -1974,9 +1974,11 @@ mesmo `ot_inject.js`/`formatTicketOT`/adaptador `ot` (8 de 8 crus aceitos), `CAS
 `PRINT_LIBERADO`, versão mínima 0.8.10, harness `casos/jogano.mjs` com as respostas REAIS,
 `CODIGO_EXEMPLO` `RCMY7YE3`. **A amostra só tem abertas:** a ganha e a perdida do harness são
 sintéticas, declaradas. **Falta:** (a) a 1ª captura real, com resolvidas (`CASA_JOGANO §14`);
-(b) `_casaConectavel('Jogano')` em produção; (c) nota da 0.8.10 + aviso ao grupo (pede o "pode
+(b) rodar `semear_dicionario.py --aplicar` quando houver cru da casa (não rodado em 26/12: sem cru
+não muda nada para ela, e a semente regrava descrições com o defeito do 4.0zr); (c) nota da 0.8.10 + aviso ao grupo (pede o "pode
 mandar"; a nota da 0.8.9 segue pendente e cabe no mesmo aviso); (d) sair do `PRINT_LIBERADO`;
-(e) conferir como a Ficha lê o esporte `131506` (futebol americano sem escudo).
+(e) conferir como a Ficha lê o esporte `131506` (futebol americano sem escudo). **Feito em 26/12:**
+virada nas 3 listas da Railway (`audit_ficha_railway` verde) e botão Conectar provado em produção.
 
 ## 4. Dívida técnica medida
 

@@ -125,7 +125,7 @@ O da Craque VIP, mais `/api/arena/cartoes`, `/api/regras`, `/api/versao` e
 - [ ] Ganha, perdida e devolvida lidas certo contra a tela (a amostra só tinha abertas).
 - [ ] O `code` é o código impresso no card.
 - [ ] Futebol americano lido como `Futebol Americano`, com e sem escudo.
-- [ ] Botão Conectar provado em produção (`_casaConectavel('Jogano')`, com controle negativo).
+- [x] Botão Conectar provado em produção (`_casaConectavel('Jogano')` `true`, casa inexistente `false`, 26/12/2026).
 - [ ] Depois disso: sair do `PRINT_LIBERADO`.
 
 ---
