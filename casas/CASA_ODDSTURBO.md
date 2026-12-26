@@ -88,7 +88,7 @@ O que se sabe, e de onde:
 | `ao_vivo` · `combos` · `super_odd` · `odd_normal` · `super_odd_id` · `boost_id` · `freebet` · `stake_bonus` | `false` / `null` / `"0.00"` em toda a amostra |
 | `pernas[]` | `jogo`, `casa`, `fora`, `inicio` (UTC, `+00:00`), `liga`, `sportId`, `fi`, `mercado`, `opcao`, `odd`, `status`, `placar`, `escudos`, `opcaoId`, `grupo`, `pagamentoAntecipado`, `paAlvo`, `resolvidoPor` |
 | `pernas[].status` | `pending` · `won` · `lost` · `half_won` · `refunded` |
-| `pernas[].sportId` | `6046` futebol, `48242` basquete (ids no padrão LSports) |
+| `pernas[].sportId` | `6046` futebol, `48242` basquete, `131506` futebol americano (Jogano, s484) (ids no padrão LSports) |
 
 > `fi` e o `opcaoId` (`<fi>_<mercado>_<seleção><fi>`) têm cara de feed estilo bet365 (o "FI" é
 > o id de evento da bet365). Só uma pista para o recon de espelho.

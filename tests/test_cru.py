@@ -48,7 +48,8 @@ FIXTURES_POR_FAMILIA = {
     "gc": ["girocerto.bets.json", "girocerto.multiplas.json"],
     "ot": ["oddsturbo.aberto.json", "oddsturbo.resolvidas.json",
            "craquevip.aberto.json", "craquevip.resolvidas.json",
-           "acertagol.aberto.json", "acertagol.resolvidas.json"],
+           "acertagol.aberto.json", "acertagol.resolvidas.json",
+           "jogano.aberto.json"],   # as resolvidas da Jogano vieram vazias
     "eb": ["epicbet.pending.json", "epicbet.settled.json"],
     "vcs": ["vemcomsorte.bet_history.json"],
     "dx": ["dexsport.tickets.json"],

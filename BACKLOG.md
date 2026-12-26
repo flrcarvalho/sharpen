@@ -1766,6 +1766,9 @@ as duas casas também por PRINT no mesmo dia, e o print serviu de conferência d
 `code` batem com a API, menos um erro de OCR (`7LSHWHKG` × `7LSWWHKG`). Nenhum dado pessoal
 achado pelo auditor nem na leitura do 1º item. IA guia **não chamada** (nenhuma linha
 `caminho='ensino'` depois de 13/12): US$ 0,00. Os pacotes se apagam sozinhos em 30 dias.
+Pacote #12 (Jogano, **Feca**, 20 respostas, 26/12): o 3º espelho da Oddsturbo (3.33). Rota,
+paginação e abertas completas (8 múltiplas); **nenhuma resolvida** (a aba veio vazia), o que só
+não trava porque a plataforma já é conhecida. Nada pessoal. IA guia **não chamada**: US$ 0,00.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1961,6 +1964,19 @@ contagem, dedup com as 14 linhas do print, adoção da `7LSHWHKG`; `§14` de cad
 mandar"); (d) sair do `PRINT_LIBERADO`. **Gate cego, anterior a esta sessão:** o
 `audit_sharpenup` não acha mais o mapa `diag` do `content.js` e dá "sem autodiagnóstico" para
 toda casa (Oddsturbo inclusive).
+
+### 3.33 Jogano (`jogano.net`), ensinada pelo Feca em 26/12/2026 (pacote #12). **No SharpenUp 0.8.10, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nada pessoal. **Espelho da Oddsturbo** (Solutiplay, no HTML
+público do site): mesma API `/api/conta/apostas?aba=`, as mesmas 19 chaves do bilhete e 18 da
+perna. A casa não existia na base; grafia `Jogano`, a da marca. Registrada na 0.8.10 (s484):
+mesmo `ot_inject.js`/`formatTicketOT`/adaptador `ot` (8 de 8 crus aceitos), `CASAS_COM_FICHA` +
+`PRINT_LIBERADO`, versão mínima 0.8.10, harness `casos/jogano.mjs` com as respostas REAIS,
+`CODIGO_EXEMPLO` `RCMY7YE3`. **A amostra só tem abertas:** a ganha e a perdida do harness são
+sintéticas, declaradas. **Falta:** (a) a 1ª captura real, com resolvidas (`CASA_JOGANO §14`);
+(b) `_casaConectavel('Jogano')` em produção; (c) nota da 0.8.10 + aviso ao grupo (pede o "pode
+mandar"; a nota da 0.8.9 segue pendente e cabe no mesmo aviso); (d) sair do `PRINT_LIBERADO`;
+(e) conferir como a Ficha lê o esporte `131506` (futebol americano sem escudo).
 
 ## 4. Dívida técnica medida
 

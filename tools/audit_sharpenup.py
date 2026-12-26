@@ -210,6 +210,8 @@ CODIGO_EXEMPLO: dict[str, str] = {
     # Espelhos da Oddsturbo (s481). Códigos REAIS dos pacotes de ensino #10/#11 (perdidas, 16/12/2026).
     "CRAQUEVIP":  "35G6P544",
     "ACERTAGOL":  "37W6C3RX",
+    # Jogano (s484): código REAL do pacote de ensino #12 (aberta, 26/12/2026).
+    "JOGANO":     "RCMY7YE3",
     # Chute da Sorte (s473): a simples ganha da gravação de ensino #2 (R$ 310 @ 2,81, pagou 871,10).
     "CHUTEDASORTE": "V5A8NSCQ",
     # Superscore (s474): a simples ganha de basquete da gravação de ensino #3 (R$ 825 @ 2,06, pagou 1.699,50).

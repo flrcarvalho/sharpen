@@ -336,6 +336,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # 1 conta, 1 casas_meta e 7 bilhetes por print cada, uma grafia só (medido em 16/12/2026).
     "CRAQUEVIP":      "Craque VIP",
     "ACERTAGOL":      "Acerta Gol",
+    # 3º espelho da Oddsturbo (s484), ensino #12 (Feca). A base não tinha a casa em tabela nenhuma
+    # (26/12/2026); vale a grafia da marca (`og:site_name` do site).
+    "JOGANO":         "Jogano",
     # Plataforma própria (s473), a 2ª que veio pelo ENSINO (pacote #2, Gabriel). Grafia da BASE:
     # `Chute da Sorte` em `parceiros` e `casas_meta` (1 linha cada, 04/12/2026); nenhum bilhete.
     "CHUTEDASORTE":   "Chute da Sorte",
@@ -1466,6 +1469,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # (`35G6P544`, `37W6C3RX`), o mesmo que os prints de 16/12/2026 já gravaram.
     "CRAQUEVIP",
     "ACERTAGOL",
+    # Jogano (s484) — espelho da Oddsturbo, mesmo `code` de 8 caracteres (`RCMY7YE3`).
+    "JOGANO",
     # Chute da Sorte (s473) — plataforma própria. ID = `code`, 8 caracteres [A-Z0-9] (`V5A8NSCQ`).
     # O `id` numérico (8 dígitos) é o cursor da lista, interno.
     "CHUTEDASORTE",
@@ -3579,6 +3584,8 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            "BETAROBET": "0.8.8",
                            # CRAQUEVIP/ACERTAGOL 0.8.9 (s481): antes o manifest não injeta o ot_inject.
                            "CRAQUEVIP": "0.8.9", "ACERTAGOL": "0.8.9",
+                           # JOGANO 0.8.10 (s484): antes o manifest não injeta o ot_inject em jogano.net.
+                           "JOGANO": "0.8.10",
                            # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
                            "DONBET": "0.8.7"}
 

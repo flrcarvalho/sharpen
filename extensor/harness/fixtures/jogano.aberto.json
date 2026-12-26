@@ -1,0 +1,953 @@
+{
+ "pagina": 1,
+ "temMais": false,
+ "bilhetes": [
+  {
+   "id": "428c3015-528b-44d7-ac6e-84c52f3eaa5a",
+   "code": "RCMY7YE3",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21334487",
+     "odd": 1.833,
+     "casa": "Modena",
+     "fora": "Palermo FC",
+     "jogo": "Modena x Palermo FC",
+     "liga": "Serie B",
+     "grupo": null,
+     "opcao": "Mais de 4.5",
+     "inicio": "2026-12-27T11:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/899.png",
+       "camisa": {
+        "cor": "#f9d71c",
+        "numero": "#0b2a56"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/522.png",
+       "camisa": {
+        "cor": "#f7a6c8",
+        "numero": "#1e1e1e"
+       }
+      }
+     },
+     "mercado": "Mais/Menos em Escanteios - Modena",
+     "opcaoId": "21334487_30_181939356521334487",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21247957",
+     "odd": 1.85,
+     "casa": "Melbourne City FC",
+     "fora": "Auckland FC",
+     "jogo": "Melbourne City FC x Auckland FC",
+     "liga": "A-League",
+     "grupo": null,
+     "opcao": "Auckland FC 0.0",
+     "inicio": "2026-12-27T07:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/945.png",
+       "camisa": {
+        "cor": "#5385b6",
+        "numero": "#ea5164"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#ead5c8",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático - Cartões",
+     "opcaoId": "21247957_407_170353577721247957",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21247963",
+     "odd": 1.95,
+     "casa": "Adelaide United FC",
+     "fora": "Central Coast Mariners FC",
+     "jogo": "Adelaide United FC x Central Coast Mariners FC",
+     "liga": "A-League",
+     "grupo": null,
+     "opcao": "Adelaide United FC +0.5",
+     "inicio": "2026-12-27T09:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/948.png",
+       "camisa": {
+        "cor": "#48759e",
+        "numero": "#e94170"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/941.png",
+       "camisa": {
+        "cor": "#d8af26",
+        "numero": "#0a2d5a"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático - Cartões",
+     "opcaoId": "21247963_407_159804210221247963",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:40:17.008Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "6.613",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "1322.60"
+  },
+  {
+   "id": "e3d566ee-2dcf-48d3-b903-791668488814",
+   "code": "6H2AKRRQ",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21240128",
+     "odd": 1.95,
+     "casa": "Fulham",
+     "fora": "Brighton and Hove Albion",
+     "jogo": "Fulham x Brighton and Hove Albion",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "Brighton and Hove Albion -0.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/36.png",
+       "camisa": {
+        "cor": "#f4f4f4",
+        "numero": "#1e1e1e"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/51.png",
+       "camisa": {
+        "cor": "#0057b8",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Handicap de Escanteios",
+     "opcaoId": "21240128_95_157104669321240128",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21322708",
+     "odd": 2.2,
+     "casa": "Avellino",
+     "fora": "Juve Stabia",
+     "jogo": "Avellino x Juve Stabia",
+     "liga": "Serie B",
+     "grupo": null,
+     "opcao": "Mais de 5.5",
+     "inicio": "2026-12-26T16:15:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/528.png",
+       "camisa": {
+        "cor": "#0e7d31",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/863.png",
+       "camisa": {
+        "cor": "#ded21f",
+        "numero": "#1e1e1e"
+       }
+      }
+     },
+     "mercado": "Mais/Menos em Escanteios - Avellino",
+     "opcaoId": "21322708_30_70514858521322708",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21240149",
+     "odd": 2.25,
+     "casa": "Newcastle United",
+     "fora": "Manchester City",
+     "jogo": "Newcastle United x Manchester City",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "Menos de 2.5",
+     "inicio": "2026-12-26T20:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/34.png",
+       "camisa": {
+        "cor": "#111111",
+        "cor2": "#ffffff",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/50.png",
+       "camisa": {
+        "cor": "#6cabdd",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Mais/Menos Cartões - Newcastle United",
+     "opcaoId": "21240149_938_127408389521240149",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:39:04.531Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "9.653",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "1930.60"
+  },
+  {
+   "id": "628a7cbb-ac92-4e23-b168-632fd85e50bc",
+   "code": "UBGZVWMP",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "19777064",
+     "odd": 4.4,
+     "casa": "Minnesota Vikings",
+     "fora": "Washington Commanders",
+     "jogo": "Minnesota Vikings x Washington Commanders",
+     "liga": "NFL",
+     "grupo": null,
+     "opcao": "Minnesota Vikings -16.5",
+     "inicio": "2026-12-27T01:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/american-football/teams/32.png",
+       "camisa": {
+        "cor": "#4f2683",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/american-football/teams/18.png",
+       "camisa": {
+        "cor": "#ffffff",
+        "numero": "#ffb633"
+       }
+      }
+     },
+     "mercado": "Handical Asiático Incluindo Tempo Suplementar",
+     "opcaoId": "19777064_342_174715906519777064",
+     "sportId": 131506,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21168091",
+     "odd": 3.75,
+     "casa": "Central Michigan Chippewas",
+     "fora": "Marshall Thundering Herd",
+     "jogo": "Central Michigan Chippewas x Marshall Thundering Herd",
+     "liga": "NCAA | American Football | Men",
+     "grupo": null,
+     "opcao": "Marshall Thundering Herd -11.5",
+     "inicio": "2026-12-26T22:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Handical Asiático Incluindo Tempo Suplementar",
+     "opcaoId": "21168091_342_93299728421168091",
+     "sportId": 131506,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21168174",
+     "odd": 2.65,
+     "casa": "UCF Knights",
+     "fora": "Minnesota Golden Gophers",
+     "jogo": "UCF Knights x Minnesota Golden Gophers",
+     "liga": "NCAA | American Football | Men",
+     "grupo": null,
+     "opcao": "Menos de 16.5",
+     "inicio": "2026-12-27T00:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Mais/Menos - Minnesota Golden Gophers$Incluindo Tempo Suplementar",
+     "opcaoId": "21168174_220_192323472921168174",
+     "sportId": 131506,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:36:22.478Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "43.725",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "8745.00"
+  },
+  {
+   "id": "42383374-6a69-4aba-a766-22398a28c715",
+   "code": "CF4VNKBC",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21240142",
+     "odd": 1.975,
+     "casa": "Tottenham Hotspur",
+     "fora": "AFC Bournemouth",
+     "jogo": "Tottenham Hotspur x AFC Bournemouth",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "AFC Bournemouth -0.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/47.png",
+       "camisa": {
+        "cor": "#f4f4f4",
+        "numero": "#132257"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/35.png",
+       "camisa": {
+        "cor": "#da291c",
+        "cor2": "#111111",
+        "numero": "#ffffff",
+        "padrao": "listras"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático - Cartões",
+     "opcaoId": "21240142_407_43047913621240142",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21331579",
+     "odd": 1.95,
+     "casa": "Blackburn Rovers",
+     "fora": "Birmingham",
+     "jogo": "Blackburn Rovers x Birmingham",
+     "liga": "The Championship",
+     "grupo": null,
+     "opcao": "Birmingham +0.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/67.png",
+       "camisa": {
+        "cor": "#1e4f9c",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/54.png",
+       "camisa": {
+        "cor": "#0000ff",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático - Cartões",
+     "opcaoId": "21331579_407_48883401421331579",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21322565",
+     "odd": 1.9,
+     "casa": "Crusaders",
+     "fora": "Cliftonville",
+     "jogo": "Crusaders x Cliftonville",
+     "liga": "Premier League",
+     "grupo": null,
+     "opcao": "Menos de 1.0,1.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Mais/Menos Asiático - 1º Período",
+     "opcaoId": "21322565_836_133243357221322565",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:31:35.939Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "7.317",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "1463.40"
+  },
+  {
+   "id": "31c4ce08-acbc-43f6-b4e8-2cab53a61e40",
+   "code": "A62GLRSX",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21239219",
+     "odd": 2.2,
+     "casa": "St. Johnstone",
+     "fora": "Aberdeen",
+     "jogo": "St. Johnstone x Aberdeen",
+     "liga": "Scotland Premiership",
+     "grupo": null,
+     "opcao": "Menos de 4.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/258.png",
+       "camisa": {
+        "cor": "#1b4fa0",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/252.png",
+       "camisa": {
+        "cor": "#e2001a",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Mais/Menos em Escanteios - Aberdeen",
+     "opcaoId": "21239219_31_139527068521239219",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21331904",
+     "odd": 2.12,
+     "casa": "Chesterfield",
+     "fora": "Northampton Town",
+     "jogo": "Chesterfield x Northampton Town",
+     "liga": "League Two",
+     "grupo": null,
+     "opcao": "Menos de 4.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/1345.png",
+       "camisa": {
+        "cor": "#3064a1",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/18209.png",
+       "camisa": {
+        "cor": "#871d3c",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Mais/Menos em Escanteios - 1º Tempo",
+     "opcaoId": "21331904_129_79070277121331904",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21332511",
+     "odd": 2.5,
+     "casa": "Hamilton",
+     "fora": "Airdrieonians",
+     "jogo": "Hamilton x Airdrieonians",
+     "liga": "Scotland League One",
+     "grupo": null,
+     "opcao": "Airdrieonians 0.0",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/248.png",
+       "camisa": {
+        "cor": "#d55c62",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": null
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "21332511_3_200548301221332511",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:29:34.334Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "11.660",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "2332.00"
+  },
+  {
+   "id": "8062582c-cca4-42a0-80f7-5d82ea2ab57c",
+   "code": "JUEHLZSD",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21322578",
+     "odd": 2,
+     "casa": "Mansfield Town",
+     "fora": "Barnsley",
+     "jogo": "Mansfield Town x Barnsley",
+     "liga": "League One",
+     "grupo": null,
+     "opcao": "Mais de 4.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/1374.png",
+       "camisa": {
+        "cor": "#fab236",
+        "numero": "#375fa0"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/747.png",
+       "camisa": {
+        "cor": "#c6373c",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Mais/Menos em Escanteios - Barnsley",
+     "opcaoId": "21322578_31_210653405021322578",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21322611",
+     "odd": 3,
+     "casa": "Oxford United",
+     "fora": "Plymouth Argyle",
+     "jogo": "Oxford United x Plymouth Argyle",
+     "liga": "League One",
+     "grupo": null,
+     "opcao": "Mais de 1.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/1338.png",
+       "camisa": {
+        "cor": "#fff200",
+        "numero": "#1e1e1e"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/1357.png",
+       "camisa": {
+        "cor": "#0d5646",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Total de Gols - Plymouth Argyle",
+     "opcaoId": "21322611_102_103315614021322611",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "19584930",
+     "odd": 1.7,
+     "casa": "Darlington 1883",
+     "fora": "Scarborough Athletic",
+     "jogo": "Darlington 1883 x Scarborough Athletic",
+     "liga": "National League North",
+     "grupo": null,
+     "opcao": "Darlington 1883 0.0",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": {
+       "src": "/api/escudos/football/teams/7745.png",
+       "camisa": {
+        "cor": "#a22d3b",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "19584930_3_165301631419584930",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:28:16.789Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "10.200",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "2040.00"
+  },
+  {
+   "id": "b8258120-5c83-473c-8210-aaa920d975ff",
+   "code": "HCUGS5CP",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21369177",
+     "odd": 1.65,
+     "casa": "Ben Guerdane",
+     "fora": "Esperanse de Tunis",
+     "jogo": "Ben Guerdane x Esperanse de Tunis",
+     "liga": "Ligue 1",
+     "grupo": null,
+     "opcao": "Ben Guerdane +1.0",
+     "inicio": "2026-12-26T13:00:00+00:00",
+     "paAlvo": null,
+     "placar": "0-0",
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "camisa": {
+        "cor": "#ffff00",
+        "numero": "#000000"
+       }
+      },
+      "fora": {
+       "camisa": {
+        "cor": "#ffffff",
+        "numero": "#000000"
+       }
+      }
+     },
+     "mercado": "Handicap Asiático",
+     "opcaoId": "21369177_3_77773070621369177",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21322638",
+     "odd": 2.3,
+     "casa": "Huddersfield Town AFC",
+     "fora": "Blackpool",
+     "jogo": "Huddersfield Town AFC x Blackpool",
+     "liga": "League One",
+     "grupo": null,
+     "opcao": "Mais de 3.0,3.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/37.png",
+       "camisa": {
+        "cor": "#0270bb",
+        "numero": "#0e0b01"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/1356.png",
+       "camisa": {
+        "cor": "#e9953c",
+        "numero": "#1e1e1e"
+       }
+      }
+     },
+     "mercado": "Linha Asiática (Gols)",
+     "opcaoId": "21322638_835_98960027821322638",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21331664",
+     "odd": 1.95,
+     "casa": "Preston North End",
+     "fora": "Derby County",
+     "jogo": "Preston North End x Derby County",
+     "liga": "The Championship",
+     "grupo": null,
+     "opcao": "Menos de 3.5",
+     "inicio": "2026-12-26T15:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/football/teams/59.png",
+       "camisa": {
+        "cor": "#f4f4f4",
+        "numero": "#1b3b80"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/football/teams/69.png",
+       "camisa": {
+        "cor": "#f4f4f4",
+        "numero": "#1e1e1e"
+       }
+      }
+     },
+     "mercado": "Mais/Menos Asiático - Cartões",
+     "opcaoId": "21331664_936_118138254921331664",
+     "sportId": 6046,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:26:53.873Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "7.400",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "1480.00"
+  },
+  {
+   "id": "54ac9562-e1c1-41ab-8d29-31b8a29b81f5",
+   "code": "9C2GWRXZ",
+   "combos": null,
+   "pernas": [
+    {
+     "fi": "21167965",
+     "odd": 3.5,
+     "casa": "Northwestern Wildcats",
+     "fora": "Virginia Cavaliers",
+     "jogo": "Northwestern Wildcats x Virginia Cavaliers",
+     "liga": "NCAA | American Football | Men",
+     "grupo": null,
+     "opcao": "Mais de 27.5",
+     "inicio": "2026-12-26T17:00:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Mais/Menos - Northwestern Wildcats$Incluindo Tempo Suplementar",
+     "opcaoId": "21167965_221_138659601521167965",
+     "sportId": 131506,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "21168044",
+     "odd": 3.8,
+     "casa": "North Carolina Tar Heels",
+     "fora": "Illinois Fighting Illini",
+     "jogo": "North Carolina Tar Heels x Illinois Fighting Illini",
+     "liga": "NCAA | American Football | Men",
+     "grupo": null,
+     "opcao": "North Carolina Tar Heels -10.5",
+     "inicio": "2026-12-26T20:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": null,
+      "fora": null
+     },
+     "mercado": "Handicap Asiático Ao Intervalo",
+     "opcaoId": "21168044_53_3525377721168044",
+     "sportId": 131506,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    },
+    {
+     "fi": "19777062",
+     "odd": 3.46,
+     "casa": "Indianapolis Colts",
+     "fora": "Cincinnati Bengals",
+     "jogo": "Indianapolis Colts x Cincinnati Bengals",
+     "liga": "NFL",
+     "grupo": null,
+     "opcao": "Cincinnati Bengals -16.5",
+     "inicio": "2026-12-26T21:30:00+00:00",
+     "paAlvo": null,
+     "placar": null,
+     "status": "pending",
+     "escudos": {
+      "casa": {
+       "src": "/api/escudos/american-football/teams/21.png",
+       "camisa": {
+        "cor": "#0654ac",
+        "numero": "#ffffff"
+       }
+      },
+      "fora": {
+       "src": "/api/escudos/american-football/teams/10.png",
+       "camisa": {
+        "cor": "#ff5800",
+        "numero": "#ffffff"
+       }
+      }
+     },
+     "mercado": "Handical Asiático Incluindo Tempo Suplementar",
+     "opcaoId": "19777062_342_75115355419777062",
+     "sportId": 131506,
+     "resolvidoPor": null,
+     "pagamentoAntecipado": false
+    }
+   ],
+   "status": "pending",
+   "ao_vivo": false,
+   "freebet": false,
+   "boost_id": null,
+   "placed_at": "2026-12-26T12:24:31.625Z",
+   "slip_type": "multiple",
+   "super_odd": false,
+   "odd_normal": null,
+   "settled_at": null,
+   "total_odds": "46.018",
+   "stake_bonus": "0.00",
+   "total_stake": "200.00",
+   "super_odd_id": null,
+   "actual_payout": null,
+   "potential_payout": "9203.60"
+  }
+ ]
+}

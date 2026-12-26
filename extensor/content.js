@@ -1893,13 +1893,13 @@
       // casa devolve os 50 mais recentes de uma vez. SEM fallback de texto: o card da perdida
       // estampa o "Ganho potencial" e o da meia derrota diz só "PERDEU".
       blocos = await roboGCPassive(ctx);
-    } else if (casa === "oddsturbo" || casa === "craquevip" || casa === "acertagol") {
+    } else if (casa === "oddsturbo" || casa === "craquevip" || casa === "acertagol" || casa === "jogano") {
       // Passivo + replay (ot_inject, plataforma PRÓPRIA — s473). O inject aprende o caminho da
       // lista quando a TELA pede `apostas?aba=…` e repagina as duas abas até `temMais:false`.
       // SEM fallback de texto: o card da aberta estampa um potencial que não muda com perna
       // meia ou devolvida, e a IA leria o potencial como dinheiro.
       // Craque VIP (`craque.vip`) e Acerta Gol (`acertagol.vip`) são ESPELHOS (s481, Solutiplay,
-      // ensino #10 e #11): mesma API `/api/conta/apostas?aba=`, mesmas 19 chaves do bilhete. O
+      // ensino #10 e #11), e a Jogano (`jogano.net`, s484, ensino #12) também: mesma API `/api/conta/apostas?aba=`, mesmas 19 chaves do bilhete. O
       // inject só aceita o host da aba, então não há nada da casa a trocar aqui.
       blocos = await roboOTPassive(ctx);
     } else if (casa === "chutedasorte" || casa === "superscore") {
@@ -2253,6 +2253,9 @@
         acertagol:  { nome: "Acerta Gol", hook: otHookVivo, resp: otRespostas, vistos: otById.size,
                       extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em acertagol.vip e rode de novo"
                            : (otRespostas === 0 ? " · faça login em acertagol.vip, abra Minhas apostas e rode de novo" : "") },
+        jogano:     { nome: "Jogano", hook: otHookVivo, resp: otRespostas, vistos: otById.size,
+                      extra: otSemUrl ? " · abra Minhas apostas (Em aberto ou Resolvidas) em jogano.net e rode de novo"
+                           : (otRespostas === 0 ? " · faça login em jogano.net, abra Minhas apostas e rode de novo" : "") },
         // EpicBet (s462): só o cookie. Zero respostas = sessão caída (a API devolve erro tRPC).
         epicbet:    { nome: "Epicbet",    hook: ebHookVivo, resp: ebRespostas, vistos: ebById.size,
                       extra: ebRespostas === 0 ? " · faça login em epicbet.com, abra My Bets e rode de novo" : "" },

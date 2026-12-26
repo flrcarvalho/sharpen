@@ -3,7 +3,7 @@
 // (pacote de ensino #10). Mesma API (`GET /api/conta/apostas?aba=…`, `{bilhetes, pagina,
 // temMais}`), as mesmas 19 chaves do bilhete e 18 da perna das fixtures `oddsturbo.*`. Mesmo
 // inject (`ot_inject.js`), mesmo formatador (`formatTicketOT`) e mesmo adaptador da Ficha (`ot`).
-// A Acerta Gol (`acertagol.vip`, pacote #11) é o mesmo caso e reusa `rodarEspelhoOT` daqui.
+// A Acerta Gol (`acertagol.vip`, pacote #11) e a Jogano (`jogano.net`, #12) reusam `rodarEspelhoOT`.
 //
 // FIXTURES: as duas respostas REAIS da gravação, verbatim (`craquevip.aberto.json` e
 // `craquevip.resolvidas.json`): 7 múltiplas de R$ 300 com 3 pernas, 4 abertas e 3 perdidas,
@@ -40,7 +40,7 @@ const AB = /^em aberto \(aguardando resultado — NÃO liquidar; sem resultado\)
 
 const aba = (url) => { try { return new URL(url).searchParams.get("aba"); } catch (e) { return null; } };
 
-export async function rodarEspelhoOT({ host, prefixoFx, esperado, sintetica }) {
+export async function rodarEspelhoOT({ host, prefixoFx, esperado, sintetica, perdidaSintetica = null, stake = "300,00" }) {
   const BASE = `https://${host}/api/conta/apostas`;
   const URL_TELA = BASE + "?aba=aberto&status=aberto&page=1";
   const fxA = JSON.parse(fixture(prefixoFx + ".aberto.json"));
@@ -85,7 +85,7 @@ export async function rodarEspelhoOT({ host, prefixoFx, esperado, sintetica }) {
     testes++;
     const txt = fmt(b);
     if (!txt.startsWith(`[Código: ${cod}]`)) falhas.push(`${cod}: marcador [Código:] ausente/errado`);
-    if (linha(txt, "Stake:") !== "300,00") falhas.push(`${cod}: stake "${linha(txt, "Stake:")}"`);
+    if (linha(txt, "Stake:") !== stake) falhas.push(`${cod}: stake "${linha(txt, "Stake:")}"`);
     if (linha(txt, "Odd:") !== e.odd) falhas.push(`${cod}: odd esperada ${e.odd}, veio "${linha(txt, "Odd:")}"`);
     const st = linha(txt, "Status:");
     if (!(e.aberta ? AB : L).test(st)) falhas.push(`${cod}: status "${st}"`);
@@ -108,6 +108,22 @@ export async function rodarEspelhoOT({ host, prefixoFx, esperado, sintetica }) {
       const txt = fmt(g);
       if (!sintetica.st.test(linha(txt, "Status:"))) falhas.push(`ganha sintética: status "${linha(txt, "Status:")}"`);
       if (linha(txt, "Odd:") !== sintetica.odd) falhas.push(`ganha sintética: odd "${linha(txt, "Odd:")}"`);
+    }
+  }
+
+  // ── 3b. perdida SINTÉTICA (declarada), só para a casa sem nenhuma resolvida na gravação ──
+  if (perdidaSintetica) {
+    testes++;
+    const b = bilhetes.find((x) => x.id === perdidaSintetica.codigo);
+    if (!b) falhas.push(`perdida sintética: ${perdidaSintetica.codigo} ausente`);
+    else {
+      const p = JSON.parse(JSON.stringify(b));
+      p.status = "lost"; p.retorno = 0;
+      p.sels[0].status = "lost";
+      const txt = fmt(p);
+      if (!L.test(linha(txt, "Status:"))) falhas.push(`perdida sintética: status "${linha(txt, "Status:")}"`);
+      if (linha(txt, "Odd:") !== perdidaSintetica.odd) falhas.push(`perdida sintética: odd "${linha(txt, "Odd:")}"`);
+      if (linha(txt, "Retorno potencial:")) falhas.push("perdida sintética: potencial impresso numa liquidada");
     }
   }
 
