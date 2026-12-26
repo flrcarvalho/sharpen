@@ -300,6 +300,15 @@
   ],
   "sharpenup": [
     {
+      "id": "su-0810",
+      "v": "v0.8.10",
+      "data": "2026-12-26",
+      "texto": "**Jogano**, **Craque VIP** e **Acerta Gol** entraram na captura automática.",
+      "itens": [
+        "Atualize o SharpenUp para a 0.8.10 em sharpen.bet/extensao, recarregue o painel do Sharpen (Ctrl+Shift+R) e a aba da casa, e capture pela extensão com Minhas apostas aberta."
+      ]
+    },
+    {
       "id": "su-088",
       "v": "v0.8.8",
       "data": "2026-12-16",

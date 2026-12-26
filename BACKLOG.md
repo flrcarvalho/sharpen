@@ -1960,8 +1960,8 @@ forma quando a vê (`abertoComStatus`); a Oddsturbo segue com `aba=aberto` (o `o
 ganhou a checagem; mutação 2/2, 1 inócua). **Achado:** perna sem escudo leva o `sportId` cru
 (`48242`) ao `esporte_casa` (`CASA_CRAQUEVIP §9`). **Falta:** (a) a 1ª captura do Gabriel (ganha,
 contagem, dedup com as 14 linhas do print, adoção da `7LSHWHKG`; `§14` de cada casa); (b)
-`_casaConectavel` das duas em produção; (c) nota da 0.8.9 + aviso ao grupo (pede o "pode
-mandar"); (d) sair do `PRINT_LIBERADO`. **Gate cego, anterior a esta sessão:** o
+`_casaConectavel` das duas em produção; (c) aviso ao grupo: **feito em 26/12** na nota da
+0.8.10 (mensagem 5451); (d) sair do `PRINT_LIBERADO`. **Gate cego, anterior a esta sessão:** o
 `audit_sharpenup` não acha mais o mapa `diag` do `content.js` e dá "sem autodiagnóstico" para
 toda casa (Oddsturbo inclusive).
 
@@ -1975,8 +1975,8 @@ mesmo `ot_inject.js`/`formatTicketOT`/adaptador `ot` (8 de 8 crus aceitos), `CAS
 `CODIGO_EXEMPLO` `RCMY7YE3`. **A amostra só tem abertas:** a ganha e a perdida do harness são
 sintéticas, declaradas. **Falta:** (a) a 1ª captura real, com resolvidas (`CASA_JOGANO §14`);
 (b) rodar `semear_dicionario.py --aplicar` quando houver cru da casa (não rodado em 26/12: sem cru
-não muda nada para ela, e a semente regrava descrições com o defeito do 4.0zr); (c) nota da 0.8.10 + aviso ao grupo (pede o "pode
-mandar"; a nota da 0.8.9 segue pendente e cabe no mesmo aviso); (d) sair do `PRINT_LIBERADO`;
+não muda nada para ela, e a semente regrava descrições com o defeito do 4.0zr); (c) aviso ao grupo + nota da 0.8.10: **feitos
+em 26/12** (mensagem 5451, com Craque VIP e Acerta Gol juntas); (d) sair do `PRINT_LIBERADO`;
 (e) conferir como a Ficha lê o esporte `131506` (futebol americano sem escudo). **Feito em 26/12:**
 virada nas 3 listas da Railway (`audit_ficha_railway` verde) e botão Conectar provado em produção.
 
