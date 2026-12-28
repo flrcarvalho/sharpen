@@ -50,7 +50,13 @@ ALLOWED_MODELS = [
 # É a mesma família de "assinatura tem ERA" e "casa dedicada é retrato datado": decisão
 # certa na data, congelada, nunca remedida. Ao revisar, conferir os IDs e os preços
 # contra a tabela oficial (o endpoint `GET /v1/models` lista o que existe) e mover a data.
-MODELO_REVISADO_EM = "2026-09-20"
+#
+# s485 (28/12/2026): IDs conferidos no `GET /v1/models` e os 7 modelos de `_PRECOS` na tabela
+# oficial: nenhum preço mudou. Sonnet 5 segue ativo (aposentadoria não antes de 30/06/2027), mas
+# já é geração ANTERIOR: 5.5 (28/09) e 5.6 (21/12) custam o mesmo, com leitura de cache pela
+# metade. Fica o 5 até haver medição: 5.5 e 5.6 RECUSAM (400) o `thinking: disabled` que as casas
+# da `EXTRACAO_SEM_PENSAMENTO` mandam. BACKLOG 4.0zt.
+MODELO_REVISADO_EM = "2026-12-28"
 MODELO_VALIDADE_DIAS = 90
 
 # Ordem obrigatória dos masters no system prompt (blocos 1–6)

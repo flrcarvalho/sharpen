@@ -2022,6 +2022,15 @@ consultas da s485 acharam: a 466857 (`Under 2.5.3.0 Gols`, o certo é `Under 2.7
 (`Brann0.0`) e 13 com a linha partida escrita como a casa escreve (`2.5,3.0`; ex.: 462276, 463458,
 466975). Depois de 31/12 a semente não toca mais em dezembro: ou se corrige à mão, ou ficam.
 
+### 4.0zt Medir o Sonnet 5.6 contra o Sonnet 5 (s485, 28/12/2026). **VIVA, decisão do Feca depois da medição**
+O 5.6 (21/12) tem o mesmo preço do 5, com leitura de cache a US$ 0,10 em vez de 0,20. Nos 30 dias até
+28/12 a leitura de cache foi US$ 27,64 de US$ 85,76: a troca pouparia **até US$ 14 por mês (16%), se o
+resto do consumo ficasse igual**. Não deve ficar: o 5.6 não desliga o pensamento (`disabled` = 400), e
+as casas da `EXTRACAO_SEM_PENSAMENTO` rodam sem ele porque a saída caía de 11.407 para 1.545 tokens por
+pedaço (11/10). **Trocar só o ID quebra a extração dessas casas.** Medir cego, sobre blocos reais, com
+`effort: low` no 5.6 (e `thinking: between_tools` no 5.5, que desliga o pensamento), custo e acerto lado
+a lado; conferir antes a retenção de dados do 5.6. Prazo natural: a validade do `config.py` vence em 28/03/2027.
+
 ### 4.0zs Oddsturbo: `Time da Casa`/`Time Visitante` no texto da casa (D40) com o jogo já conhecido (s465, 16/12/2026). **VIVA, medida**
 Depois da regravação de 15 e 16/12, **32 linhas da Oddsturbo de dezembro** têm o `[A v B]` e ainda dizem `Time da Casa`/`Time Visitante` (mais a 462031, que a Ficha recusa). Estão entre as 220 que só ganharam o colchete, então a Ficha de HOJE escreve assim (D40, texto da casa: `Total de Gols - Time da Casa - Mais de 1.5 [Nancy v Clermont]`). Em 4 o termo é o nome do mercado (`O Time da Casa Não Sofre Gols - Sim`), e esse fica. Nos 16 aprovados em 15/12 a troca pelo nome do time saiu da Ficha; por que nesses 32 não sai **não foi investigado** (hipótese: cru diferente). Lista: `descricao ~ 'Time (da Casa|Visitante)'`, casa Oddsturbo, origem ficha.
 
