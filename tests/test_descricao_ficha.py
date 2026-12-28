@@ -835,3 +835,9 @@ def test_votar_registra_valor_fora_do_master():
     dicionario.votar([("CASA", f, "Futebol", "Categoria Que Não Existe", "")], (), rec)
     assert ("CASA", "categoria", "mercado x", "valor da IA fora do Master",
             "Categoria Que Não Existe", None) in rec
+
+# s485 (28/12/2026): termo da semente sem espaço entre as marcas. Mutação: sem o replace → vermelho.
+def test_marcas_coladas_no_termo_nao_colam_o_time_na_linha():
+    p = _p("Futebol", "Hunedoara x FC Botosani", "1º Tempo - Handicap Asiático", "Hunedoara 0.0,-0.5")
+    assert D.montar_perna(p, "{ent}{hc} {n1}º Tempo") == \
+        "Hunedoara -0.25 1º Tempo [Hunedoara v FC Botosani]"

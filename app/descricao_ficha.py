@@ -734,7 +734,9 @@ def montar_perna(p: dict, valor: str, d: dict | None = None,
     """A descrição de UMA perna pelo valor do dicionário. `esporte` = o esporte do Sharpen da
     perna, para o recorte de período do Master (§12.10)."""
     d = d or decompor(p)
-    out = valor
+    # s485: termo aprendido sem o espaço (`{ent}{hc} {n1}º Tempo`, Acerta Gol, emprestado às
+    # irmãs pela D41) colava o time na linha: `Aarhus AGF-1.0`. Duas marcas nunca se encostam.
+    out = valor.replace("}{", "} {")
     for marca in MARCAS:
         if marca in out:
             v = d[marca[1:-1]]
