@@ -67,6 +67,12 @@ def test_funcoes_puras():
     assert m("USDT", None) is None and m("USDT", "") is None, "cru sem moeda: regra 5A"
     assert m("USDT", "XYZ") is None, "moeda sem cotação: vale a conta"
     assert m("USDT", "EUR") == "EUR"
+    # s486: `UST` é o USDT da Altenar (Weiss). Em conta de real vira USDT; em dólar, sem aviso.
+    assert m("BRL", "UST") == "USDT" and m("USDT", "UST") is None and m("USD", "UST") is None
+    assert cambio.moedas_contraditorias("USDT", ["UST"]) == []
+    assert cambio.moedas_contraditorias("USD", ["UST"]) == []
+    assert cambio.moedas_contraditorias("BRL", ["UST"]) == ["UST"]
+    assert cambio.mesma_moeda("UST", "USDT")
     s = cambio.mesma_moeda
     assert s("USD", "USDT") and s("USDT", "$") and s(None, "BRL") and s("R$", "BRL")
     assert not s("USDT", "BRL") and not s(None, "USDT") and not s("EUR", "USD")

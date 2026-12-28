@@ -87,6 +87,7 @@ const CASA_ICONS={
   'Craque VIP':'https://www.google.com/s2/favicons?sz=128&domain=craque.vip',   // s481, ensino #10
   'Acerta Gol':'https://www.google.com/s2/favicons?sz=128&domain=acertagol.vip',   // s481, ensino #11
   'Jogano':'https://www.google.com/s2/favicons?sz=128&domain=jogano.net',   // s484, ensino #12
+  'Weiss':'https://www.google.com/s2/favicons?sz=128&domain=weiss.bet',   // s486, ensino #13
   'Faz1bet':'https://www.google.com/s2/favicons?sz=128&domain=faz1.bet.br',
   'MyStake':'https://www.google.com/s2/favicons?sz=128&domain=mystake.bet',
   'Jack':'https://www.google.com/s2/favicons?sz=128&domain=jack.com',
@@ -231,6 +232,7 @@ const HOUSE_DOMAIN={
   'Craque VIP':'craque.vip',   // s481, domínio da gravação de ensino (pacote #10)
   'Acerta Gol':'acertagol.vip',   // s481, domínio da gravação de ensino (pacote #11)
   'Jogano':'jogano.net',   // s484, domínio da gravação de ensino (pacote #12)
+  'Weiss':'weiss.bet',   // s486, domínio da gravação de ensino (pacote #13)
   'Faz1bet':'faz1.bet.br',   // grafia unificada no banco (s284); a s204 elegera 'Faz1Bet',
                              // mas imports posteriores viraram a maioria e a marca escreve minúsculo
   'MyStake':'mystake.bet',     // 4ª casa BetConstruct (s392)

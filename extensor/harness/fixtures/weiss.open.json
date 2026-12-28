@@ -1,0 +1,302 @@
+{
+ "isLastPage": true,
+ "bets": [
+  {
+   "id": 5831550020,
+   "type": 0,
+   "bonus": 0,
+   "device": 0,
+   "status": 0,
+   "currency": "UST",
+   "totalWin": 122.5,
+   "bonusPart": 0,
+   "openStake": 50,
+   "totalOdds": 2.45,
+   "unitStake": 50,
+   "combLength": 1,
+   "finalStake": 50,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5016772326,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"4.5\",\"29\":\"sa:player:nfl-1175184\",\"86\":\"DET\"}",
+     "catId": 666,
+     "price": 2.45,
+     "isLive": false,
+     "status": 0,
+     "champId": 3281,
+     "eventId": 17115123,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900779604,
+     "eventDate": "2026-12-29T01:15:00Z",
+     "eventName": "NY Giants @ DET Lions",
+     "isVirtual": false,
+     "marketName": "Player receptions Over/Under (incl. OT)",
+     "competitors": [
+      {
+       "id": 50093,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50099,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 767,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 50,
+   "createdDate": "2026-12-28T21:30:33.99Z",
+   "cashOutValue": 55.05887335,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0,
+   "remainingTotalWin": 122.5
+  },
+  {
+   "id": 5831549616,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 0,
+   "currency": "UST",
+   "totalWin": 215.7994461,
+   "bonusPart": 0,
+   "openStake": 48.04265658,
+   "totalOdds": 4.49183,
+   "unitStake": 48.04265658,
+   "combLength": 2,
+   "finalStake": 48.04265658,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5016772326,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"4.5\",\"29\":\"sa:player:nfl-1175184\",\"86\":\"DET\"}",
+     "catId": 666,
+     "price": 2.45,
+     "isLive": false,
+     "status": 0,
+     "champId": 3281,
+     "eventId": 17115123,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900779604,
+     "eventDate": "2026-12-29T01:15:00Z",
+     "eventName": "NY Giants @ DET Lions",
+     "isVirtual": false,
+     "marketName": "Player receptions Over/Under (incl. OT)",
+     "competitors": [
+      {
+       "id": 50093,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50099,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 767,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5053320315,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 1.8334,
+     "isLive": false,
+     "status": 0,
+     "champId": 5363,
+     "eventId": 18899358,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1912717802,
+     "eventDate": "2026-12-29T08:25:00Z",
+     "eventName": "Filip Strejc vs. Petr Silhan",
+     "isVirtual": false,
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 253762,
+       "name": "(omitido)"
+      },
+      {
+       "id": 207268,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 48.04265658,
+   "createdDate": "2026-12-28T21:30:22.94Z",
+   "cashOutValue": 55.73051673,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0,
+   "remainingTotalWin": 215.7994461
+  },
+  {
+   "id": 5831518642,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 0,
+   "currency": "UST",
+   "totalWin": 414.00519,
+   "bonusPart": 0,
+   "openStake": 30,
+   "totalOdds": 13.800173,
+   "unitStake": 30,
+   "combLength": 3,
+   "finalStake": 30,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5030303487,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"4.5\"}",
+     "catId": 670,
+     "price": 2.6667,
+     "isLive": true,
+     "status": 0,
+     "champId": 3288,
+     "eventId": 18823431,
+     "sportId": 78,
+     "gameTime": "In progress",
+     "isBanker": false,
+     "marketId": 1905146638,
+     "eventDate": "2026-12-28T22:00:00Z",
+     "eventName": "Gian van Veen vs. Daryl Gurney",
+     "isVirtual": false,
+     "eventScore": "0:1",
+     "marketName": "Daryl Gurney total 180s",
+     "competitors": [
+      {
+       "id": 199931,
+       "name": "(omitido)"
+      },
+      {
+       "id": 52466,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 9,
+     "isBetBuilder": false,
+     "marketTypeId": 386,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5015964330,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\",\"29\":\"sa:player:nfl-1280316\",\"86\":\"NYG\"}",
+     "catId": 666,
+     "price": 2.25,
+     "isLive": false,
+     "status": 0,
+     "champId": 3281,
+     "eventId": 17115123,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900530036,
+     "eventDate": "2026-12-29T01:15:00Z",
+     "eventName": "NY Giants @ DET Lions",
+     "isVirtual": false,
+     "marketName": "Player receptions (incl. OT)",
+     "competitors": [
+      {
+       "id": 50093,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50099,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4345,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5050571649,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 2.3,
+     "isLive": false,
+     "status": 1,
+     "champId": 5363,
+     "eventId": 18890324,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1911745339,
+     "eventDate": "2026-12-28T21:35:00Z",
+     "eventName": "Mezlik, Simon vs. Jan Kabelka",
+     "isVirtual": false,
+     "eventScore": "0:3",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 3752519,
+       "name": "(omitido)"
+      },
+      {
+       "id": 356018,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 30,
+   "createdDate": "2026-12-28T21:15:54.49Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0,
+   "remainingTotalWin": 414.00519
+  }
+ ]
+}

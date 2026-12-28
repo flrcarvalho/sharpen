@@ -1750,7 +1750,7 @@
                casa === "betmartini" || casa === "vavada" ||
                casa === "kikobet" || casa === "tornadobet" || casa === "sportaza" ||
                casa === "99play" || casa === "velvetspin" ||
-               casa === "betbluff" || casa === "betarobet") {
+               casa === "betbluff" || casa === "betarobet" || casa === "weiss") {
       // Passivo + replay paginado (vb_inject). A lista NÃO carrega sozinha (a tela tem
       // "Mostrar mais apostas") e vem de 10 em 10 — o inject pagina por `pageNumber` nas duas
       // abas até `isLastPage`. SEM fallback de texto: os cards da VaideBet ficam colados num
@@ -1811,6 +1811,9 @@
       //
       // A Betaro Bet (s480) é a 15ª e a 3ª Altenar do ENSINO (pacote #9): `integration=apuesterapido4`,
       // o mesmo da Velvetspin (é da plataforma), host `betarobet.com`, conta em BRL.
+      //
+      // A Weiss (s486) é a 16ª, veio pelo ENSINO (pacote #13): `integration=weiss`. Como a Betpix365,
+      // a tela dispara SÓ o compacto e o inject busca o expandido. A casa manda `currency: "UST"` (USDT).
       blocos = await roboVBPassive(ctx);
     } else if (casa === "sportingbet" || casa === "betboo") {
       // Passivo + replay paginado (spb_inject, motor bwin/Entain — o primeiro deste motor
@@ -2182,6 +2185,12 @@
         sportaza:   { nome: "Sportaza",   hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
                       extra: vbRespostas === 0
                         ? " · abra Minhas apostas na tela e capture de novo; se persistir, refaça o login"
+                        : "" },
+        // Weiss: 16ª casa Altenar (s486), mesmo inject/contadores. Só dispara o compacto, então
+        // "nenhuma resposta" aqui é a tela do histórico que não foi aberta.
+        "weiss": { nome: "Weiss", hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,
+                      extra: vbRespostas === 0
+                        ? " · abra o histórico de apostas na tela e capture de novo; se persistir, refaça o login"
                         : "" },
         // Betaro Bet: 15ª casa Altenar (s480), mesmo inject/contadores.
         "betarobet": { nome: "Betaro Bet", hook: vbHookVivo, resp: vbRespostas, vistos: vbById.size,

@@ -358,8 +358,9 @@ _MOEDA_RE = re.compile(r"^Moeda:\s*(\S[^\r\n]*?)\s*$", re.MULTILINE)
 # real, real numa conta em dólar, moeda fora da tabela.
 _COMPATIVEIS = {
     "BRL": {"BRL", "R$"},
-    "USD": {"USD", "US$", "$", "USDT", "USDC"},
-    "USDT": {"USDT", "$", "USD", "US$", "USDC"},
+    # `UST` (s486): a sigla de 3 letras com que a Altenar manda o USDT (Weiss, ensino #13).
+    "USD": {"USD", "US$", "$", "USDT", "USDC", "UST"},
+    "USDT": {"USDT", "$", "USD", "US$", "USDC", "UST"},
     # s392. O `$` solto NÃO cabe no peso argentino: é a grafia das casas cripto em dólar, e
     # aceitá-lo calaria justamente o caso caro (dólar gravado como peso, ~1.600× menor).
     "EUR": {"EUR", "€"},
@@ -391,8 +392,10 @@ def moedas_do_texto(texto: str | None) -> list[str]:
 # USDC → USDT (decisão do Feca, 22/11/2026, s465): as duas são dólar cripto, e a cotação é a do
 # USDT/BRL. Sem isto a Sportsbet.io em USDC numa conta USDT acusava "a casa informou USDC" a cada
 # captura, e numa conta em real o USDC seria gravado como se fosse R$.
+# UST → USDT (s486): é como a Altenar escreve o USDT na Weiss (`currency: "UST"`, stake com 8
+# casas). Sem isto, conta cadastrada em real gravaria 50 USDT como R$ 50, sem aviso nenhum.
 _SIMBOLO = {"R$": "BRL", "US$": "USD", "€": "EUR", "A$": "AUD", "AU$": "AUD", "AR$": "ARS",
-            "USDC": "USDT"}
+            "USDC": "USDT", "UST": "USDT"}
 
 
 def moeda_do_cru(moeda_conta: str, moeda_cru: str | None) -> str | None:

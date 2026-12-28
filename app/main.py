@@ -445,6 +445,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # 15ª casa Altenar (s480), veio pelo ENSINO (pacote #9, Gabriel). Grafia da BASE: `Betaro Bet`
     # em `parceiros` e `casas_meta` (1 linha cada, 16/12/2026); nenhum bilhete. O host é betarobet.com.
     "BETAROBET":      "Betaro Bet",
+    # 16ª casa Altenar (s486), veio pelo ENSINO (pacote #13, Feca). A base não tinha a casa em
+    # tabela nenhuma (28/12/2026); vale a grafia da marca (`og:site_name` do site).
+    "WEISS":          "Weiss",
     "JOGODEOURO":     "Jogo de Ouro",
     "JONBET":         "Jonbet",
     "KINGPANDA":      "KingPanda",
@@ -1520,6 +1523,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     "BETBLUFF",
     # Betaro Bet (s480) — 15ª casa Altenar. Numérico de 10 dígitos (`5784598793`, pacote de ensino #9).
     "BETAROBET",
+    # Weiss (s486) — 16ª casa Altenar. Numérico de 10 dígitos (`5825922254`, pacote de ensino #13).
+    "WEISS",
     "PITACO",
     "NOVIBET",
     "SPORTINGBET",
@@ -3591,6 +3596,8 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            "CRAQUEVIP": "0.8.9", "ACERTAGOL": "0.8.9",
                            # JOGANO 0.8.10 (s484): antes o manifest não injeta o ot_inject em jogano.net.
                            "JOGANO": "0.8.10",
+                           # WEISS 0.8.11 (s486): antes o manifest não injeta o vb_inject em weiss.bet.
+                           "WEISS": "0.8.11",
                            # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
                            "DONBET": "0.8.7"}
 

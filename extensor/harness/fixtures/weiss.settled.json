@@ -1,0 +1,762 @@
+{
+ "isLastPage": true,
+ "bets": [
+  {
+   "id": 5831250362,
+   "type": 0,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "UST",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "totalOdds": 1.9,
+   "unitStake": 50,
+   "combLength": 1,
+   "finalStake": 50,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5052778674,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 1.9,
+     "isLive": false,
+     "status": 2,
+     "champId": 35507,
+     "eventId": 18879012,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1912498415,
+     "eventDate": "2026-12-28T21:30:00Z",
+     "eventName": "Jacek Oracz vs. Dominik Bartosik",
+     "isVirtual": false,
+     "eventScore": "2:3",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 2229934,
+       "name": "(omitido)"
+      },
+      {
+       "id": 3742389,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 50,
+   "createdDate": "2026-12-28T19:17:50.12Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5831250361,
+   "type": 0,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "UST",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "totalOdds": 2.3,
+   "unitStake": 43.11865384,
+   "combLength": 1,
+   "finalStake": 43.11865384,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5052547408,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 2.3,
+     "isLive": false,
+     "status": 2,
+     "champId": 35507,
+     "eventId": 18879075,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1912403428,
+     "eventDate": "2026-12-28T20:15:00Z",
+     "eventName": "Jakub Zochniak vs. Jakub Lamperski",
+     "isVirtual": false,
+     "eventScore": "3:1",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 224210,
+       "name": "(omitido)"
+      },
+      {
+       "id": 208411,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 43.11865384,
+   "createdDate": "2026-12-28T19:17:50.12Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5831243966,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "UST",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "totalOdds": 8.06265,
+   "unitStake": 30,
+   "combLength": 3,
+   "finalStake": 30,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5047962728,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"2.5\"}",
+     "catId": 641,
+     "price": 1.8696,
+     "isLive": false,
+     "status": 2,
+     "champId": 3239,
+     "eventId": 18792216,
+     "sportId": 70,
+     "isBanker": false,
+     "marketId": 1910881054,
+     "eventDate": "2026-12-28T19:15:00Z",
+     "eventName": "Bordeaux vs. Anglet",
+     "isVirtual": false,
+     "eventScore": "5:3",
+     "marketName": "Anglet total (incl. overtime and penalties)",
+     "competitors": [
+      {
+       "id": 48823,
+       "name": "(omitido)"
+      },
+      {
+       "id": 48826,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 16,
+     "isBetBuilder": false,
+     "marketTypeId": 415,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 13,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5048241325,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\"}",
+     "catId": 582,
+     "price": 1.875,
+     "isLive": false,
+     "status": 0,
+     "champId": 3152,
+     "eventId": 18594166,
+     "sportId": 66,
+     "isBanker": false,
+     "marketId": 1910984751,
+     "eventDate": "2026-12-28T20:45:00Z",
+     "eventName": "FC Porto vs. Nacional Madeira",
+     "isVirtual": false,
+     "eventScore": "2:1",
+     "marketName": "FC Porto total bookings",
+     "competitors": [
+      {
+       "id": 43772,
+       "name": "(omitido)"
+      },
+      {
+       "id": 47106,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 1,
+     "isBetBuilder": false,
+     "marketTypeId": 140,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 12,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5050588843,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 2.3,
+     "isLive": false,
+     "status": 1,
+     "champId": 5363,
+     "eventId": 18890314,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1911751789,
+     "eventDate": "2026-12-28T19:15:00Z",
+     "eventName": "Macurak, Michal vs. Michal Raska",
+     "isVirtual": false,
+     "eventScore": "1:3",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 2703442,
+       "name": "(omitido)"
+      },
+      {
+       "id": 353570,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 3,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 30,
+   "createdDate": "2026-12-28T19:14:40.97Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5830548420,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "UST",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "totalOdds": 6.045,
+   "unitStake": 22.91785714,
+   "combLength": 2,
+   "finalStake": 22.91785714,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5050602420,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "",
+     "catId": 1054,
+     "price": 1.95,
+     "isLive": false,
+     "status": 2,
+     "champId": 5363,
+     "eventId": 18890296,
+     "sportId": 77,
+     "isBanker": false,
+     "marketId": 1911756906,
+     "eventDate": "2026-12-28T15:15:00Z",
+     "eventName": "Radek Benes vs. Precek, Erik",
+     "isVirtual": false,
+     "eventScore": "2:3",
+     "marketName": "Winner",
+     "competitors": [
+      {
+       "id": 356230,
+       "name": "(omitido)"
+      },
+      {
+       "id": 2712780,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 34,
+     "isBetBuilder": false,
+     "marketTypeId": 186,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 1,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5034850853,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"0.5\",\"29\":\"sa:player:nhl-8474564\",\"86\":\"NSH\"}",
+     "catId": 638,
+     "price": 3.1,
+     "isLive": false,
+     "status": 0,
+     "champId": 3232,
+     "eventId": 18450738,
+     "sportId": 70,
+     "isBanker": false,
+     "marketId": 1906629533,
+     "eventDate": "2026-12-29T00:00:00Z",
+     "eventName": "NSH Predators @ FLA Panthers",
+     "isVirtual": false,
+     "marketName": "Goals Over/Under (incl. OT)",
+     "competitors": [
+      {
+       "id": 48700,
+       "name": "(omitido)"
+      },
+      {
+       "id": 48686,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 16,
+     "isBetBuilder": false,
+     "marketTypeId": 30083,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 22.91785714,
+   "createdDate": "2026-12-28T14:47:12.46Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5825938734,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "UST",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "totalOdds": 13.7764,
+   "unitStake": 40.74285714,
+   "combLength": 3,
+   "finalStake": 40.74285714,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5015238045,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\",\"29\":\"sa:player:nfl-1213340\",\"86\":\"ARI\"}",
+     "catId": 666,
+     "price": 3.1,
+     "isLive": false,
+     "status": 2,
+     "champId": 3281,
+     "eventId": 17114795,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900297120,
+     "eventDate": "2026-12-27T18:00:00Z",
+     "eventName": "ARZ Cardinals @ NO Saints",
+     "isVirtual": false,
+     "eventScore": "41:16",
+     "marketName": "Player passing touchdowns (incl. OT)",
+     "competitors": [
+      {
+       "id": 50105,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50100,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4336,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5016437355,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"2.5\",\"29\":\"sa:player:nfl-1389700\",\"86\":\"MIA\"}",
+     "catId": 666,
+     "price": 2.2,
+     "isLive": false,
+     "status": 2,
+     "champId": 3281,
+     "eventId": 17114794,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900665455,
+     "eventDate": "2026-12-27T18:00:00Z",
+     "eventName": "LA Chargers @ MIA Dolphins",
+     "isVirtual": false,
+     "eventScore": "20:22",
+     "marketName": "Player receptions Over/Under (incl. OT)",
+     "competitors": [
+      {
+       "id": 50091,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50076,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 767,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2502,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5021198022,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\",\"29\":\"sa:player:nfl-727279\",\"86\":\"SF\"}",
+     "catId": 666,
+     "price": 2.02,
+     "isLive": false,
+     "status": 1,
+     "champId": 3281,
+     "eventId": 17115000,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1902276028,
+     "eventDate": "2026-12-27T21:25:00Z",
+     "eventName": "SF 49ers @ KC Chiefs",
+     "isVirtual": false,
+     "eventScore": "20:9",
+     "marketName": "Player receptions (incl. OT)",
+     "competitors": [
+      {
+       "id": 50103,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50090,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4345,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40.74285714,
+   "createdDate": "2026-12-27T02:29:58.5Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5825928956,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 2,
+   "currency": "UST",
+   "totalWin": 0,
+   "bonusPart": 0,
+   "totalOdds": 10.798375,
+   "unitStake": 40,
+   "combLength": 3,
+   "finalStake": 40,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5015236015,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\",\"29\":\"sa:player:nfl-1131198\",\"86\":\"ARI\"}",
+     "catId": 666,
+     "price": 2.15,
+     "isLive": false,
+     "status": 1,
+     "champId": 3281,
+     "eventId": 17114795,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900296101,
+     "eventDate": "2026-12-27T18:00:00Z",
+     "eventName": "ARZ Cardinals @ NO Saints",
+     "isVirtual": false,
+     "eventScore": "41:16",
+     "marketName": "Player receptions (incl. OT)",
+     "competitors": [
+      {
+       "id": 50105,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50100,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4345,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5015337161,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\",\"29\":\"sa:player:nfl-1228691\",\"86\":\"TEN\"}",
+     "catId": 666,
+     "price": 2.05,
+     "isLive": false,
+     "status": 2,
+     "champId": 3281,
+     "eventId": 17114921,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900332413,
+     "eventDate": "2026-12-27T21:05:00Z",
+     "eventName": "TEN Titans @ LV Raiders",
+     "isVirtual": false,
+     "eventScore": "16:10",
+     "marketName": "Player passing touchdowns (incl. OT)",
+     "competitors": [
+      {
+       "id": 50084,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50088,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4336,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5015304406,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"7.5\",\"29\":\"sa:player:nfl-1062020\",\"86\":\"DAL\"}",
+     "catId": 666,
+     "price": 2.45,
+     "isLive": false,
+     "status": 2,
+     "champId": 3281,
+     "eventId": 17115098,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900316737,
+     "eventDate": "2026-12-28T01:20:00Z",
+     "eventName": "JAX Jaguars @ DAL Cowboys",
+     "isVirtual": false,
+     "eventScore": "24:30",
+     "marketName": "Player receptions (incl. OT)",
+     "competitors": [
+      {
+       "id": 50086,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50092,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4345,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 40,
+   "createdDate": "2026-12-27T02:24:34.54Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  },
+  {
+   "id": 5825922254,
+   "type": 1,
+   "bonus": 0,
+   "device": 0,
+   "status": 1,
+   "currency": "UST",
+   "totalWin": 451.02342846,
+   "bonusPart": 0,
+   "totalOdds": 14.76,
+   "unitStake": 30.55714285,
+   "combLength": 3,
+   "finalStake": 30.55714285,
+   "linesCount": 1,
+   "selections": [
+    {
+     "id": 5020816623,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"4.5\",\"29\":\"sa:player:nfl-1395319\",\"86\":\"TEN\"}",
+     "catId": 666,
+     "price": 2.05,
+     "isLive": false,
+     "status": 1,
+     "champId": 3281,
+     "eventId": 17114921,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1902123025,
+     "eventDate": "2026-12-27T21:05:00Z",
+     "eventName": "TEN Titans @ LV Raiders",
+     "isVirtual": false,
+     "eventScore": "16:10",
+     "marketName": "Player receptions Over/Under (incl. OT)",
+     "competitors": [
+      {
+       "id": 50084,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50088,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 767,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2502,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5016774704,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"1.5\",\"29\":\"sa:player:nfl-1454349\",\"86\":\"DAL\"}",
+     "catId": 666,
+     "price": 2.4,
+     "isLive": false,
+     "status": 1,
+     "champId": 3281,
+     "eventId": 17115098,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900780224,
+     "eventDate": "2026-12-28T01:20:00Z",
+     "eventName": "JAX Jaguars @ DAL Cowboys",
+     "isVirtual": false,
+     "eventScore": "24:30",
+     "marketName": "Player field goals Over/Under (incl. OT)",
+     "competitors": [
+      {
+       "id": 50086,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50092,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 769,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2502,
+     "childMarketTypeId": 0
+    },
+    {
+     "id": 5014752539,
+     "dbId": 10,
+     "name": "(omitido)",
+     "spec": "{\"1\":\"3.5\",\"29\":\"sa:player:nfl-1379904\",\"86\":\"CLE\"}",
+     "catId": 666,
+     "price": 3,
+     "isLive": false,
+     "status": 1,
+     "champId": 3281,
+     "eventId": 17176428,
+     "sportId": 75,
+     "isBanker": false,
+     "marketId": 1900128407,
+     "eventDate": "2026-12-27T18:00:00Z",
+     "eventName": "CLE Browns @ BAL Ravens",
+     "isVirtual": false,
+     "eventScore": "23:20",
+     "marketName": "Player receptions (incl. OT)",
+     "competitors": [
+      {
+       "id": 50083,
+       "name": "(omitido)"
+      },
+      {
+       "id": 50082,
+       "name": "(omitido)"
+      }
+     ],
+     "sportTypeId": 20,
+     "isBetBuilder": false,
+     "marketTypeId": 4345,
+     "isLiveOrVirtual": false,
+     "selectionTypeId": 2501,
+     "childMarketTypeId": 0
+    }
+   ],
+   "totalStake": 30.55714285,
+   "createdDate": "2026-12-27T02:20:28.21Z",
+   "cashOutValue": 0,
+   "initBonusPart": 0,
+   "bonusInsurance": 0,
+   "partialCashOut": 0,
+   "isCancelAllowed": false,
+   "partialCashouts": [],
+   "bonusPartPercent": 0
+  }
+ ]
+}

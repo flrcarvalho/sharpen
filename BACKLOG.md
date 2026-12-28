@@ -1664,7 +1664,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 11 pacotes (3.24 a 3.32, e o #8 da Jack)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 13 pacotes (3.24 a 3.34, e o #8 da Jack)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1744,6 +1744,10 @@ achado pelo auditor nem na leitura do 1º item. IA guia **não chamada** (nenhum
 Pacote #12 (Jogano, **Feca**, 20 respostas, 26/12): o 3º espelho da Oddsturbo (3.33). Rota,
 paginação e abertas completas (8 múltiplas); **nenhuma resolvida** (a aba veio vazia), o que só
 não trava porque a plataforma já é conhecida. Nada pessoal. IA guia **não chamada**: US$ 0,00.
+
+Pacote #13 (Weiss, **Feca**, 22 respostas, 28/12): espelho Altenar (3.34), com aberta, ganha e
+perdida. O gravador viu só a lista compacta; 10 das 12 apostas têm detalhe porque o Feca abriu uma a
+uma. Nada pessoal.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1954,6 +1958,18 @@ não muda nada para ela); (c) aviso ao grupo + nota da 0.8.10: **feitos
 em 26/12** (mensagem 5451, com Craque VIP e Acerta Gol juntas); (d) sair do `PRINT_LIBERADO`;
 (e) conferir como a Ficha lê o esporte `131506` (futebol americano sem escudo). **Feito em 26/12:**
 virada nas 3 listas da Railway (`audit_ficha_railway` verde) e botão Conectar provado em produção.
+
+### 3.34 Weiss (`weiss.bet`), ensinada pelo Feca em 28/12/2026 (pacote #13). **No SharpenUp 0.8.11, falta a 1ª captura real**
+
+Auditoria (`/sharpenup-ensino`): nada pessoal. **Espelho Altenar**, 16ª casa: `integration=weiss`,
+gateway `altenar2`, `en-GB`. A casa não existia na base; grafia `Weiss`, a da marca. Registrada na
+0.8.11 (s486): mesmo `vb_inject.js`/`formatTicketVB`/adaptador `vb` (10 de 10 crus aceitos),
+`CASAS_COM_FICHA` + `PRINT_LIBERADO`, versão mínima 0.8.11, harness `casos/weiss.mjs`,
+`CODIGO_EXEMPLO` `5825922254`. **Câmbio:** a casa manda `currency: "UST"` (USDT), que não estava na
+tabela; conta em real gravaria USDT como R$ sem aviso. Corrigido em `cambio._SIMBOLO`/`_COMPATIVEIS`.
+**Falta:** (a) a 1ª captura real, que confirma o **expandido** para esta casa (a gravação só viu o
+compacto) e o resto do `CASA_WEISS §14`; (b) aviso ao grupo + nota da 0.8.11 (pede o "pode mandar");
+(c) `semear_dicionario.py --aplicar` quando houver cru; (d) sair do `PRINT_LIBERADO`.
 
 ## 4. Dívida técnica medida
 
