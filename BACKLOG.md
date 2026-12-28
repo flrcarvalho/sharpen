@@ -2017,10 +2017,11 @@ A forma fixa do `Total` (`dicionario.descricao_perna`, s412) copia a linha da se
 
 ### 4.0zr Linha partida e termo colado: sobra em bilhete que a regravação não cobre (s485, 28/12/2026). **VIVA, medida**
 O defeito fechou na s485 (`4014c120`, `35e4b085`) e 46 linhas de dezembro foram regravadas. A regravação
-é ESTRITA: bilhete com UMA perna fora do dicionário fica inteiro como está. Sobram **15 linhas** que as
-consultas da s485 acharam: a 466857 (`Under 2.5.3.0 Gols`, o certo é `Under 2.75 Gols`), a 467305
-(`Brann0.0`) e 13 com a linha partida escrita como a casa escreve (`2.5,3.0`; ex.: 462276, 463458,
-466975). Depois de 31/12 a semente não toca mais em dezembro: ou se corrige à mão, ou ficam.
+é ESTRITA: bilhete com UMA perna fora do dicionário fica inteiro como está. As duas com erro de texto
+(466857 e 467305) foram corrigidas à mão na própria s485 (`correcoes.origem = script_s485`). Sobram **13
+linhas** com a linha partida escrita como a casa escreve (`2.5,3.0`; ex.: 462276, 463458, 466975), fora do
+padrão do MASTER_DESCRICAO 10.1.1. Depois de 31/12 a semente não toca mais em dezembro: ou se corrige à
+mão, ou ficam.
 
 ### 4.0zt Medir o Sonnet 5.6 contra o Sonnet 5 (s485, 28/12/2026). **VIVA, decisão do Feca depois da medição**
 O 5.6 (21/12) tem o mesmo preço do 5, com leitura de cache a US$ 0,10 em vez de 0,20. Nos 30 dias até
