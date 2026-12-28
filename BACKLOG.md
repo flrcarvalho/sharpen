@@ -69,40 +69,15 @@ dia; nada foi alterado em produção. Ordem = risco, o mais alto primeiro.
    voltar, troque a senha ANTES de reativar** (`/admin/usuarios/Lava/aprovar`): o hash
    público continua no histórico do repo e volta a valer junto com a conta.
 2. **Senha do Postgres sem rotação registrada, com proxy TCP público ligado** (→ §1.1).
-3. **Deploy que cai no healthcheck por lock do schema, em silêncio** (→ §4.0f-b). Não derruba
-   o site, mas o commit não chega à produção e ninguém é avisado.
+3. Deploy que cai no healthcheck: **aviso no ar na s485** (28/12); resta a causa (→ §4.0f-b).
 4. **CI: o commit que sobe a versão da extensão pula todos os gates** (→ §4.0f).
-5. **PTAX:** resolvido na prática; sobra um alarme (→ item PTAX logo abaixo).
+5. PTAX: **fechado na s485** (alarme de 3 dias úteis no `app/aviso_diario.py`).
 
-**Retomada (s479, parou em 15/12 com outra sessão segurando o banco).** Itens 3 e 5 estão
-PRONTOS no ramo `espera/s479-alertas` (`ca0fa64`, no origin, sem deploy): `app/alerta_deploy.py`
-(webhook `POST /railway/webhook/{segredo}` → Telegram do Feca em `Deployment.failed/crashed/oom_killed`)
-e o alarme de PTAX com 3 dias úteis no `app/aviso_diario.py`, com testes. Ordem, com o banco
-LIVRE (`pg_stat_activity` sem transação aberta) e sem outra sessão dando push: (a) criar
-`RAILWAY_WEBHOOK_SEGREDO` no `extrator` com `--skip-deploys`; (b) juntar o ramo no `main` e
-conferir o deploy SUCCESS; (c) `test-webhook` em `https://www.sharpen.bet/railway/webhook/<segredo>`
-e `create-webhook` nos 3 eventos; (d) só então o item 2 pelo runbook. **Antes do item 2, falta
-confirmar que nenhum dos outros 9 projetos da Railway usa este Postgres** (a leitura das
-variáveis deles foi barrada pela verificação de permissões). Depois do merge, remover o
-worktree `Planilhador-s479`.
+**Retomada do item 2:** pelo runbook, com o banco livre. **Antes, falta confirmar que nenhum dos outros 9
+projetos da Railway usa este Postgres** (a leitura das variáveis deles foi barrada pela verificação de
+permissões).
 
 ### Bloqueado por ação humana (não é bilhete)
-
-- **PTAX: semear a `cotacao_ptax` de forma automatica (s458, 18/11/2026).** O firewall do BCB
-  recusa o IP de saida da Railway (`152.55.178.94`, `200 text/html` "Request Rejected"). Saida
-  aplicada (b): o servidor le o PTAX gravado no Postgres quando o BCB recusa, e o
-  `scripts/semear_ptax.py` grava a partir de uma maquina que alcanca o BCB. **O fallback cobre so
-  10 dias alem do ultimo dia gravado** (`_RECUO_MAX_DIAS`); depois disso a linha volta a ser
-  recusada, com o motivo no log.
-  **Estado em 13/12 (s479): a semeadura a mao deixou de ser necessaria.** O BCB recusa a
-  Railway de forma INTERMITENTE, nao sempre: perto das 13h BRT uma chamada passa e o proprio
-  servidor grava o dia no Postgres (log `httpx ... olinda ... 200` as 16:19Z de 11/12, mesmo
-  segundo do `gravada_em`); no resto do dia le do banco (centenas de `PTAX ... lido do banco
-  (BCB recusou)` na noite de 13/12). De 18/11 a 11/12 estao os 17 dias uteis, nas 3 moedas,
-  sem buraco. Nenhuma tarefa agendada na maquina do Feca grava isso. **Risco que sobra:** se
-  o BCB fechar de vez, o fallback segura 10 dias e depois a conversao recusa em silencio.
-  **Proposta:** alarme no Telegram (`TELEGRAM_ALERTA_*` ja existe) quando `max(data)` de
-  `cotacao_ptax` ficar 3 dias uteis atras. O item fecha quando o alarme existir.
 
 - **Ficha (s411): conferir a 1ª captura de cada casa VIRADA.** Em 12/10 ~19h40 UTC viraram
   MyStake, DEX, Bet Panda, Duel, Shuffle, Vavada, BetMartini e Megapari
@@ -1975,7 +1950,7 @@ mesmo `ot_inject.js`/`formatTicketOT`/adaptador `ot` (8 de 8 crus aceitos), `CAS
 `CODIGO_EXEMPLO` `RCMY7YE3`. **A amostra só tem abertas:** a ganha e a perdida do harness são
 sintéticas, declaradas. **Falta:** (a) a 1ª captura real, com resolvidas (`CASA_JOGANO §14`);
 (b) rodar `semear_dicionario.py --aplicar` quando houver cru da casa (não rodado em 26/12: sem cru
-não muda nada para ela, e a semente regrava descrições com o defeito do 4.0zr); (c) aviso ao grupo + nota da 0.8.10: **feitos
+não muda nada para ela); (c) aviso ao grupo + nota da 0.8.10: **feitos
 em 26/12** (mensagem 5451, com Craque VIP e Acerta Gol juntas); (d) sair do `PRINT_LIBERADO`;
 (e) conferir como a Ficha lê o esporte `131506` (futebol americano sem escudo). **Feito em 26/12:**
 virada nas 3 listas da Railway (`audit_ficha_railway` verde) e botão Conectar provado em produção.
@@ -2040,8 +2015,12 @@ A forma fixa do `Total` (`dicionario.descricao_perna`, s412) copia a linha da se
 ### 4.0zq `virada_log.pela_ficha` não conta o que a Ficha grava pela ROTA DO CRU (s465, 15/12/2026). **VIVA, medida**
 `pela_ficha` conta só o que a Ficha resolve DENTRO do `/extrair` (`resolver_no_extrair`). Quando o cru chega antes do texto, a rota do cru (`virada.gravar_aceitas`) grava primeiro, e no `/extrair` a aposta já está no banco: entra em `ja_no_banco`. GiroCerto: `pela_ficha = 0` todo dia desde 02/12. Prova (Jonathan, 14/12): a rota do cru marcou 10 códigos `ficha` às 11:51:54 e gravou as linhas com `origem='ficha'`; o log das 11:52:01 saiu com `pela_ficha 0`, `ja_no_banco 32`. Semana 07 a 13/12, `pela_ficha` do log × decisões `ficha` na `ficha_virada` (aproximado: a `ficha_virada` guarda só o último estado): 20BET 64 × 238, Stake.com 150 × 276, Oddsturbo 58 × 171, GiroCerto 0 × 31, Cloudbet 1 × 22. A medição diária da consultoria lê esse campo. Falta: contador EXATO da rota do cru no `virada_log`, e a **Thunderpick ao contrário** (286 no log × 0 decisões na `ficha_virada`), não investigada.
 
-### 4.0zr Linha asiática partida vira `2.5.3.0` na regravação da semente (s465, 16/12/2026). **VIVA, medida; sem diff até 21/12**
-A Oddsturbo escreve a linha partida com vírgula (`Linha Asiática (Gols) - Mais de 2.5,3.0`). Com o ` x ` no ar (`b42c678`) o jogo passou a ser lido, a forma estrita do dicionário passou a cobrir essas pernas e a regravação da semente da madrugada de 16/12 (`dicionario.regravar_mes`, 04:42 a 05:33 UTC) trocou a descrição pela forma `{ou}`, que leu a vírgula como decimal: `Over 2.5.3.0 Gols`, `Under 0.5.1.0 Gols 1º Tempo`. **12 linhas da Oddsturbo** (461905, 462177, 462834, 463096, 463294, 463363, 463366, 463367, 463368, 463460, 463595, 463741), todas de dezembro, todas com o antes CERTO em `correcoes` (`origem='ficha'`, `valor_anterior`). Query: `descricao ~ '[0-9]\.[0-9]+\.[0-9]'` nas linhas da Ficha; nenhuma outra casa. Mesma família da 4.0zp (separador decimal da linha copiado da seleção da casa). Falta decidir: a forma do MASTER para linha partida e se as 12 voltam ao `valor_anterior`.
+### 4.0zr Linha partida e termo colado: sobra em bilhete que a regravação não cobre (s485, 28/12/2026). **VIVA, medida**
+O defeito fechou na s485 (`4014c120`, `35e4b085`) e 46 linhas de dezembro foram regravadas. A regravação
+é ESTRITA: bilhete com UMA perna fora do dicionário fica inteiro como está. Sobram **15 linhas** que as
+consultas da s485 acharam: a 466857 (`Under 2.5.3.0 Gols`, o certo é `Under 2.75 Gols`), a 467305
+(`Brann0.0`) e 13 com a linha partida escrita como a casa escreve (`2.5,3.0`; ex.: 462276, 463458,
+466975). Depois de 31/12 a semente não toca mais em dezembro: ou se corrige à mão, ou ficam.
 
 ### 4.0zs Oddsturbo: `Time da Casa`/`Time Visitante` no texto da casa (D40) com o jogo já conhecido (s465, 16/12/2026). **VIVA, medida**
 Depois da regravação de 15 e 16/12, **32 linhas da Oddsturbo de dezembro** têm o `[A v B]` e ainda dizem `Time da Casa`/`Time Visitante` (mais a 462031, que a Ficha recusa). Estão entre as 220 que só ganharam o colchete, então a Ficha de HOJE escreve assim (D40, texto da casa: `Total de Gols - Time da Casa - Mais de 1.5 [Nancy v Clermont]`). Em 4 o termo é o nome do mercado (`O Time da Casa Não Sofre Gols - Sim`), e esse fica. Nos 16 aprovados em 15/12 a troca pelo nome do time saiu da Ficha; por que nesses 32 não sai **não foi investigado** (hipótese: cru diferente). Lista: `descricao ~ 'Time (da Casa|Visitante)'`, casa Oddsturbo, origem ficha.
@@ -2199,9 +2178,9 @@ descartado (filas em memória; o LISTEN não trava tabela). Nada aberto no banco
 **Vai voltar a acontecer** sempre que houver push durante script de banco ou transação longa.
 O dano é silencioso: o commit fica fora do ar (em 13/12 a home ficou ~3 h com a nota velha até
 o deploy das 19:46Z) e os pushes seguintes só de docs são SKIPPED, então nada reaplica.
-**Proposta:** (a) regra já existente, reforçar no runbook de scripts: nada de push com script
-de banco rodando; (b) alerta no Telegram quando um deploy terminar FAILED (webhook da Railway
-ou o vigia checando `/extensao/versao` × HEAD).
+**No ar desde a s485 (28/12/2026):** webhook da Railway (`Deployment.failed/crashed/oom_killed`) →
+`app/alerta_deploy.py` → Telegram do Feca. O aviso cobre o silêncio, não a causa. **Falta:** reforçar no
+runbook de scripts que não há push com script de banco rodando.
 
 ### 4.0i Betcoin e Betrebels: validar ao vivo e trocar a fixture emprestada (s395). **VIVA, só no harness**
 
