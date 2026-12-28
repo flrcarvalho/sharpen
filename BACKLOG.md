@@ -1969,7 +1969,8 @@ gateway `altenar2`, `en-GB`. A casa não existia na base; grafia `Weiss`, a da m
 tabela; conta em real gravaria USDT como R$ sem aviso. Corrigido em `cambio._SIMBOLO`/`_COMPATIVEIS`.
 **Falta:** (a) a 1ª captura real, que confirma o **expandido** para esta casa (a gravação só viu o
 compacto) e o resto do `CASA_WEISS §14`; (b) aviso ao grupo + nota da 0.8.11 (pede o "pode mandar");
-(c) `semear_dicionario.py --aplicar` quando houver cru; (d) sair do `PRINT_LIBERADO`.
+(c) `semear_dicionario.py --aplicar` quando houver cru; (d) sair do `PRINT_LIBERADO`. **Feito em 28/12:**
+virada nas 3 listas da Railway (`audit_ficha_railway` verde, deploy `936e0a2c`) e botão Conectar provado em produção.
 
 ## 4. Dívida técnica medida
 
