@@ -300,6 +300,15 @@
   ],
   "sharpenup": [
     {
+      "id": "su-0812",
+      "v": "v0.8.12",
+      "data": "2026-12-30",
+      "texto": "**Ivibet** entrou na captura automática.",
+      "itens": [
+        "Atualize o SharpenUp para a 0.8.12 em sharpen.bet/extensao, recarregue o painel do Sharpen (Ctrl+Shift+R) e a aba da Ivibet, e capture pela extensão com o histórico de apostas aberto."
+      ]
+    },
+    {
       "id": "su-0810",
       "v": "v0.8.10",
       "data": "2026-12-26",

@@ -1987,6 +1987,8 @@ aberto; a base não tinha nenhum da Vave nem da 20bet.
 **Falta:** (a) a 1ª captura real, com uma perdida, e o resto do `CASA_IVIBET §14`; (b)
 `semear_dicionario.py --aplicar` quando houver cru (`Cantos 1x2` ainda não está no dicionário);
 (c) sair do `PRINT_LIBERADO`; (d) a limpeza do gravador apagar JWT no corpo da resposta.
+**Feito em 30/12:** virada nas 3 listas da Railway (deploy `905d7bdf`), botão Conectar provado em produção,
+aviso ao grupo (mensagem 5452) e nota da 0.8.12, só com a Ivibet: a Weiss (3.34) segue sem aviso.
 
 ## 4. Dívida técnica medida
 
