@@ -62,6 +62,7 @@ const CASA_ICONS={
   '1win':'https://www.google.com/s2/favicons?sz=128&domain=1win.io',
   'Vave':'https://www.google.com/s2/favicons?sz=128&domain=vave.com',
   '20bet':'https://www.google.com/s2/favicons?sz=128&domain=20bet.com',
+  'Ivibet':'https://www.google.com/s2/favicons?sz=128&domain=ivibet.com',   // s487, ensino #14 e #15
   'Sportsbet.io':'https://www.google.com/s2/favicons?sz=128&domain=sportsbet.io',
   'Stake.com':'https://www.google.com/s2/favicons?sz=128&domain=stake.com',
   'Thunderpick':'https://www.google.com/s2/favicons?sz=128&domain=thunderpick.io',
@@ -210,6 +211,7 @@ const HOUSE_DOMAIN={
   '1win':'1win.io',
   'Vave':'vave.com',
   '20bet':'20bet.com',
+  'Ivibet':'ivibet.com',   // s487, espelho da Vave
   'Sportsbet.io':'sportsbet.io',
   'Stake.com':'stake.com',
   'Thunderpick':'thunderpick.io',

@@ -1,0 +1,1696 @@
+[
+ {
+  "codigo": "18317419",
+  "cru": {
+   "bet": {
+    "id": 18317419,
+    "ts": 1798631587,
+    "win": 0,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 2.72,
+    "amount": 150,
+    "bet_id": "18317419",
+    "number": 9,
+    "status": 0,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": null,
+     "errorCode": 16,
+     "errorMessage": "Not found active odds for this bet"
+    },
+    "details": [
+     {
+      "id": "39884605",
+      "raw": "{}",
+      "odds": "2.7200",
+      "type": 0,
+      "value": 2.72,
+      "result": null,
+      "status": 0,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12880436,
+      "marketId": 1084,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1075260,
+      "outcomeId": 1714,
+      "variantId": null,
+      "event_time": "2026-12-30 12:00:00",
+      "marketType": 1,
+      "specifiers": "hcp=23.5",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2474774"
+     }
+    ],
+    "winFull": 0,
+    "betMaker": [],
+    "couponId": 18113302,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "6",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": true,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 408,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 408
+    },
+    "count_bets": 1,
+    "finishedAt": null,
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12880436",
+     "ts": 1798632000,
+     "name": "Mandante D - Visitante D",
+     "time": "2026-12-30 12:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "0",
+     "status": 2,
+     "sport_id": "2",
+     "isTopLive": "1",
+     "league_id": "1075260",
+     "competitor1Id": "326126",
+     "competitor2Id": "332685",
+     "vendorEventId": "2474774"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 326126,
+     "name": "Mandante D",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 332685,
+     "name": "Visitante D",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1075260,
+     "top": "0",
+     "name": "Turkey. Super League. Women",
+     "type": "0",
+     "order": "1",
+     "express": "1",
+     "flagURL": null,
+     "topLive": "0",
+     "flagCode": null,
+     "sport_id": "2",
+     "defaultSlug": "turkey-super-league-women",
+     "sportCategoryId": "3061",
+     "translationSlug": "turkey-super-league-women"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 3061,
+     "flag": "TR",
+     "name": "Turkey",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/tr.svg",
+     "sportId": 2,
+     "countryId": 228,
+     "countryCode": "TR"
+    }
+   ],
+   "sports": [
+    {
+     "id": 2,
+     "name": "Basquetebol",
+     "type": 0,
+     "alias": "basketball",
+     "cashoutDelay": 4,
+     "providerName": "basketball",
+     "outrightsCount": 17,
+     "lineEventsCount": 218,
+     "liveEventsCount": 21,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12880436,
+     "periods": [
+      {
+       "type": null,
+       "number": 1,
+       "team1Score": 20,
+       "team2Score": 19,
+       "matchStatusCode": 1
+      }
+     ],
+     "team1Score": 20,
+     "team2Score": 19,
+     "matchStatusId": 13
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "1084": "Handicap (incluindo prolongamento)"
+    },
+    "selecoes": {
+     "1714": "{$competitor1} ({+hcp})"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18313097",
+  "cru": {
+   "bet": {
+    "id": 18313097,
+    "ts": 1798589794,
+    "win": 0,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 2.7,
+    "amount": 150,
+    "bet_id": "18313097",
+    "number": 8,
+    "status": 0,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": null,
+     "errorCode": 20,
+     "errorMessage": "Bet cashout is not available for this specifier"
+    },
+    "details": [
+     {
+      "id": "39876801",
+      "raw": "{}",
+      "odds": "2.7000",
+      "type": 0,
+      "value": 2.7,
+      "result": null,
+      "status": 0,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12902846,
+      "marketId": 190,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1073171,
+      "outcomeId": 12,
+      "variantId": null,
+      "event_time": "2026-12-31 00:00:00",
+      "marketType": 1,
+      "specifiers": "total=3",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2480333"
+     }
+    ],
+    "winFull": 0,
+    "betMaker": [],
+    "couponId": 18109021,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "6",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": true,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 405,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 405
+    },
+    "count_bets": 1,
+    "finishedAt": null,
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12902846",
+     "ts": 1798675200,
+     "name": "Mandante H - Visitante H",
+     "time": "2026-12-31 00:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "0",
+     "status": 0,
+     "sport_id": "1",
+     "isTopLive": "1",
+     "league_id": "1073171",
+     "competitor1Id": "316873",
+     "competitor2Id": "315644",
+     "vendorEventId": "2480333"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 315644,
+     "name": "Visitante H",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 316873,
+     "name": "Mandante H",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1073171,
+     "top": "0",
+     "name": "Jamaica. National Premier League",
+     "type": "0",
+     "order": "2",
+     "express": "1",
+     "flagURL": null,
+     "topLive": "0",
+     "flagCode": null,
+     "sport_id": "1",
+     "defaultSlug": "jamaica-national-premier-league",
+     "sportCategoryId": "2942",
+     "translationSlug": "jamaica-national-premier-league"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 2942,
+     "flag": "JM",
+     "name": "Jamaica",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/jm.svg",
+     "sportId": 1,
+     "countryId": 111,
+     "countryCode": "JM"
+    }
+   ],
+   "sports": [
+    {
+     "id": 1,
+     "name": "Futebol",
+     "type": 0,
+     "alias": "football",
+     "cashoutDelay": 3,
+     "providerName": "football",
+     "outrightsCount": 104,
+     "lineEventsCount": 940,
+     "liveEventsCount": 28,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12902846,
+     "periods": [],
+     "team1Score": 0,
+     "team2Score": 0,
+     "matchStatusId": 0
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "190": "{$competitor1} total"
+    },
+    "selecoes": {
+     "12": "mais de {total}"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18312517",
+  "cru": {
+   "bet": {
+    "id": 18312517,
+    "ts": 1798585859,
+    "win": 0,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 1.8,
+    "amount": 150,
+    "bet_id": "18312517",
+    "number": 7,
+    "status": 0,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": null,
+     "errorCode": 20,
+     "errorMessage": "Bet cashout is not available for this specifier"
+    },
+    "details": [
+     {
+      "id": "39875624",
+      "raw": "{}",
+      "odds": "1.8000",
+      "type": 0,
+      "value": 1.8,
+      "result": null,
+      "status": 0,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12867051,
+      "marketId": 557,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1070687,
+      "outcomeId": 1714,
+      "variantId": null,
+      "event_time": "2026-12-30 16:00:00",
+      "marketType": 1,
+      "specifiers": "hcp=-1",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2471215"
+     }
+    ],
+    "winFull": 0,
+    "betMaker": [],
+    "couponId": 18108442,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "6",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": true,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 270,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 270
+    },
+    "count_bets": 1,
+    "finishedAt": null,
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12867051",
+     "ts": 1798646400,
+     "name": "Mandante C - Visitante C",
+     "time": "2026-12-30 16:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "0",
+     "status": 0,
+     "sport_id": "1",
+     "isTopLive": "1",
+     "league_id": "1070687",
+     "competitor1Id": "304613",
+     "competitor2Id": "288449",
+     "vendorEventId": "2471215"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 288449,
+     "name": "Visitante C",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 304613,
+     "name": "Mandante C",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1070687,
+     "top": "0",
+     "name": "Jordan. Premier League",
+     "type": "0",
+     "order": "3",
+     "express": "1",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/jo.svg",
+     "topLive": "1",
+     "flagCode": "JO",
+     "sport_id": "1",
+     "defaultSlug": "jordan-premier-league",
+     "sportCategoryId": "2753",
+     "translationSlug": "jordan-premier-league"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 2753,
+     "flag": "JO",
+     "name": "Jordan",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/jo.svg",
+     "sportId": 1,
+     "countryId": 114,
+     "countryCode": "JO"
+    }
+   ],
+   "sports": [
+    {
+     "id": 1,
+     "name": "Futebol",
+     "type": 0,
+     "alias": "football",
+     "cashoutDelay": 3,
+     "providerName": "football",
+     "outrightsCount": 104,
+     "lineEventsCount": 940,
+     "liveEventsCount": 28,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12867051,
+     "periods": [],
+     "team1Score": 0,
+     "team2Score": 0,
+     "matchStatusId": 0
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "557": "Handicap"
+    },
+    "selecoes": {
+     "1714": "{$competitor1} ({+hcp})"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18312209",
+  "cru": {
+   "bet": {
+    "id": 18312209,
+    "ts": 1798583319,
+    "win": 0,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 1.7,
+    "amount": 150,
+    "bet_id": "18312209",
+    "number": 6,
+    "status": 0,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": 144.5,
+     "errorCode": null,
+     "errorMessage": null
+    },
+    "details": [
+     {
+      "id": "39874980",
+      "raw": "{}",
+      "odds": "1.7000",
+      "type": 0,
+      "value": 1.7,
+      "result": null,
+      "status": 0,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12892289,
+      "marketId": 262,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1075181,
+      "outcomeId": 5,
+      "variantId": null,
+      "event_time": "2026-12-30 19:30:00",
+      "marketType": 1,
+      "specifiers": "",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2477792"
+     }
+    ],
+    "winFull": 0,
+    "betMaker": [],
+    "couponId": 18108136,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "6",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": true,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 255,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 255
+    },
+    "count_bets": 1,
+    "finishedAt": null,
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12892289",
+     "ts": 1798659000,
+     "name": "Mandante G - Visitante G",
+     "time": "2026-12-30 19:30:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "0",
+     "status": 0,
+     "sport_id": "2",
+     "isTopLive": "1",
+     "league_id": "1075181",
+     "competitor1Id": "326508",
+     "competitor2Id": "327765",
+     "vendorEventId": "2477792"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 326508,
+     "name": "Mandante G",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 327765,
+     "name": "Visitante G",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1075181,
+     "top": "0",
+     "name": "Italy. Serie A2",
+     "type": "0",
+     "order": "3",
+     "express": "1",
+     "flagURL": null,
+     "topLive": "1",
+     "flagCode": null,
+     "sport_id": "2",
+     "defaultSlug": "italy-serie-a2",
+     "sportCategoryId": "3089",
+     "translationSlug": "italy-serie-a2"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 3089,
+     "flag": "IT",
+     "name": "Italy",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/it.svg",
+     "sportId": 2,
+     "countryId": 110,
+     "countryCode": "IT"
+    }
+   ],
+   "sports": [
+    {
+     "id": 2,
+     "name": "Basquetebol",
+     "type": 0,
+     "alias": "basketball",
+     "cashoutDelay": 4,
+     "providerName": "basketball",
+     "outrightsCount": 17,
+     "lineEventsCount": 218,
+     "liveEventsCount": 21,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12892289,
+     "periods": [],
+     "team1Score": 0,
+     "team2Score": 0,
+     "matchStatusId": 0
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "262": "Vencedor (incluindo prolongamento)"
+    },
+    "selecoes": {
+     "5": "{$competitor2}"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18312052",
+  "cru": {
+   "bet": {
+    "id": 18312052,
+    "ts": 1798582402,
+    "win": 0,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 1.99,
+    "amount": 150,
+    "bet_id": "18312052",
+    "number": 5,
+    "status": 0,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": 110.31,
+     "errorCode": null,
+     "errorMessage": null
+    },
+    "details": [
+     {
+      "id": "39874600",
+      "raw": "{}",
+      "odds": "1.9900",
+      "type": 0,
+      "value": 1.99,
+      "result": null,
+      "status": 0,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12435595,
+      "marketId": 1084,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1008920,
+      "outcomeId": 1715,
+      "variantId": null,
+      "event_time": "2026-12-30 17:00:00",
+      "marketType": 1,
+      "specifiers": "hcp=-28.5",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "sr:match:72902506"
+     }
+    ],
+    "winFull": 0,
+    "betMaker": [],
+    "couponId": 18107979,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "1",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": true,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 298.5,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 298.5
+    },
+    "count_bets": 1,
+    "finishedAt": null,
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12435595",
+     "ts": 1798650000,
+     "name": "Mandante A - Visitante A",
+     "time": "2026-12-30 17:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "1",
+     "status": 0,
+     "sport_id": "2",
+     "isTopLive": "1",
+     "league_id": "1008920",
+     "competitor1Id": "38350",
+     "competitor2Id": "34151",
+     "vendorEventId": "sr:match:72902506"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 34151,
+     "name": "Visitante A",
+     "gender": 1,
+     "players": [],
+     "ageGroup": null,
+     "countryId": 177,
+     "abbreviation": ""
+    },
+    {
+     "id": 38350,
+     "name": "Mandante A",
+     "gender": 1,
+     "players": [],
+     "ageGroup": null,
+     "countryId": 228,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1008920,
+     "top": "1",
+     "name": "Eurocup",
+     "type": "0",
+     "order": "18",
+     "express": "1",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/basket-eurocup.svg",
+     "topLive": "1",
+     "flagCode": "basket-eurocup.svg",
+     "sport_id": "2",
+     "defaultSlug": "eurocup",
+     "sportCategoryId": "228",
+     "translationSlug": "eurocup"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 228,
+     "flag": null,
+     "name": "Internacional",
+     "flagURL": null,
+     "sportId": 2,
+     "countryId": 0,
+     "countryCode": null
+    }
+   ],
+   "sports": [
+    {
+     "id": 2,
+     "name": "Basquetebol",
+     "type": 0,
+     "alias": "basketball",
+     "cashoutDelay": 4,
+     "providerName": "basketball",
+     "outrightsCount": 17,
+     "lineEventsCount": 218,
+     "liveEventsCount": 21,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12435595,
+     "periods": [],
+     "team1Score": null,
+     "team2Score": null,
+     "matchStatusId": 0
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "1084": "Handicap (incluindo prolongamento)"
+    },
+    "selecoes": {
+     "1715": "{$competitor2} ({-hcp})"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18312049",
+  "cru": {
+   "bet": {
+    "id": 18312049,
+    "ts": 1798582379,
+    "win": 112.55,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "1",
+    "type": 1,
+    "isVip": false,
+    "value": 4.34,
+    "amount": 150,
+    "bet_id": "18312049",
+    "number": 4,
+    "status": 8,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": null,
+     "errorCode": 6,
+     "errorMessage": "This bet already settled"
+    },
+    "details": [
+     {
+      "id": "39874595",
+      "raw": "{}",
+      "odds": "2.1800",
+      "type": 0,
+      "value": 2.18,
+      "result": null,
+      "status": 8,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12822269,
+      "marketId": 367,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1113267,
+      "outcomeId": 3,
+      "variantId": null,
+      "event_time": "2026-12-30 20:15:00",
+      "marketType": 1,
+      "specifiers": "",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2459661"
+     },
+     {
+      "id": "39874596",
+      "raw": "{}",
+      "odds": "1.9900",
+      "type": 0,
+      "value": 1.99,
+      "result": null,
+      "status": 8,
+      "cashOut": 0,
+      "context": "[]",
+      "event_id": 12435595,
+      "marketId": 1084,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1008920,
+      "outcomeId": 1715,
+      "variantId": null,
+      "event_time": "2026-12-30 17:00:00",
+      "marketType": 1,
+      "specifiers": "hcp=-28.5",
+      "actualValue": 0,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "sr:match:72902506"
+     }
+    ],
+    "winFull": 112.55,
+    "betMaker": [],
+    "couponId": 18107976,
+    "currency": "BRL",
+    "typeName": "Acumulador",
+    "vendorId": "1",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": false,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 651,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 651
+    },
+    "count_bets": 2,
+    "finishedAt": "2026-12-29 22:13:13",
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": 112.55,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": "37.450000000",
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12822269",
+     "ts": 1798661700,
+     "name": "Mandante B - Visitante B",
+     "time": "2026-12-30 20:15:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "1",
+     "status": 0,
+     "sport_id": "1",
+     "isTopLive": "1",
+     "league_id": "1113267",
+     "competitor1Id": "297569",
+     "competitor2Id": "322439",
+     "vendorEventId": "2459661"
+    },
+    {
+     "id": "12435595",
+     "ts": 1798650000,
+     "name": "Mandante A - Visitante A",
+     "time": "2026-12-30 17:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "1",
+     "status": 0,
+     "sport_id": "2",
+     "isTopLive": "1",
+     "league_id": "1008920",
+     "competitor1Id": "38350",
+     "competitor2Id": "34151",
+     "vendorEventId": "sr:match:72902506"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 34151,
+     "name": "Visitante A",
+     "gender": 1,
+     "players": [],
+     "ageGroup": null,
+     "countryId": 177,
+     "abbreviation": ""
+    },
+    {
+     "id": 38350,
+     "name": "Mandante A",
+     "gender": 1,
+     "players": [],
+     "ageGroup": null,
+     "countryId": 228,
+     "abbreviation": ""
+    },
+    {
+     "id": 297569,
+     "name": "Mandante B",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 322439,
+     "name": "Visitante B",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1113267,
+     "top": "1",
+     "name": "Portugal. Primeira Liga",
+     "type": "0",
+     "order": "29",
+     "express": "1",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/portugal-premier-league.svg",
+     "topLive": "1",
+     "flagCode": "portugal-premier-league.svg",
+     "sport_id": "1",
+     "defaultSlug": "portugal-primeira-liga",
+     "sportCategoryId": "2720",
+     "translationSlug": "portugal-primeira-liga"
+    },
+    {
+     "id": 1008920,
+     "top": "1",
+     "name": "Eurocup",
+     "type": "0",
+     "order": "18",
+     "express": "1",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/basket-eurocup.svg",
+     "topLive": "1",
+     "flagCode": "basket-eurocup.svg",
+     "sport_id": "2",
+     "defaultSlug": "eurocup",
+     "sportCategoryId": "228",
+     "translationSlug": "eurocup"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 228,
+     "flag": null,
+     "name": "Internacional",
+     "flagURL": null,
+     "sportId": 2,
+     "countryId": 0,
+     "countryCode": null
+    },
+    {
+     "id": 2720,
+     "flag": "PT",
+     "name": "Portugal",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/pt.svg",
+     "sportId": 1,
+     "countryId": 178,
+     "countryCode": "PT"
+    }
+   ],
+   "sports": [
+    {
+     "id": 2,
+     "name": "Basquetebol",
+     "type": 0,
+     "alias": "basketball",
+     "cashoutDelay": 4,
+     "providerName": "basketball",
+     "outrightsCount": 17,
+     "lineEventsCount": 218,
+     "liveEventsCount": 21,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    },
+    {
+     "id": 1,
+     "name": "Futebol",
+     "type": 0,
+     "alias": "football",
+     "cashoutDelay": 3,
+     "providerName": "football",
+     "outrightsCount": 104,
+     "lineEventsCount": 940,
+     "liveEventsCount": 28,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12435595,
+     "periods": [],
+     "team1Score": null,
+     "team2Score": null,
+     "matchStatusId": 0
+    },
+    {
+     "clock": null,
+     "eventId": 12822269,
+     "periods": [],
+     "team1Score": 0,
+     "team2Score": 0,
+     "matchStatusId": 0
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "367": "Cantos 1x2",
+     "1084": "Handicap (incluindo prolongamento)"
+    },
+    "selecoes": {
+     "3": "{$competitor2}",
+     "1715": "{$competitor2} ({-hcp})"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18304428",
+  "cru": {
+   "bet": {
+    "id": 18304428,
+    "ts": 1798546952,
+    "win": 330,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 2.2,
+    "amount": 150,
+    "bet_id": "18304428",
+    "number": 3,
+    "status": 2,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": null,
+     "errorCode": 6,
+     "errorMessage": "This bet already settled"
+    },
+    "details": [
+     {
+      "id": "39858058",
+      "raw": "{}",
+      "odds": "2.2000",
+      "type": 0,
+      "value": 2.2,
+      "result": null,
+      "status": 2,
+      "cashOut": null,
+      "context": "[]",
+      "event_id": 12882826,
+      "marketId": 1084,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1075287,
+      "outcomeId": 1714,
+      "variantId": null,
+      "event_time": "2026-12-29 19:00:00",
+      "marketType": 1,
+      "specifiers": "hcp=-20.5",
+      "actualValue": null,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2475345"
+     }
+    ],
+    "winFull": 330,
+    "betMaker": [],
+    "couponId": 18100416,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "6",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": false,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 330,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 330
+    },
+    "count_bets": 1,
+    "finishedAt": "2026-12-29 20:42:00",
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12882826",
+     "ts": 1798570800,
+     "name": "Mandante E - Visitante E",
+     "time": "2026-12-29 19:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "0",
+     "status": 4,
+     "sport_id": "2",
+     "isTopLive": "1",
+     "league_id": "1075287",
+     "competitor1Id": "326319",
+     "competitor2Id": "327814",
+     "vendorEventId": "2475345"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 326319,
+     "name": "Mandante E",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 327814,
+     "name": "Visitante E",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1075287,
+     "top": "0",
+     "name": "Spain Championship. Women",
+     "type": "0",
+     "order": "2",
+     "express": "1",
+     "flagURL": null,
+     "topLive": "0",
+     "flagCode": null,
+     "sport_id": "2",
+     "defaultSlug": "spain-championship-women",
+     "sportCategoryId": "3096",
+     "translationSlug": "spain-championship-women"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 3096,
+     "flag": "ES",
+     "name": "Spain",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/es.svg",
+     "sportId": 2,
+     "countryId": 209,
+     "countryCode": "ES"
+    }
+   ],
+   "sports": [
+    {
+     "id": 2,
+     "name": "Basquetebol",
+     "type": 0,
+     "alias": "basketball",
+     "cashoutDelay": 4,
+     "providerName": "basketball",
+     "outrightsCount": 17,
+     "lineEventsCount": 218,
+     "liveEventsCount": 21,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12882826,
+     "periods": [
+      {
+       "type": null,
+       "number": 1,
+       "team1Score": 15,
+       "team2Score": 15,
+       "matchStatusCode": 1
+      },
+      {
+       "type": null,
+       "number": 2,
+       "team1Score": 25,
+       "team2Score": 12,
+       "matchStatusCode": 1
+      },
+      {
+       "type": null,
+       "number": 3,
+       "team1Score": 21,
+       "team2Score": 9,
+       "matchStatusCode": 1
+      },
+      {
+       "type": null,
+       "number": 4,
+       "team1Score": 24,
+       "team2Score": 19,
+       "matchStatusCode": 1
+      }
+     ],
+     "team1Score": 85,
+     "team2Score": 55,
+     "matchStatusId": 16
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "1084": "Handicap (incluindo prolongamento)"
+    },
+    "selecoes": {
+     "1714": "{$competitor1} ({+hcp})"
+    }
+   }
+  }
+ },
+ {
+  "codigo": "18304420",
+  "cru": {
+   "bet": {
+    "id": 18304420,
+    "ts": 1798546910,
+    "win": 333,
+    "info": {
+     "falseCashOut": false
+    },
+    "mode": "0",
+    "type": 0,
+    "isVip": false,
+    "value": 2.22,
+    "amount": 150,
+    "bet_id": "18304420",
+    "number": 3,
+    "status": 2,
+    "system": 0,
+    "betType": 0,
+    "cashout": {
+     "amount": null,
+     "errorCode": 6,
+     "errorMessage": "This bet already settled"
+    },
+    "details": [
+     {
+      "id": "39858038",
+      "raw": "{}",
+      "odds": "2.2200",
+      "type": 0,
+      "value": 2.22,
+      "result": null,
+      "status": 2,
+      "cashOut": null,
+      "context": "[]",
+      "event_id": 12890576,
+      "marketId": 289,
+      "eventType": 0,
+      "isCashOut": false,
+      "league_id": 1099578,
+      "outcomeId": 13,
+      "variantId": null,
+      "event_time": "2026-12-29 18:00:00",
+      "marketType": 1,
+      "specifiers": "total=49.5",
+      "actualValue": null,
+      "cashOutHash": "",
+      "outcomeType": 1,
+      "vendorEventId": "2477140"
+     }
+    ],
+    "winFull": 333,
+    "betMaker": [],
+    "couponId": 18100408,
+    "currency": "BRL",
+    "typeName": "Aposta Single",
+    "vendorId": "6",
+    "bonusType": null,
+    "freebetId": null,
+    "shareable": false,
+    "taxesData": {
+     "size": 0,
+     "exciseTaxSize": 0,
+     "mainTaxAmount": 0,
+     "exciseTaxAmount": 0,
+     "isMainTaxRefund": false,
+     "potentialWinAmount": 333,
+     "taxOnlyOnNetProfit": false,
+     "betAmountAfterExciseTax": 150,
+     "payoutAmountAfterExciseTax": 333
+    },
+    "count_bets": 1,
+    "finishedAt": "2026-12-29 19:30:51",
+    "fullAmount": 150,
+    "no_cashout": false,
+    "returnType": null,
+    "status_vip": null,
+    "bonusAmount": 0,
+    "freebetType": null,
+    "returnAmount": null,
+    "freebetAmount": 0,
+    "ts_calculated": 0,
+    "betBetBuilderId": null,
+    "currencyIconUrl": null,
+    "betCashoutAmount": null,
+    "betBetBuilderLegs": null,
+    "realProfitCashout": null,
+    "betBetBuilderStatus": null,
+    "winRealInBaseCurrency": null
+   },
+   "events": [
+    {
+     "id": "12890576",
+     "ts": 1798567200,
+     "name": "Mandante F - Visitante F",
+     "time": "2026-12-29 18:00:00",
+     "team1": "",
+     "team2": "",
+     "is_top": "0",
+     "status": 4,
+     "sport_id": "10",
+     "isTopLive": "0",
+     "league_id": "1099578",
+     "competitor1Id": "312802",
+     "competitor2Id": "304751",
+     "vendorEventId": "2477140"
+    }
+   ],
+   "competitors": [
+    {
+     "id": 304751,
+     "name": "Visitante F",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    },
+    {
+     "id": 312802,
+     "name": "Mandante F",
+     "gender": null,
+     "players": [],
+     "ageGroup": null,
+     "countryId": null,
+     "abbreviation": ""
+    }
+   ],
+   "leagues": [
+    {
+     "id": 1099578,
+     "top": "0",
+     "name": "Sweden Championship. Women",
+     "type": "0",
+     "order": "0",
+     "express": "1",
+     "flagURL": null,
+     "topLive": "0",
+     "flagCode": null,
+     "sport_id": "10",
+     "defaultSlug": "sweden-championship-women",
+     "sportCategoryId": "2880",
+     "translationSlug": "sweden-championship-women"
+    }
+   ],
+   "sportCategories": [
+    {
+     "id": 2880,
+     "flag": "SE",
+     "name": "Sweden",
+     "flagURL": "https://d1wfowvne3d4em.cloudfront.net/flags/se.svg",
+     "sportId": 10,
+     "countryId": 215,
+     "countryCode": "SE"
+    }
+   ],
+   "sports": [
+    {
+     "id": 10,
+     "name": "Andebol",
+     "type": 0,
+     "alias": "handball",
+     "cashoutDelay": 3,
+     "providerName": "handball",
+     "outrightsCount": 6,
+     "lineEventsCount": 30,
+     "liveEventsCount": 0,
+     "isCashoutEnabled": 1,
+     "popularEventsCount": 0
+    }
+   ],
+   "results": [
+    {
+     "clock": null,
+     "eventId": 12890576,
+     "periods": [
+      {
+       "type": null,
+       "number": 1,
+       "team1Score": 10,
+       "team2Score": 10,
+       "matchStatusCode": 1
+      },
+      {
+       "type": null,
+       "number": 2,
+       "team1Score": 10,
+       "team2Score": 11,
+       "matchStatusCode": 1
+      }
+     ],
+     "team1Score": 20,
+     "team2Score": 21,
+     "matchStatusId": 22
+    }
+   ],
+   "dicionario": {
+    "mercados": {
+     "289": "Total"
+    },
+    "selecoes": {
+     "13": "menos de {total}"
+    }
+   }
+  }
+ }
+]

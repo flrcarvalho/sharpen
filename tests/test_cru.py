@@ -66,7 +66,7 @@ FIXTURES_POR_FAMILIA = {
            "betbluff.settled.json", "betbluff.open.json",
            "betarobet.settled.json",
            "weiss.settled.json", "weiss.open.json"],
-    "vv": ["vave.cru.json", "20bet.cru.json"],
+    "vv": ["vave.cru.json", "20bet.cru.json", "ivibet.cru.json"],
     "sbi": ["sportsbetio.settled.json", "sportsbetio.active.json"],
     "stc": ["stakecom.settled.json", "stakecom.active.json"],
     "x1": ["1xbet.bethistory.json", "1xbit.bethistory.json", "megapari.bethistory.json",

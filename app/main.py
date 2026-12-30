@@ -297,6 +297,9 @@ _CASA_DISPLAY: dict[str, str] = {
     # `parceiros` (1 conta do Gabriel), `bilhetes` (57 de print), `casas_meta`, `correcoes` e
     # `uso_tokens`, medido em 25/10/2026. A marca escreve `20Bet`; a base manda.
     "20BET":          "20bet",
+    # ESPELHO da Vave (s487), veio pelo ENSINO (pacotes #14 e #15, Jonathan). A base não tinha a casa
+    # em tabela nenhuma (30/12/2026); vale a grafia da marca (`<title>` do site).
+    "IVIBET":         "Ivibet",
     # Plataforma PRÓPRIA GraphQL (s428). A grafia é a da BASE: `Sportsbet.io` em `parceiros`
     # (2 contas, Gabriel e Jaao26), `bilhetes` (6 de print), `casas_meta`, `correcoes` e
     # `uso_tokens`, medido em 25/10/2026. 1ª casa com PONTO no nome: a chave não tem o ponto
@@ -1448,6 +1451,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # 20bet (s428) — espelho da Vave. ID = numérico de 8 dígitos, o "#68651106" do card, o
     # mesmo dos 57 bilhetes que a base já tinha por print.
     "20BET",
+    # Ivibet (s487) — espelho da Vave. ID = numérico de 8 dígitos (`18317419`, pacote de ensino #15).
+    "IVIBET",
     # Sportsbet.io (s428) — plataforma própria GraphQL. ID = o ObjectId de 24 hex que o botão
     # "ID" do card copia (`6addf2d1bf9e9d0001d7fda3`).
     "SPORTSBETIO",
@@ -3598,6 +3603,8 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            "JOGANO": "0.8.10",
                            # WEISS 0.8.11 (s486): antes o manifest não injeta o vb_inject em weiss.bet.
                            "WEISS": "0.8.11",
+                           # IVIBET 0.8.12 (s487): antes o content não conhece a casa nem o cashout da família.
+                           "IVIBET": "0.8.12",
                            # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
                            "DONBET": "0.8.7"}
 

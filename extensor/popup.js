@@ -111,8 +111,8 @@ const CASA_HOSTS = {
   // API sai de `api-gateway.top-parser.com`; a ABA é o site da casa. `1win.com` (s413, 14/10) é
   // espelho com o MESMO gateway, medido no Chrome do Feca: fora daqui o popup barra a aba.
   "1win":       ["1win.io", "1win.com"],
-  // Vave (s425) e 20bet (s428, espelho dela) FICAM FORA de propósito: rodam em domínio NUMERADO
-  // (`34evav91.com` e `20betz0ne1.com` nos recons) e
+  // Vave (s425), 20bet (s428) e Ivibet (s487), espelhos dela, FICAM FORA de propósito: rodam em
+  // domínio NUMERADO ou alternativo (`34evav91.com`, `20betz0ne1.com`, `ivi-betwins.com`) e
   // casa sem domínio listado não é checada aqui, senão o endereço novo travaria a captura. A
   // amarração casa↔site segue no servidor (`casa_de_host`). O `vv_inject` não precisa do
   // desvio da 1xBet (`X1_ESPELHOS_MOVEIS`): injetado tarde pelo popup, ele parte do token do
@@ -506,6 +506,8 @@ async function capturar() {
                 : casa === "Vave" ? "vv_inject.js"
                 // 20bet: espelho da Vave (s428), o mesmo inject.
                 : casa === "20bet" ? "vv_inject.js"
+                // Ivibet: espelho da Vave (s487), o mesmo inject.
+                : casa === "Ivibet" ? "vv_inject.js"
                 // Sportsbet.io: plataforma própria GraphQL (s428).
                 : casa === "Sportsbet.io" ? "sbi_inject.js"
                 // Stake.com: a Stake INTERNACIONAL (s428). ⚠ "Stake" é a stake.bet.br (stk_).

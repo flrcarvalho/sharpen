@@ -1664,7 +1664,7 @@ Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
 "Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
 
-### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 13 pacotes (3.24 a 3.34, e o #8 da Jack)**
+### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 15 pacotes (3.24 a 3.35, e o #8 da Jack)**
 
 Desenho em [`docs/PROPOSTA_ENSINAR_CASA.md`](docs/PROPOSTA_ENSINAR_CASA.md). Build especial do
 SharpenUp para contas liberadas (Gabriel, Arruda, Jonathan), gravação guiada por IA a partir do
@@ -1748,6 +1748,11 @@ não trava porque a plataforma já é conhecida. Nada pessoal. IA guia **não ch
 Pacote #13 (Weiss, **Feca**, 22 respostas, 28/12): espelho Altenar (3.34), com aberta, ganha e
 perdida. O gravador viu só a lista compacta; 10 das 12 apostas têm detalhe porque o Feca abriu uma a
 uma. Nada pessoal.
+
+Pacotes #14 e #15 (Ivibet, **Jonathan**, 81 e 135 respostas, 30/12): a mesma conta gravada duas vezes,
+espelho da Vave (3.35), com aberta, ganha e **cashout**. O auditor acusou token: eram 3 JWT de websocket
+que valiam 60 segundos (já vencidos) e o `hittoken` do Yandex, que é contador de visita. O JWT passou
+pela limpeza do gravador porque veio no **corpo** (`resposta.token`).
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -1971,6 +1976,17 @@ tabela; conta em real gravaria USDT como R$ sem aviso. Corrigido em `cambio._SIM
 compacto) e o resto do `CASA_WEISS §14`; (b) aviso ao grupo + nota da 0.8.11 (pede o "pode mandar");
 (c) `semear_dicionario.py --aplicar` quando houver cru; (d) sair do `PRINT_LIBERADO`. **Feito em 28/12:**
 virada nas 3 listas da Railway (`audit_ficha_railway` verde, deploy `936e0a2c`) e botão Conectar provado em produção.
+
+### 3.35 Ivibet (`ivi-betwins.com`, `ivibet.com`), ensinada pelo Jonathan em 30/12/2026 (pacotes #14 e #15). **No SharpenUp 0.8.12, falta a 1ª captura real**
+
+**Espelho da Vave/20bet** (plataforma `softlabs`, família `vv`), conta em BRL. A casa não existia na
+base; grafia `Ivibet`, a da marca. Registrada na 0.8.12 (s487): mesmo `vv_inject.js`/`formatTicketVV`/
+adaptador `vv` (8 de 8 crus), `CASAS_COM_FICHA` + `PRINT_LIBERADO`, harness `casos/ivibet.mjs`,
+`CODIGO_EXEMPLO` `18304428`. **Cashout ensinado à família** (`status` 8): valia "a conferir" e ficaria
+aberto; a base não tinha nenhum da Vave nem da 20bet.
+**Falta:** (a) a 1ª captura real, com uma perdida, e o resto do `CASA_IVIBET §14`; (b)
+`semear_dicionario.py --aplicar` quando houver cru (`Cantos 1x2` ainda não está no dicionário);
+(c) sair do `PRINT_LIBERADO`; (d) a limpeza do gravador apagar JWT no corpo da resposta.
 
 ## 4. Dívida técnica medida
 

@@ -1946,7 +1946,7 @@
       // filtro, `sportType: "all"`, por `offset` até `meta.total`. SEM fallback de texto: não
       // há prova de linha em branco entre os cards (lição da KTO, s192).
       blocos = await roboTPPassive(ctx);
-    } else if (casa === "vave" || casa === "20bet") {
+    } else if (casa === "vave" || casa === "20bet" || casa === "ivibet") {
       // Passivo + replay (vv_inject, plataforma PRÓPRIA `softlabs` — s425). A 20bet (s428) é
       // ESPELHO: mesmo app, mesma API em `platform.<host>`, 167 chaves e zero nova contra a Vave. O Bearer sai de
       // qualquer chamada autenticada de `platform.<host>` ou, a frio, do `localStorage`; o
@@ -2292,6 +2292,10 @@
         "20bet":    { nome: "20bet",      hook: vvHookVivo, resp: vvRespostas, vistos: vvById.size,
                       extra: vvErro ? " · " + vvErro
                            : (vvSemToken ? " · faça login e abra My Bets → Betting history; rode de novo" : "") },
+        // Ivibet (s487): espelho da Vave, o mesmo `vv_inject`.
+        ivibet:     { nome: "Ivibet",     hook: vvHookVivo, resp: vvRespostas, vistos: vvById.size,
+                      extra: vvErro ? " · " + vvErro
+                           : (vvSemToken ? " · faça login e abra Perfil → Histórico de apostas; rode de novo" : "") },
         // Sportsbet.io (s428): o Bearer é o cookie `token` ou o header de `/graphql`. Sem ele
         // (`semToken`) a sessão não está logada.
         sportsbetio: { nome: "Sportsbet.io", hook: sbiHookVivo, resp: sbiRespostas, vistos: sbiById.size,
@@ -7434,7 +7438,13 @@
   // `betBetBuilderLegs`, texto pronto da casa. Por isso só o DINHEIRO decide: `winFull` = stake × odd (retorno) ou `win` =
   // stake × (odd − 1) (lucro) provam W; retorno = stake prova V; o resto sobe cru, "a
   // conferir". O de-para vive na CASA_VAVE.md §5.
-  const _PERNA_VV = { 0: "aberta", 1: "perdida", 2: "ganha", 3: "devolvida" };
+  // Status 8 = CASHOUT (s487, Ivibet, 1 bilhete real): bilhete e TODA perna em 8, e o valor sacado
+  // repetido em `win`, `winFull` e `betCashoutAmount`. Só esse formato decide; o resto sobe cru.
+  // Mesma régua do `app/adaptadores/vv.py`.
+  const _PERNA_VV = { 0: "aberta", 1: "perdida", 2: "ganha", 3: "devolvida", 8: "encerrada pelo cashout" };
+  const _cashoutVV = (b) => b.status === 8 && b.cashout > 0 && _quaseVV(b.ganho, b.cashout) &&
+    _quaseVV(b.ganhoTotal, b.cashout) && (b.pernas || []).length > 0 &&
+    b.pernas.every((p) => p.status === 8);
   const _abertaVV = (b) => b.status === 0;
   const _quaseVV = (a, b) => typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 0.005;
 
@@ -7470,6 +7480,8 @@
     if (_quaseVV(b.ganhoTotal, st) || (b.status === 8 && _quaseVV(b.cashout, st))) {
       return "Retorno = stake (" + _dinSHF(st) + " " + moeda + ", " + cru + ") → V";
     }
+    // Cashout ≠ stake → W, odd = retorno ÷ stake (MASTER_RESULTADO §5.6). = stake já saiu acima.
+    if (_cashoutVV(b)) return "Cashout com retorno " + _dinSHF(b.cashout) + " " + moeda + " ≠ stake → W (odd = retorno ÷ stake, MASTER_RESULTADO §5.6)";
     const ret = _retornoVV(b);
     if (b.status === 2 && ret != null) return "Ganhou → W (retorno " + _dinSHF(ret) + " " + moeda + ")";
     return cru + " com " + vals.trim() + " (a conferir — não liquidar automaticamente)";

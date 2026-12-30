@@ -39,7 +39,8 @@ from . import Recusa, iso_de_epoch, numero
 
 # Perna: 1 e 2 medidos na Vave (s425); 0 "Pending" e 3 "Returned" medidos no card da 20bet (s428,
 # espelho: o mesmo motor). Status de perna fora daqui sobe vazio, nunca chutado.
-_PERNA = {0: "aberta", 1: "perdida", 2: "ganha", 3: "anulada"}
+# 8 = encerrada pelo cashout (Ivibet, s487: bilhete e toda perna em 8).
+_PERNA = {0: "aberta", 1: "perdida", 2: "ganha", 3: "anulada", 8: "cashout"}
 _MEIO_CENTAVO = Decimal("0.005")
 _TEMPLATE = re.compile(r"\{([!+\-$%]?)([^}]+)\}")
 
@@ -145,6 +146,13 @@ def _status(b: dict) -> str:
     if (st == 2 and cheio is not None and cheio > stake and pernas
             and all(p in (2, 3) for p in pernas)):
         return "ganha"
+    # Cashout (s487, Ivibet 18312049): 150 @ 4,34, sacado 112,55, repetido em `win`, `winFull` e
+    # `betCashoutAmount`, com bilhete e toda perna em 8. Só esse formato; = stake já saiu como V.
+    # O `derivar` decide: ≠ stake → W, odd = retorno ÷ stake (MASTER_RESULTADO §5.6).
+    sacado = _d(b.get("betCashoutAmount"))
+    if (st == 8 and sacado is not None and sacado > 0 and win == sacado and cheio == sacado
+            and pernas and all(p == 8 for p in pernas)):
+        return "cashout"
     raise Recusa(f"status {st!r} com winFull {b.get('winFull')!r} sobre amount {b.get('amount')!r} "
                  f"e odd {b.get('value')!r} (sem amostra; a conferir)")
 
@@ -188,9 +196,12 @@ def adaptar(cru: dict, casa_key: str) -> dict:
         raise Recusa("cru sem dicionario (SharpenUp anterior à 0.7.63, ou o dicionário não carregou)")
     if b.get("system") not in (None, 0):
         raise Recusa(f"system {b.get('system')!r} sem amostra")
-    for campo in ("betBetBuilderId", "betCashoutAmount"):
-        if b.get(campo) is not None:
-            raise Recusa(f"{campo} {b.get(campo)!r} sem amostra (o texto leva à IA)")
+    if b.get("betBetBuilderId") is not None:
+        raise Recusa(f"betBetBuilderId {b.get('betBetBuilderId')!r} sem amostra (o texto leva à IA)")
+    # Dinheiro de cashout fora do status 8 (cashout PARCIAL?) segue sem amostra.
+    if b.get("betCashoutAmount") is not None and b.get("status") != 8:
+        raise Recusa(f"betCashoutAmount {b.get('betCashoutAmount')!r} com status {b.get('status')!r} "
+                     "sem amostra (o texto leva à IA)")
     for campo in ("bonusAmount", "freebetAmount"):
         if b.get(campo) not in (None, 0):
             raise Recusa(f"{campo} {b.get(campo)!r} sem amostra (o texto leva à IA)")

@@ -1,0 +1,66 @@
+{
+ "markets": {
+  "status": "ok",
+  "code": 200,
+  "data": {
+   "items": [
+    {
+     "id": 190,
+     "name": "{$competitor1} total"
+    },
+    {
+     "id": 262,
+     "name": "Vencedor (incluindo prolongamento)"
+    },
+    {
+     "id": 289,
+     "name": "Total"
+    },
+    {
+     "id": 367,
+     "name": "Cantos 1x2"
+    },
+    {
+     "id": 557,
+     "name": "Handicap"
+    },
+    {
+     "id": 1084,
+     "name": "Handicap (incluindo prolongamento)"
+    }
+   ]
+  }
+ },
+ "outcomes": {
+  "status": "ok",
+  "code": 200,
+  "data": {
+   "items": [
+    {
+     "id": 3,
+     "name": "{$competitor2}"
+    },
+    {
+     "id": 5,
+     "name": "{$competitor2}"
+    },
+    {
+     "id": 12,
+     "name": "mais de {total}"
+    },
+    {
+     "id": 13,
+     "name": "menos de {total}"
+    },
+    {
+     "id": 1714,
+     "name": "{$competitor1} ({+hcp})"
+    },
+    {
+     "id": 1715,
+     "name": "{$competitor2} ({-hcp})"
+    }
+   ]
+  }
+ }
+}

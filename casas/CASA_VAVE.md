@@ -159,7 +159,8 @@ leituras possíveis: `winFull` = retorno, ou `win` = lucro (retorno = stake + `w
 | `1` · `win` = `winFull` = 0 | Perdeu | `L` |
 | qualquer · `winFull` = stake (ou `8` com `betCashoutAmount` = stake) | P/L zero | `V` |
 | `2` · `winFull` = stake × odd, ou `win` = stake × (odd − 1) | Ganhou | `W` |
-| `1` com dinheiro, `2` que não fecha, `3` com retorno ≠ stake, `8` ≠ stake, enum novo | sobe cru | *(a conferir)* |
+| `8` no bilhete e em toda perna · `win` = `winFull` = `betCashoutAmount` ≠ stake | Cashout (medido na Ivibet, s487) | `W` |
+| `1` com dinheiro, `2` que não fecha, `3` com retorno ≠ stake, `8` fora do formato acima, enum novo | sobe cru | *(a conferir)* |
 
 Medido: `1` 11 em 11. O resto é a régua acima, travada por clone no harness, **não** por
 amostra real. O bloco sempre leva `Status (API): status=N · tipo=… · system=…`.
@@ -175,9 +176,10 @@ a regra global do `W` (`retorno ÷ stake`).
 
 ## 7. Cashout
 
-O filtro da tela tem `Pagamento` (`status=8`). Sem amostra: o bloco sobe o `cashout` e o
-`winFull` crus e diz "a conferir"; só `cashout` = stake vira `V` (rede do dinheiro). A regra
-global (`MASTER_RESULTADO §5.1.2` e `§5.6`) se aplica quando o campo for medido. O objeto
+O filtro da tela tem `Pagamento` (`status=8`). Sem amostra **nesta casa**, mas medido na Ivibet
+(s487, [`CASA_IVIBET §7`](CASA_IVIBET.md#7-cashout)), que roda o mesmo motor: bilhete e toda perna em
+`8`, com o sacado repetido em `win`, `winFull` e `betCashoutAmount`. Nesse formato vale a regra
+global (`MASTER_RESULTADO §5.1.2` e `§5.6`); fora dele o bloco sobe cru, "a conferir". O objeto
 `cashout` da lista (`errorMessage: "Bet cashout is not available"`) é a **oferta**, não
 dinheiro, e não entra no bloco.
 

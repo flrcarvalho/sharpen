@@ -186,6 +186,8 @@ CODIGO_EXEMPLO: dict[str, str] = {
     # 20bet (s428, espelho da Vave): o "#68651106" do card, a múltipla de 3 perdida de 23/10/2026
     # (25 USD @7,36, Lost · Returned · Won). Numérico de 8 dígitos.
     "20BET":      "68651106",
+    # Ivibet (s487, espelho da Vave): código REAL do pacote de ensino #15 (Jonathan, ganha, 29/12/2026).
+    "IVIBET":     "18304428",
     # Sportsbet.io (s428): o ObjectId que o botão "ID" do card copia, a múltipla de 3 perdida de
     # 25/10/2026 (25 USDT @11,64), conta do Feca. 24 hex, minúsculo.
     "SPORTSBETIO": "6addf2d1bf9e9d0001d7fda3",
