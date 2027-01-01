@@ -1744,6 +1744,24 @@ button.pc-dia:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 }
 .s-total  { color: var(--ink-soft); }
 .grade-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
+/* s488: liga/desliga da sugestão automática, ao lado do botão que faz o mesmo à mão. */
+.sug-auto {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border: 0;
+  background: transparent; color: var(--ink-soft); font: inherit; font-size: 11px; cursor: pointer;
+}
+.sug-auto[hidden] { display: none; }
+.sug-auto:hover, .sug-auto[aria-checked="true"] { color: var(--ink); }
+.sug-auto:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: var(--r-xs); }
+.sug-auto__trilho {
+  position: relative; width: 26px; height: 14px; border-radius: var(--r-pill);
+  background: var(--elevated); border: 1px solid var(--line); transition: background .15s var(--ease);
+}
+.sug-auto__trilho::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ink-soft); transition: transform .15s var(--ease);
+}
+.sug-auto[aria-checked="true"] .sug-auto__trilho { background: var(--accent); border-color: var(--accent); }
+.sug-auto[aria-checked="true"] .sug-auto__trilho::after { transform: translateX(12px); background: var(--bg); }
 .exp-status { font-size: 11px; color: var(--ink-mute); }
 .exp-status.ok  { color: var(--pos); }
 .exp-status.err { color: var(--neg); }
@@ -2142,6 +2160,11 @@ button.pc-dia:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 }
 .btbl-tip-input.tip-empty::placeholder { color: var(--accent-2); opacity: 1; }
 .btbl-tip-input.tip-empty:hover { border-color: rgba(var(--accent-rgb),.7); }
+/* s488: marca do tipster sugerido. Ícone à esquerda do nome; some quando o usuário troca. */
+.btbl-tipcel { position: relative; }
+.tip-sug { display: none; position: absolute; left: 2px; top: 50%; transform: translateY(-50%); color: var(--accent-2); line-height: 0; }
+.btbl-tipcel.is-sug .tip-sug { display: block; }
+.btbl-tipcel.is-sug .btbl-tip-input { padding-left: 17px; }
 /* Seleção estilo planilha: célula selecionada (faixa) e célula ativa (cursor) */
 .btbl-tip-input[readonly] { caret-color: transparent; cursor: default; }
 .btbl-tip-input.cell-sel { background: rgba(var(--accent-rgb),.12); }
@@ -3241,6 +3264,10 @@ td.c-res.res-HL { color: var(--warn); }
                 <button type="button" id="s-voltou" class="stat-badge sb-voltou" hidden
                         title="Apostas que você tinha excluído e a captura trouxe de volta. Clique para ver só essas e decidir: manter ou excluir de vez.">
                   Excluídas que voltaram<span class="sb-n">0</span></button>
+                <!-- s488: o que o Sharpen preencheu, para conferir só se quiser. -->
+                <button type="button" id="s-sug" class="stat-badge sb-info" hidden
+                        title="Tipster sugerido pelo Sharpen nos últimos 7 dias. Clique para ver só essas apostas e conferir.">
+                  Tipster sugerido<span class="sb-n">0</span></button>
                 <span id="exp-status" class="exp-status"></span>
               </div>
               <!-- Ver a grade na MOEDA DA CONTA (s391, passo 3). Só aparece quando a conta
@@ -3274,6 +3301,11 @@ td.c-res.res-HL { color: var(--warn); }
                 </svg>
                 Sugerir tipsters
               </button>
+              <!-- s488: liga/desliga da sugestão no fim do processamento. Nasce escondido e o
+                   /me o pinta: mostrar um estado antes de saber qual é seria mentir. -->
+              <button class="sug-auto" id="btn-sug-auto" type="button" role="switch" aria-checked="false" hidden
+                      title="Ligado: quando o processamento termina, o Sharpen sugere o tipster das apostas novas sozinho. Na dúvida, deixa vazio.">
+                <span class="sug-auto__trilho" aria-hidden="true"></span>Automático</button>
               <button class="btn btn-ghost btn-sm" id="btn-editar-sel" style="display:none">✎ Editar selecionadas</button>
               <button class="btn btn-ghost btn-sm btn-danger" id="btn-deletar-sel" style="display:none">🗑 Excluir selecionadas</button>
               <button class="btn btn-ghost btn-sm btn-danger" id="btn-desfazer" style="display:none">↩ Desfazer análise</button>
@@ -3987,6 +4019,7 @@ async function carregarUsuario() {
     // Carteira do Polymarket: vem do DONO, não do navegador (s366). Antes vivia só no
     // localStorage, então trocar de máquina ou limpar dados obrigava a digitar de novo.
     window.__polyWallet = data.poly_wallet || '';
+    _pintarSugAuto(!!data.sugerir_auto);
     try { const _w = document.getElementById('poly-wallet');
           if (_w && !_w.value && window.__polyWallet) _w.value = window.__polyWallet; } catch (e) {}
   try { renderHist(); atualizarRaioxVazio(); } catch (e) {}   // rail: feed/histórico + estado do Raio-X
@@ -4656,17 +4689,19 @@ function renderParceirosEmLista(casa, listEl) {
 let semTipsterPorCasa = {}, semTipsterPorParceiro = {};  // azul
 let abertasPorCasa = {},   abertasPorParceiro = {};      // âmbar
 let voltaramPorParceiro = {};                            // s460: excluídas que voltaram
+let sugeridosPorParceiro = {};                           // s488: tipster posto pelo Sharpen
 
 async function atualizarIncompletos() {
   try {
     const r = await fetch('/incompletos');
     if (!r.ok) return;
     const { por_parceiro, por_casa_tipster, por_casa_aberta } = await r.json();
-    semTipsterPorParceiro = {}; abertasPorParceiro = {}; voltaramPorParceiro = {};
-    (por_parceiro || []).forEach(({ casa, parceiro, sem_tipster, abertas, voltaram }) => {
+    semTipsterPorParceiro = {}; abertasPorParceiro = {}; voltaramPorParceiro = {}; sugeridosPorParceiro = {};
+    (por_parceiro || []).forEach(({ casa, parceiro, sem_tipster, abertas, voltaram, sugeridos }) => {
       (semTipsterPorParceiro[casa] = semTipsterPorParceiro[casa] || {})[parceiro] = sem_tipster;
       (abertasPorParceiro[casa]    = abertasPorParceiro[casa]    || {})[parceiro] = abertas;
       (voltaramPorParceiro[casa]   = voltaramPorParceiro[casa]   || {})[parceiro] = voltaram || 0;
+      (sugeridosPorParceiro[casa]  = sugeridosPorParceiro[casa]  || {})[parceiro] = sugeridos || 0;
     });
     semTipsterPorCasa = por_casa_tipster || {};
     abertasPorCasa    = por_casa_aberta  || {};
@@ -7088,7 +7123,7 @@ async function conectarExtensao() {
     document.getElementById('btn-desconectar-ext').style.display = '';
     extConectadoAviso = false;
     clearInterval(extPollTimer);
-    extPollTimer = setInterval(pollExtensao, 2500);
+    extPollTimer = setInterval(pollExtensao, EXT_POLL_MS);
   } catch (_) {
     extStatus('Não foi possível gerar o código. Tente de novo.', 'warn');
   }
@@ -7111,7 +7146,14 @@ const extVistos = new Set();
 //
 // `_extLote` = retrato do formulário logo depois da última captura entrar. Se o usuário
 // mexeu (digitou, colou, anexou) depois, o formulário deixa de bater e nada dispara.
-const EXT_AUTO_ESPERA_MS = 5000;
+// s488 (Feca, 01/01/2027: "espera longa demais"): as duas esperas caíram pela metade, a da
+// consulta à fila e a de depois da última captura. Juntas, porque a 2ª precisa ser maior que a
+// 1ª: senão o Processar dispara antes de a tela perguntar se chegou mais um pedaço.
+// Lote com IMAGEM mantém os 5 s: os prints vêm um a um, no clique do usuário, e partir a
+// sequência tira do /extrair a comparação que acha aposta repetida entre prints vizinhos.
+const EXT_POLL_MS = 1250;
+const EXT_AUTO_ESPERA_MS = 2500;
+const EXT_AUTO_ESPERA_IMG_MS = 5000;
 let _extLote = null;   // { parceiro_id, texto, n_arquivos }
 let _extAutoTimer = null;
 
@@ -7128,7 +7170,7 @@ function _extAutoPode(e) {
 
 function _extAutoAgendar() {
   clearTimeout(_extAutoTimer);
-  _extAutoTimer = setTimeout(_extAutoDisparar, EXT_AUTO_ESPERA_MS);
+  _extAutoTimer = setTimeout(_extAutoDisparar, arquivos.length ? EXT_AUTO_ESPERA_IMG_MS : EXT_AUTO_ESPERA_MS);
 }
 
 function _extAutoDisparar() {
@@ -7877,6 +7919,13 @@ function _procFim(parceiro, msg, tipo, titulo) {
     if (_procPorConta.get(parceiro.id) === s) { _procPorConta.delete(parceiro.id); _renderProcBar(); }
   }, 6000);
 }
+// Emenda no resumo que já está na tela (o automático de tipster termina depois dele).
+function _procAcrescentar(parceiro, txt) {
+  const s = _procPorConta.get(parceiro.id);
+  if (!s || !s.fim) return;
+  s.fim.msg += ' · ' + txt;
+  _renderProcBar();
+}
 function _procDecorrido(t0) {
   const seg = Math.max(0, Math.round((Date.now() - t0) / 1000));
   return `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}`;
@@ -8159,6 +8208,8 @@ async function runExtractionCard(form, card, parceiro, estadoSnapshot, submitted
       await carregarGrade();
     }
     await _avisarNaoLidas(card, parceiro.casa);
+    const sugTxt = await _sugerirAutoDaConta(parceiro);
+    if (sugTxt) { card.acrescentar(' · ' + sugTxt); _procAcrescentar(parceiro, sugTxt); }
 
   } catch (e) {
     if (e.name === 'AbortError') {
@@ -8382,7 +8433,7 @@ async function carregarGrade() {
 //                   contar_incompletos, que é a fonte do número âmbar)
 //   'voltou'      → /bilhetes?pendencia=voltou (s460; o mesmo `_PENDENCIAS_SQL["voltou"]`
 //                   que o contar_incompletos usa para o número)
-const FILTROS_BADGE = { 's-info': 'sem_tipster', 's-result': 'aberta', 's-voltou': 'voltou' };
+const FILTROS_BADGE = { 's-info': 'sem_tipster', 's-result': 'aberta', 's-voltou': 'voltou', 's-sug': 'sugerido' };
 let filtroGrade = null;
 
 // Alterna o filtro (clicar no badge ligado desliga). Volta para a 1ª página: o
@@ -10438,6 +10489,10 @@ function _linhasLendo() {
   }).join('');
 }
 
+// s488: tipster que o Sharpen pôs e ninguém confirmou nem trocou.
+const _ehSugerido = b => b.origem_tipster === 'sugerido' && !!(b.tipster || '').trim();
+const _SUG_SVG = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg>';
+
 function renderGrade() {
   const body = document.getElementById('grade-body');
   _grMoedaSync();
@@ -10475,7 +10530,7 @@ function renderGrade() {
       <div class="btbl-cell btbl-date ap-edit" data-field="data">${esc(b.data)}${_dataRevisao(b) ? `<span class="date-review" title="Data no futuro numa aposta já resolvida — confirme a data do jogo (a Superbet mostra a data do torneio em apostas 'Longo Prazo').">i</span>` : ''}</div>
       <div class="btbl-cell">${tipoHtml}<div class="btbl-desc ap-edit" data-field="descricao" data-full="${esc(b.descricao)}">${esc(b.descricao)}${badges.join('')}</div>${voltouHtml}</div>
       <div class="btbl-cell btbl-sport ap-edit" data-field="esporte"><span class="sp-chip">${sportEmoji(b.esporte)}</span><span>${esc(b.esporte)}</span></div>
-      <div class="btbl-cell"><input class="btbl-tip-input js-ac-tipster${(b.tipster || '').trim() ? '' : ' tip-empty'}" type="text" data-tip-id="${b.id}" spellcheck="false" autocomplete="off" readonly value="${esc(b.tipster)}" placeholder="— tipster —"></div>
+      <div class="btbl-cell btbl-tipcel${_ehSugerido(b) ? ' is-sug' : ''}"><span class="tip-sug" title="Sugerido pelo Sharpen. Se não for este, é só trocar.">${_SUG_SVG}</span><input class="btbl-tip-input js-ac-tipster${(b.tipster || '').trim() ? '' : ' tip-empty'}" type="text" data-tip-id="${b.id}" spellcheck="false" autocomplete="off" readonly value="${esc(b.tipster)}" placeholder="— tipster —"></div>
       <div class="btbl-cell btbl-casa">
         <span class="casa-chip" data-casa="${esc(b.casa)}"><img src="${faviconUrl(b.casa)}" alt="${esc(nomeCasa)}" loading="lazy"></span>
         <div class="btbl-casa-sub"><span class="btbl-casa-nome ap-edit" data-field="casa">${esc(nomeCasa)}</span>${contaHtml}</div>
@@ -10807,10 +10862,12 @@ async function salvarTipsterVal(id, valor, origem = 'humano') {
   if (!b) return;
   valor = (valor || '').trim();
   if ((b.tipster || '') === valor) return;
-  const anterior = b.tipster;
-  b.tipster = valor;
+  const anterior = b.tipster, origemAnterior = b.origem_tipster;
+  b.tipster = valor; b.origem_tipster = valor ? origem : null;
   const el = document.querySelector(`.btbl-tip-input[data-tip-id="${id}"]`);
+  const marca = () => el && el.parentElement.classList.toggle('is-sug', _ehSugerido(b));
   if (el) { el.value = valor; el.classList.toggle('tip-empty', !valor); }
+  marca();
   try {
     const r = await fetch(`/bilhetes/${id}`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' },
@@ -10820,7 +10877,7 @@ async function salvarTipsterVal(id, valor, origem = 'humano') {
     if (valor) carregarTipsters();
     atualizarIncompletos();   // o badge "Aguardando tipster" acabou de mudar
   } catch {
-    b.tipster = anterior;
+    b.tipster = anterior; b.origem_tipster = origemAnterior; marca();
     if (el) { el.value = anterior || ''; el.classList.toggle('tip-empty', !(anterior || '').trim()); }
     setExpStatus('Erro ao salvar tipster', 'err');
   }
@@ -11059,47 +11116,121 @@ async function _sugPeloServidor(vazios) {
 //
 // O declarativo segue inteiro logo acima e continua sendo a rede de segurança: rota fora do ar,
 // offline ou dono novo caem nele sem o botão deixar de funcionar.
-async function sugerirTipstersLote() {
-  const vazios = bilhetes.filter(b => !(b.tipster || '').trim());
-  if (!vazios.length) { setExpStatus('Nenhum bilhete sem tipster', ''); return; }
-  setExpStatus('Sugerindo…', '');
-  const resp = await _sugPeloServidor(vazios);
-  let n = 0;
-  if (resp && resp.fonte === 'evidencia') {
+//
+// `_sugDecidir` só DECIDE; quem grava é o chamador. O botão e o automático usam a mesma
+// função de propósito: duas réguas de sugestão divergiriam no primeiro ajuste.
+// Devolve {mapa: Map(id → nome), declarados, fonte} com fonte 'evidencia' | 'declarativo' |
+// 'sem-perfis' | 'sem-servidor'.
+async function _sugDecidir(vazios) {
+  const mapa = new Map();
+  let fonte = 'evidencia', declarados = 0, resp = null;
+  const sobrou = [];
+  // Em lotes: o automático pode receber a conta inteira, e o botão manda até 100.
+  for (let i = 0; i < vazios.length; i += 200) {
+    const lote = vazios.slice(i, i + 200);
+    resp = await _sugPeloServidor(lote);
+    if (!resp) { fonte = 'sem-servidor'; break; }
+    if (resp.fonte !== 'evidencia') { fonte = 'declarativo'; break; }
     const sug = resp.sugestoes || {};
-    const sobrou = [];
-    for (const b of vazios) {
+    for (const b of lote) {
       const nome = sug[String(b.id)];
-      if (nome) { await salvarTipsterVal(b.id, nome, 'sugerido'); n++; }
-      else sobrou.push(b);
+      if (nome) mapa.set(b.id, nome); else sobrou.push(b);
     }
+  }
+  if (fonte === 'evidencia') {
     // 2ª passada (s310): o que VOCÊ declarou fala onde a base é cega — nunca por cima dela.
     // A base não conhece quem entrou semana passada, e é justamente esse perfil que a coluna
     // deixava vazio em silêncio. Dois cortes, os dois vindos do servidor: só sobre `novatos`
     // (a base mal os viu) e com folga ALTA, que na prática exige a assinatura de stake decidir
     // sozinha. Medido no Feca: +139 acertos para +28 erros; no Jonathan, +32 e ZERO erro.
-    const novatos = new Set(resp.novatos || []);
-    let d = 0;
+    const novatos = new Set((resp && resp.novatos) || []);
     if (sobrou.length && novatos.size) {
       await Promise.all([carregarPerfisTipster(), carregarCasasDedicadas()]);
       if (tipsterProfiles.length) {
         const idx = _buildSugIndex();
         for (const b of sobrou) {
           const nome = _sugParaBilhete(b, idx, resp.folga_declarada || 25);
-          if (nome && novatos.has(nome)) { await salvarTipsterVal(b.id, nome, 'sugerido'); n++; d++; }
+          if (nome && novatos.has(nome)) { mapa.set(b.id, nome); declarados++; }
         }
       }
     }
-    setExpStatus(n ? `${n} de ${vazios.length} sugerido(s)${d ? ` · ${d} pelo perfil declarado` : ''} — revise antes de exportar`
-                   : 'Nenhuma sugestão confiante — os bilhetes não se parecem com o que você já classificou', n ? 'ok' : '');
-    return;
+    return { mapa, declarados, fonte };
   }
+  mapa.clear();
   await Promise.all([carregarPerfisTipster(), carregarCasasDedicadas()]);
-  if (!tipsterProfiles.length) { setExpStatus('Cadastre os perfis em Tipster / Método primeiro', 'err'); return; }
+  if (!tipsterProfiles.length) return { mapa, declarados, fonte: fonte === 'sem-servidor' ? fonte : 'sem-perfis' };
   const idx = _buildSugIndex();
-  for (const b of vazios) { const nome = _sugParaBilhete(b, idx); if (nome) { await salvarTipsterVal(b.id, nome, 'sugerido'); n++; } }
-  setExpStatus(n ? `${n} de ${vazios.length} sugerido(s) — revise antes de exportar` : 'Nenhuma sugestão confiante (perfis ambíguos ou incompletos)', n ? 'ok' : '');
+  for (const b of vazios) { const nome = _sugParaBilhete(b, idx); if (nome) mapa.set(b.id, nome); }
+  return { mapa, declarados, fonte };
 }
+
+async function sugerirTipstersLote() {
+  const vazios = bilhetes.filter(b => !(b.tipster || '').trim());
+  if (!vazios.length) { setExpStatus('Nenhum bilhete sem tipster', ''); return; }
+  setExpStatus('Sugerindo…', '');
+  const { mapa, declarados, fonte } = await _sugDecidir(vazios);
+  if (!tipsterProfiles.length && fonte !== 'evidencia') { setExpStatus('Cadastre os perfis em Tipster / Método primeiro', 'err'); return; }
+  for (const [id, nome] of mapa) await salvarTipsterVal(id, nome, 'sugerido');
+  const n = mapa.size;
+  setExpStatus(n ? `${n} de ${vazios.length} sugerido(s)${declarados ? ` · ${declarados} pelo perfil declarado` : ''} — revise antes de exportar`
+                 : fonte === 'evidencia' ? 'Nenhuma sugestão confiante — os bilhetes não se parecem com o que você já classificou'
+                                         : 'Nenhuma sugestão confiante (perfis ambíguos ou incompletos)', n ? 'ok' : '');
+}
+
+// ── Sugerir tipsters automático (s488, pedido do Feca) ──────────────────────────
+// Roda no fim do processamento, na conta PROCESSADA (que pode não ser a da tela), e cobre o
+// que a Ficha gravou sem passar pelo /salvar. Cada aposta é tentada uma vez só: o servidor
+// entrega apenas as que nunca foram tentadas. Ligado/desligado quem sabe é o servidor.
+// Sem resposta do matcher ou sem perfil cadastrado nada é marcado, e a próxima leitura tenta.
+// Devolve o texto do resumo, ou '' quando não há o que dizer. Nunca lança.
+async function _sugerirAutoDaConta(parceiro) {
+  try {
+    const r = await fetch('/tipsters/auto/pendentes?parceiro_id=' + encodeURIComponent(parceiro.id));
+    if (!r.ok) throw new Error('pendentes ' + r.status);
+    const d = await r.json();
+    if (!d.ligado || !d.bilhetes.length) return '';
+    const { mapa, fonte } = await _sugDecidir(d.bilhetes);
+    if (fonte === 'sem-servidor') throw new Error('matcher fora do ar');
+    if (fonte === 'sem-perfis') return '';
+    const g = await fetch('/tipsters/auto/gravar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tentados: d.bilhetes.map(b => b.id), sugestoes: Object.fromEntries(mapa) }),
+    });
+    if (!g.ok) throw new Error('gravar ' + g.status);
+    const n = (await g.json()).gravadas, resta = d.bilhetes.length - n;
+    if (n) {
+      carregarTipsters();
+      if (parceiroSelecionado && parceiroSelecionado.id === parceiro.id) _recarregarGradeDeFora(true);
+    }
+    atualizarIncompletos();
+    return `tipster: ${n} sugerido${n === 1 ? '' : 's'}` + (resta ? `, ${resta} sem tipster` : '');
+  } catch (e) {
+    console.error('[sugerir automático]', e);
+    return 'a sugestão automática de tipster não rodou, use o botão "Sugerir tipsters"';
+  }
+}
+
+function _pintarSugAuto(ligado) {
+  const b = document.getElementById('btn-sug-auto');
+  if (!b) return;
+  b.hidden = false;
+  b.setAttribute('aria-checked', ligado ? 'true' : 'false');
+}
+document.getElementById('btn-sug-auto')?.addEventListener('click', async (e) => {
+  const b = e.currentTarget, ligar = b.getAttribute('aria-checked') !== 'true';
+  _pintarSugAuto(ligar);
+  b.disabled = true;
+  try {
+    const r = await fetch('/tipsters/auto', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ligado: ligar }),
+    });
+    if (!r.ok) throw new Error();
+    setExpStatus(ligar ? 'Sugestão automática ligada: vale para as próximas apostas' : 'Sugestão automática desligada', 'ok');
+  } catch {
+    _pintarSugAuto(!ligar);
+    setExpStatus('Não foi possível salvar. Tente de novo.', 'err');
+  } finally { b.disabled = false; }
+});
 document.getElementById('btn-sugerir-tip')?.addEventListener('click', sugerirTipstersLote);
 
 // ── Coluna de tipster estilo planilha ─────────────────────────────────────────
@@ -11424,6 +11555,7 @@ function atualizarStats() {
   _statBadge('s-info',   semInfo,   filtroGrade === 'sem_tipster');
   _statBadge('s-result', semResult, filtroGrade === 'aberta');
   _statBadge('s-voltou', (voltaramPorParceiro[casa] || {})[nome] || 0, filtroGrade === 'voltou');
+  _statBadge('s-sug', (sugeridosPorParceiro[casa] || {})[nome] || 0, filtroGrade === 'sugerido');
   const barra = document.getElementById('voltou-barra');
   if (barra) barra.hidden = filtroGrade !== 'voltou';
 }

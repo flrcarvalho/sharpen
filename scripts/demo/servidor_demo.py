@@ -324,7 +324,7 @@ def me():
 
     Os nomes sao ficticios, como o resto da base."""
     return {"usuario": dados_demo.DONO, "dono_efetivo": dados_demo.DONO,
-            "operadores": [dados_demo.DONO, "Marina", "Téo"]}
+            "operadores": [dados_demo.DONO, "Marina", "Téo"], "sugerir_auto": True}
 
 
 @app.get("/dashboard/data")
@@ -754,6 +754,12 @@ def sugerir_tipsters_demo(body: _SugRequest):
     return {"sugestoes": sugestoes, "fonte": fonte, "treino": modelo.treino,
             "novatos": matcher.novatos(modelo, ativos) if fonte == "evidencia" else [],
             "folga_declarada": matcher.FOLGA_DECLARADA}
+
+
+@app.post("/tipsters/auto")
+def sugerir_auto_demo(body: dict):
+    """Espelha o liga/desliga da s488. Não guarda nada: a demo sempre abre ligada."""
+    return {"ligado": bool(body.get("ligado"))}
 
 
 @app.get("/tipsters/unidades")

@@ -2947,19 +2947,22 @@ async def contar_incompletos(dono: str) -> list[dict]:
     numa contagem e ficava fora da outra."""
     sem_tip = _PENDENCIAS_SQL["sem_tipster"]
     voltou = _PENDENCIAS_SQL["voltou"]          # s460: o mesmo predicado do filtro da grade
+    sugerido = _PENDENCIAS_SQL["sugerido"]      # s488: idem, pílula "Sugeridos"
     pool = await get_pool()
     async with pool.acquire() as conn:
         rows = await conn.fetch(
             f"""SELECT casa, parceiro,
                        COUNT(*) FILTER (WHERE {sem_tip})                  AS sem_tipster,
                        COUNT(*) FILTER (WHERE extraction_state = 'aberta') AS abertas,
-                       COUNT(*) FILTER (WHERE {voltou})                   AS voltaram
+                       COUNT(*) FILTER (WHERE {voltou})                   AS voltaram,
+                       COUNT(*) FILTER (WHERE {sugerido})                 AS sugeridos
                 FROM bilhetes
                 WHERE dono = $1
                 GROUP BY casa, parceiro
                 HAVING COUNT(*) FILTER (WHERE {sem_tip}) > 0
                     OR COUNT(*) FILTER (WHERE extraction_state = 'aberta') > 0
-                    OR COUNT(*) FILTER (WHERE {voltou}) > 0""",
+                    OR COUNT(*) FILTER (WHERE {voltou}) > 0
+                    OR COUNT(*) FILTER (WHERE {sugerido}) > 0""",
             dono,
         )
     return [dict(r) for r in rows]
@@ -2984,6 +2987,10 @@ _PENDENCIAS_SQL = {
     "sem_tipster": "(tipster IS NULL OR btrim(tipster) = '')",
     # s460: excluída pelo usuário que a captura trouxe de volta (pílula amarela da grade).
     "voltou":      "(voltou_excluida IS NOT NULL)",
+    # s488: tipster posto pelo Sharpen nos últimos 7 dias. A janela é o que faz a pílula se
+    # esvaziar sozinha: sem ela, mostraria para sempre tudo o que já foi sugerido na conta.
+    "sugerido":    "(origem_tipster = 'sugerido' AND btrim(COALESCE(tipster, '')) <> '' "
+                   "AND sugestao_em > NOW() - INTERVAL '7 days')",
 }
 
 
@@ -6162,6 +6169,7 @@ async def _atualizar_bilhete_conn(conn, bilhete_id: int, campos: dict,
         _tip = (safe["tipster"] or "").strip()
         params.append((campos.get("origem_tipster") or "humano") if _tip else None)
         sets.append(f"origem_tipster = ${len(params)}")
+        sets.append("sugestao_em = NOW()")   # s488: daqui em diante o automático não mexe
 
     # Ponto de retorno SEM assinatura: fallback se a corrida abaixo estourar a unique.
     sets_base, params_base = list(sets), list(params)
@@ -6630,6 +6638,67 @@ async def remover_preco_fornecedor(dono: str, preco_id: int) -> bool:
     return True
 
 
+# ── Sugerir tipsters automático (s488) ────────────────────────────────────────
+# Roda no fim do processamento da conta. Quem decide o nome é a MESMA régua do botão
+# (`/tipsters/sugerir` + matcher da tela); aqui só se diz quais apostas entram e se grava.
+
+async def sugerir_auto_ligado(dono: str) -> bool:
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        return bool(await conn.fetchval(
+            "SELECT sugerir_auto_desde IS NOT NULL FROM usuarios WHERE username = $1", dono))
+
+
+async def definir_sugerir_auto(dono: str, ligado: bool) -> None:
+    """Ligar conta a partir de AGORA: o que entrou com ele desligado fica como está.
+    Ligar de novo o que já está ligado não mexe na data."""
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        await conn.execute(
+            "UPDATE usuarios SET sugerir_auto_desde = "
+            "CASE WHEN $2 THEN COALESCE(sugerir_auto_desde, NOW()) END, "
+            "atualizado_em = NOW() WHERE username = $1", dono, ligado)
+
+
+async def pendentes_de_sugestao(dono: str, casa: str, parceiro: str) -> list[dict] | None:
+    """Apostas da conta que o automático ainda não tentou. None = está desligado."""
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        desde = await conn.fetchval(
+            "SELECT sugerir_auto_desde FROM usuarios WHERE username = $1", dono)
+        if desde is None:
+            return None
+        rows = await conn.fetch(
+            "SELECT id, casa, esporte, aposta, stake, descricao FROM bilhetes "
+            "WHERE dono = $1 AND casa = $2 AND parceiro = $3 AND criado_em >= $4 "
+            f"AND sugestao_em IS NULL AND {_PENDENCIAS_SQL['sem_tipster']} ORDER BY id",
+            dono, casa, parceiro, desde)
+    return [dict(r) for r in rows]
+
+
+async def gravar_sugestoes(dono: str, tentados: list[int], sugestoes: dict[int, str]) -> int:
+    """Grava o que foi sugerido e marca todas as tentadas. Devolve quantas ganharam tipster.
+
+    Nunca por cima de tipster que já está lá: entre a leitura e esta escrita o usuário pode
+    ter digitado o dele, e o dele vale. Só tipster ATIVO do cadastro entra."""
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            rows = await conn.fetch(
+                "UPDATE bilhetes b SET tipster = t.nome, origem_tipster = 'sugerido', "
+                "sugestao_em = NOW(), atualizado_em = NOW() "
+                "FROM unnest($2::int[], $3::text[]) AS s(bid, nome) "
+                "JOIN tipsters t ON t.dono = $1 AND t.nome = s.nome AND NOT t.arquivado "
+                "WHERE b.id = s.bid AND b.dono = $1 AND btrim(COALESCE(b.tipster, '')) = '' "
+                "RETURNING b.id",
+                dono, list(sugestoes.keys()), list(sugestoes.values()))
+            await conn.execute(
+                "UPDATE bilhetes SET sugestao_em = NOW() "
+                "WHERE dono = $1 AND id = ANY($2::int[]) AND sugestao_em IS NULL",
+                dono, tentados)
+    return len(rows)
+
+
 async def set_tipster_bulk(ids: list[int], tipster: str, dono: str) -> int:
     """Atribui o mesmo tipster a várias apostas de uma vez (1 UPDATE atômico).
     Só toca linhas do próprio dono. Retorna quantas foram atualizadas."""
@@ -6640,7 +6709,8 @@ async def set_tipster_bulk(ids: list[int], tipster: str, dono: str) -> int:
     pool = await get_pool()
     async with pool.acquire() as conn:
         result = await conn.execute(
-            "UPDATE bilhetes SET tipster = $1, origem_tipster = $4, atualizado_em = NOW() "
+            "UPDATE bilhetes SET tipster = $1, origem_tipster = $4, sugestao_em = NOW(), "
+            "atualizado_em = NOW() "
             "WHERE id = ANY($2) AND dono = $3",
             tipster, ids, dono, origem,
         )

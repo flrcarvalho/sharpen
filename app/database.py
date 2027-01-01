@@ -539,6 +539,17 @@ ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS bot_habilitado BOOLEAN NOT NULL DE
 -- prateleira (config por usuário na própria linha), e esta segue o mesmo molde.
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS poly_wallet TEXT;
 
+-- ── Sugerir tipsters automático (s488) ────────────────────────────────────────
+-- Ligado por padrão (Feca, 01/01/2027), e o dono pode desligar. A coluna guarda DESDE
+-- QUANDO está ligado, e NULL é desligado: só aposta que entrou depois disso é sugerida
+-- sozinha. Quem já existia recebe o instante desta migração, então a base antiga sem
+-- tipster fica como está; conta nova recebe o instante em que foi criada.
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS sugerir_auto_desde TIMESTAMPTZ DEFAULT NOW();
+-- `sugestao_em`: quando o tipster desta aposta foi decidido ou tentado pela 1ª vez (sugestão
+-- ou edição). Preenchida = o automático não tenta de novo, e é isso que impede a sugestão
+-- apagada pelo usuário de voltar sozinha no processamento seguinte.
+ALTER TABLE bilhetes ADD COLUMN IF NOT EXISTS sugestao_em TIMESTAMPTZ;
+
 -- ── Tempo real: aviso de mudança na base (s241) ───────────────────────────────
 -- Qualquer escrita em `bilhetes` (INSERT/UPDATE/DELETE — venha do app, da
 -- extensão, do sync da Polymarket ou de script de import) dispara

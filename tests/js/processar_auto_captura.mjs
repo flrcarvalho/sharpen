@@ -9,10 +9,11 @@
 //   3. usuário mexeu no texto depois da captura → NÃO dispara, e a tela pede o clique;
 //   4. conta na tela diferente da conta da conexão → NÃO dispara;
 //   5. processamento desta conta ainda rodando → espera e dispara depois que ele acaba;
-//   6. duas capturas seguidas → UM disparo só, depois da última.
+//   6. duas capturas seguidas → UM disparo só, depois da última;
+//   7. a espera é de 2,5 s no texto e 5 s com imagem, e sempre maior que o intervalo do poll.
 //
 // O que NÃO está coberto: o `runExtractionCard` em si (o clique é dublado), o tempo real de
-// 5 s (o relógio é dublado) e a aparência do `#ext-status` (texto num elemento que já existe).
+// 2,5 s (o relógio é dublado, só o valor pedido é conferido) e a aparência do `#ext-status` (texto num elemento que já existe).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -30,7 +31,7 @@ let falhas = 0;
 const ok = (cond, msg) => { if (!cond) { falhas++; console.error('FAIL: ' + msg); } else console.log('ok: ' + msg); };
 
 function montar({ textoAntes = '', selecionado = 7, sessaoConta = 7 } = {}) {
-  const timers = [];
+  const timers = [], esperas = [];
   const els = {
     texto: { value: textoAntes, dispatchEvent() {} },
     'btn-extrair': { cliques: 0, click() { this.cliques++; } },
@@ -42,7 +43,7 @@ function montar({ textoAntes = '', selecionado = 7, sessaoConta = 7 } = {}) {
     Event: class { constructor(t) { this.type = t; } },
     encodeURIComponent,
     fetch: async () => ({ status: 200, ok: true, json: async () => resposta }),
-    setTimeout: (fn) => { timers.push(fn); return timers.length; },
+    setTimeout: (fn, ms) => { timers.push(fn); esperas.push(ms); return timers.length; },
     clearTimeout: (h) => { if (h) timers[h - 1] = null; },
     clearInterval() {},
     extStatus: (msg, tipo) => { ctx._status = msg; ctx._tipo = tipo; },
@@ -61,7 +62,7 @@ function montar({ textoAntes = '', selecionado = 7, sessaoConta = 7 } = {}) {
   vm.createContext(ctx);
   vm.runInContext(TRECHO + '\n;globalThis.__poll = pollExtensao;', ctx);
   return {
-    ctx, els, timers,
+    ctx, els, timers, esperas,
     async chega(...textos) {
       resposta = { conectado: true, capturas: textos.map((t, i) => ({ id: 'c' + Math.random() + i, tipo: 'texto', data: t })) };
       await ctx.__poll();
@@ -128,6 +129,19 @@ function montar({ textoAntes = '', selecionado = 7, sessaoConta = 7 } = {}) {
   t.rodarRelogio();
   ok(t.els['btn-extrair'].cliques === 1, '6: duas capturas seguidas: um disparo só');
   ok(t.els.texto.value.includes('[Código: 1]') && t.els.texto.value.includes('[Código: 2]'), '6: com as duas no lote');
+}
+
+{ // 7 (s488)
+  const t = montar();
+  await t.chega('[Código: 1] Stake: 10');
+  ok(t.esperas.join() === '2500', '7: texto espera 2,5 s (veio ' + t.esperas.join() + ')');
+  const poll = Number((HTML.match(/const EXT_POLL_MS = (\d+);/) || [])[1]);
+  ok(poll > 0 && poll * 2 <= 2500 && HTML.includes('setInterval(pollExtensao, EXT_POLL_MS)'), '7: o poll cabe na espera');
+  const i = montar();
+  i.ctx.arquivos.push({});
+  i.ctx._extLote = null;
+  vm.runInContext('_extAutoAgendar()', i.ctx);
+  ok(i.esperas.join() === '5000', '7: com imagem segue em 5 s');
 }
 
 if (falhas) { console.error(`${falhas} falha(s)`); process.exit(1); }

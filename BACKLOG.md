@@ -1662,7 +1662,8 @@ Os dois saíram do replay do fiscal que passou a ler a linha `Retorno:`
 Conta que é toda de um tipster só pede um tipster padrão aplicado às apostas NOVAS (Ficha e IA).
 Medido: o Gabriel marca toda aposta da Shuffle como `Coxadoido`, à mão, de 1 a 9 por dia de 09/10 a
 31/10 (cerca de 100 marcações em `correcoes`), e remarcou as 109 em 01/11 depois de recapturar. O
-"Sugerir tipsters" e a casa dedicada só agem quando alguém clica. Decisão do Feca: anotar, sem data.
+"Sugerir tipsters" e a casa dedicada só agiam no clique; desde a s488 rodam sozinhos no fim do
+processamento, o que pode já resolver este caso: medir antes de construir. Decisão do Feca: anotar, sem data.
 
 ### 3.23 O usuário ensina a casa nova ao Sharpen (02/12/2026). **F1 NO AR, 15 pacotes (3.24 a 3.35, e o #8 da Jack)**
 

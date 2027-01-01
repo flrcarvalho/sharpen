@@ -266,6 +266,10 @@ def test_email_ok_grava_e_volta_no_me(monkeypatch):
     monkeypatch.setattr(main, "atualizar_email_usuario", _atualizar)
     monkeypatch.setattr(main, "carregar_usuarios", _carregar)
 
+    async def _ligado(dono):          # o /me lê o liga/desliga da sugestão automática (s488)
+        return True
+    monkeypatch.setattr(main, "sugerir_auto_ligado", _ligado)
+
     r = cliente.post("/conta/email", cookies=_cookie("Testador"),
                      json={"email": "novo@exemplo.com"})
     assert r.status_code == 200

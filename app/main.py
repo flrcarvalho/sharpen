@@ -72,6 +72,7 @@ from repository import (
     analisar_extracao,
     arquivar_parceiro, atualizar_bilhete, auto_arquivar, contar_arquivados,
     casas_com_parceiros, contar_bilhetes, contar_incompletos, contar_pendencias,
+    definir_sugerir_auto, gravar_sugestoes, pendentes_de_sugestao, sugerir_auto_ligado,
     anexar_sistema_tsv,
     corrigir_codigos_tsv,
     corrigir_stake_tsv,
@@ -4363,6 +4364,7 @@ async def me(request: Request):
         # atravessava máquina nenhuma. Vem pelo dono EFETIVO, porque a tela que a
         # usa mostra a base que está sendo vista, não a credencial de quem olha.
         "poly_wallet": await get_poly_wallet(dono_efetivo(request)),
+        "sugerir_auto": await sugerir_auto_ligado(dono_efetivo(request)),
     }
 
 
@@ -6230,7 +6232,8 @@ async def listar_incompletos(dono: str = Depends(dono_leitura)):
         {"casa": r["casa"], "parceiro": r["parceiro"],
          "sem_tipster": r["sem_tipster"], "abertas": r["abertas"],
          # s460: excluídas pelo usuário que a captura trouxe de volta (pílula amarela)
-         "voltaram": r.get("voltaram", 0)}
+         "voltaram": r.get("voltaram", 0),
+         "sugeridos": r.get("sugeridos", 0)}      # s488: pílula "Tipster sugerido"
         for r in linhas
     ]
     por_casa_tipster: dict[str, int] = {}
@@ -7030,6 +7033,38 @@ async def sugerir_tipsters_route(body: SugerirTipstersRequest, dono: str = Depen
     return {"sugestoes": sugestoes, "fonte": fonte, "treino": modelo.treino,
             "novatos": matcher.novatos(modelo, ativos) if fonte == "evidencia" else [],
             "folga_declarada": matcher.FOLGA_DECLARADA}
+
+
+class SugerirAutoRequest(BaseModel):
+    ligado: bool
+
+
+@app.post("/tipsters/auto")
+async def definir_sugerir_auto_route(body: SugerirAutoRequest, dono: str = Depends(dono_efetivo)):
+    """Liga ou desliga o "Sugerir tipsters" automático do dono (s488)."""
+    await definir_sugerir_auto(dono, body.ligado)
+    return {"ligado": body.ligado}
+
+
+@app.get("/tipsters/auto/pendentes")
+async def pendentes_de_sugestao_route(parceiro_id: int, dono: str = Depends(dono_efetivo)):
+    """O que o automático deve tentar nesta conta. Pelo ID: conta renomeada com o lote em
+    voo continua achando as apostas."""
+    conta = await get_parceiro(parceiro_id, dono)
+    if not conta:
+        raise HTTPException(404, "Parceiro não encontrado.")
+    bilhetes = await pendentes_de_sugestao(dono, conta["casa"], conta["nome"])
+    return {"ligado": bilhetes is not None, "bilhetes": bilhetes or []}
+
+
+class GravarSugestoesRequest(BaseModel):
+    tentados: list[int] = []
+    sugestoes: dict[int, str] = {}
+
+
+@app.post("/tipsters/auto/gravar")
+async def gravar_sugestoes_route(body: GravarSugestoesRequest, dono: str = Depends(dono_efetivo)):
+    return {"gravadas": await gravar_sugestoes(dono, body.tentados, body.sugestoes)}
 
 
 class CasaConfigRequest(BaseModel):
