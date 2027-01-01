@@ -29,14 +29,16 @@ let falhas = 0;
 const ok = (cond, msg) => { if (!cond) { console.error('  ✗ ' + msg); falhas++; } };
 
 const recorteFn = (src, nome, arq) => {
-  const m = src.match(new RegExp('^function ' + nome + '\\([^)]*\\)\\{[\\s\\S]*?^\\}', 'm'));
+  // Função de UMA linha primeiro: o recorte multilinha engoliria as vizinhas até o próximo `}`.
+  const m = src.match(new RegExp('^function ' + nome + '\\([^)]*\\)\\{.*\\}\\r?$', 'm'))
+    || src.match(new RegExp('^function ' + nome + '\\([^)]*\\)\\{[\\s\\S]*?^\\}', 'm'));
   if (!m) throw new Error('não achei a função ' + nome + ' no ' + arq);
   return m[0];
 };
 
 const FONTE = [
   ...['_c2meses', '_c2primeiraData', '_c2range', '_c2num'].map(n => recorteFn(CUSTOS2, n, 'custos2.js')),
-  ...['_ymd', '_today', 'gfs', '_selRange'].map(n => recorteFn(FILTROS, n, 'filters.js')),
+  ...['_ymd', '_today', '_qdStart', 'gfs', '_selRange'].map(n => recorteFn(FILTROS, n, 'filters.js')),
   // REAIS do gestao.js (s362): o comeco de «Tudo» passou a sair do `_dataPagamento`
   // sobre o `_contaVida`, que sao os do KPI. Dubla-los aqui esconderia justamente a
   // camada que faz a 1a APOSTA abrir o periodo quando o cadastro chegou depois dela.

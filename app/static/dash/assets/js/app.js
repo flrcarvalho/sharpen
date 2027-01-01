@@ -746,6 +746,9 @@ function buildHTML(){
   // oferece como multiselect próprio.
   const parceiros=_L.parceiros;
   _PAGS_FILTRO.forEach(p=>{msInit('sp_'+p);msInit('ca_'+p);msInit('ti_'+p);});
+  // O período escolhido numa tela vai para as outras que já têm estado (`_espalharPeriodo`).
+  // Contas só monta a barra na 1ª visita: sem criar o estado aqui, ela abria em "Tudo" (s488).
+  _PAGS_FILTRO.forEach(gfs);
   msInit('fo_custos_v2');   // Fornecedor: eixo próprio da tela de Custos (charts/custos2.js)
   msInit('fo_contas');      // Fornecedor: eixo próprio da aba Contas (charts/contas.js)
   msInit('tipsters');
@@ -1142,15 +1145,7 @@ function buildHTML(){
           <button class="no-export" onclick="closeTipsterDrill()" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--fdc-steel);border:1px solid var(--line);color:var(--ink-soft);border-radius:8px;cursor:pointer;font-size:15px;flex-shrink:0" title="Fechar">✕</button>
         </div>
         <div id="tipsterDrillPeriodBar" class="no-export" style="padding:.6rem 1.5rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <button class="qbtn" data-inherit="1" style="display:none" onclick="setDrillInherit()" title="Período filtrado no painel"></button>
-          <button class="qbtn" data-qt="hoje" onclick="setDrillType('hoje')">Hoje</button>
-          <button class="qbtn" data-qt="wtd" onclick="setDrillType('wtd')">WTD</button>
-          <button class="qbtn" data-qt="mtd" onclick="setDrillType('mtd')">MTD</button>
-          <button class="qbtn" data-qt="ytd" onclick="setDrillType('ytd')">YTD</button>
-          <button class="qbtn" data-days="7" onclick="setDrillQuick(7)">7d</button>
-          <button class="qbtn" data-days="30" onclick="setDrillQuick(30)">30d</button>
-          <button class="qbtn" data-days="90" onclick="setDrillQuick(90)">90d</button>
-          <button class="qbtn" data-all="1" onclick="setDrillAll()">Tudo</button>
+          ${_barraPeriodoDrill('')}
         </div>
         <div id="tipsterDrillBody"></div>
       </div>
@@ -1177,15 +1172,7 @@ function buildHTML(){
           <button class="no-export" onclick="closeCasaDrill()" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--fdc-steel);border:1px solid var(--line);color:var(--ink-soft);border-radius:8px;cursor:pointer;font-size:15px;flex-shrink:0" title="Fechar">✕</button>
         </div>
         <div id="casaDrillPeriodBar" class="no-export" style="padding:.6rem 1.5rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <button class="qbtn" data-inherit="1" style="display:none" onclick="setDrillCasaInherit()" title="Período filtrado no painel"></button>
-          <button class="qbtn" data-qt="hoje" onclick="setDrillCasaType('hoje')">Hoje</button>
-          <button class="qbtn" data-qt="wtd" onclick="setDrillCasaType('wtd')">WTD</button>
-          <button class="qbtn" data-qt="mtd" onclick="setDrillCasaType('mtd')">MTD</button>
-          <button class="qbtn" data-qt="ytd" onclick="setDrillCasaType('ytd')">YTD</button>
-          <button class="qbtn" data-days="7" onclick="setDrillCasaQuick(7)">7d</button>
-          <button class="qbtn" data-days="30" onclick="setDrillCasaQuick(30)">30d</button>
-          <button class="qbtn" data-days="90" onclick="setDrillCasaQuick(90)">90d</button>
-          <button class="qbtn active" data-all="1" onclick="setDrillCasaAll()">Tudo</button>
+          ${_barraPeriodoDrill('Casa')}
         </div>
         <div id="casaDrillBody"></div>
       </div>
@@ -1212,15 +1199,7 @@ function buildHTML(){
           <button class="no-export" onclick="closeSportDrill()" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--fdc-steel);border:1px solid var(--line);color:var(--ink-soft);border-radius:8px;cursor:pointer;font-size:15px;flex-shrink:0" title="Fechar">✕</button>
         </div>
         <div id="sportDrillPeriodBar" class="no-export" style="padding:.6rem 1.5rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <button class="qbtn" data-inherit="1" style="display:none" onclick="setDrillSportInherit()" title="Período filtrado no painel"></button>
-          <button class="qbtn" data-qt="hoje" onclick="setDrillSportType('hoje')">Hoje</button>
-          <button class="qbtn" data-qt="wtd" onclick="setDrillSportType('wtd')">WTD</button>
-          <button class="qbtn" data-qt="mtd" onclick="setDrillSportType('mtd')">MTD</button>
-          <button class="qbtn" data-qt="ytd" onclick="setDrillSportType('ytd')">YTD</button>
-          <button class="qbtn" data-days="7" onclick="setDrillSportQuick(7)">7d</button>
-          <button class="qbtn" data-days="30" onclick="setDrillSportQuick(30)">30d</button>
-          <button class="qbtn" data-days="90" onclick="setDrillSportQuick(90)">90d</button>
-          <button class="qbtn active" data-all="1" onclick="setDrillSportAll()">Tudo</button>
+          ${_barraPeriodoDrill('Sport')}
         </div>
         <div id="sportDrillBody"></div>
       </div>

@@ -73,7 +73,7 @@ const FONTE = [
   // Dependências REAIS do filters.js: `_selRange` é quem traduz o período escolhido na tela
   // (datas digitadas, atalho 7d/30d/90d, "Tudo") em {from,to}. Dublá-lo esconderia
   // justamente a metade da mudança que trocou a janela das LINHAS pela do PERÍODO.
-  ...['_ymd', '_today', 'gfs', '_selRange', 'msGet'].map(n => recorteFn(FILTROS, n, 'filters.js')),
+  ...['_ymd', '_today', '_qdStart', 'gfs', '_selRange', 'msGet'].map(n => recorteFn(FILTROS, n, 'filters.js')),
 ].join(LF);
 
 const API = new Function(`

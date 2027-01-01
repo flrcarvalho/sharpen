@@ -1,6 +1,6 @@
 ﻿// Filter state
 const FS={};
-function gfs(p){if(!FS[p])FS[p]={df:'',dt:'',qd:0,qt:'',dayOff:0,monthOff:0};return FS[p];}
+function gfs(p){if(!FS[p])FS[p]={df:'',dt:'',qd:0,qt:'',off:0};return FS[p];}
 
 // Cache de filtro (limpo no início de cada renderPage) + debounce
 let _filterCache={};
@@ -10,59 +10,95 @@ function _renderPageDebounced(p){clearTimeout(_renderDebounceT);_renderDebounceT
 // Debounce longo para inputs de data: aguarda o usuário terminar dia+mês+ano antes de renderizar
 function _renderPageDebouncedDate(p){clearTimeout(_dateDebouncT);clearTimeout(_renderDebounceT);_dateDebouncT=setTimeout(()=>renderPage(p),700);}
 
-// Date helpers for WTD/MTD/YTD/Hoje
+// Datas dos atalhos de período
 // SEMPRE fuso local (nunca toISOString/UTC): à noite no Brasil (UTC−3) o relógio
 // UTC já virou o dia seguinte, e "Hoje" resolveria para amanhã. _ymd() formata a
 // data no fuso do usuário, igual ao hojeISO() do index.html.
 function _ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function _today(){return _ymd(new Date());}
-function _wtdStart(){const d=new Date(),day=d.getDay()||7;d.setDate(d.getDate()-(day-1));return _ymd(d);}
-function _mtdStart(){const d=new Date();return _ymd(new Date(d.getFullYear(),d.getMonth(),1));}
-function _ytdStart(){return new Date().getFullYear()+'-01-01';}
+// Começo da janela "últimos N dias", HOJE incluso: 7d são 7 datas. Até a s488 a conta era
+// hoje menos N, que pega N+1 datas. Um lugar só, lido pela barra e pelos popups.
+function _qdStart(n){const d=new Date();d.setDate(d.getDate()-(n-1));return _ymd(d);}
 
-function _dayNavLabel(off){
-  if(off===0)return'Hoje';
-  const d=new Date();d.setDate(d.getDate()+off);
-  return(d.getDate()+'').padStart(2,'0')+'/'+((d.getMonth()+1)+'').padStart(2,'0')+'/'+d.getFullYear();
+// ── Atalhos de período com setas (s488) ─────────────────────────────────────
+// Hoje, Semana, Mês e Ano andam para trás com a MESMA régua: `off` 0 é o período corrente
+// (que termina hoje) e −1, −2… são períodos anteriores FECHADOS. O Ano não tinha seta, e na
+// virada para 2027 o ano de 2026 inteiro ficou sem atalho nenhum. As chaves internas seguem
+// `hoje/wtd/mtd/ytd`: só o rótulo da tela mudou.
+// A barra das telas e os popups (performance.js) leem daqui; duas traduções divergiriam.
+const _PERIODOS=[['hoje','Hoje'],['wtd','Semana'],['mtd','Mês'],['ytd','Ano']];
+function _periodoRange(qt,off){
+  const n=off||0,h=new Date(),a=h.getFullYear(),m=h.getMonth(),d=h.getDate();
+  let ini,fim;
+  if(qt==='hoje'){ini=fim=new Date(a,m,d+n);}
+  else if(qt==='wtd'){const s=d-((h.getDay()||7)-1)+7*n;ini=new Date(a,m,s);fim=new Date(a,m,s+6);}
+  else if(qt==='mtd'){ini=new Date(a,m+n,1);fim=new Date(a,m+n+1,0);}
+  else if(qt==='ytd'){ini=new Date(a+n,0,1);fim=new Date(a+n,11,31);}
+  else return{df:'',dt:''};
+  return{df:_ymd(ini),dt:n===0?_today():_ymd(fim)};
 }
-
-function navDay(p,delta){
-  const st=gfs(p);
-  const newOff=Math.min(0,st.dayOff+delta);
-  st.dayOff=newOff;st.qt='hoje';st.qd=0;
-  const d=new Date();d.setDate(d.getDate()+newOff);
-  const iso=_ymd(d);
-  st.df=iso;st.dt=iso;
-  const fEl=document.getElementById('df_f_'+p);if(fEl)fEl.value=iso;
-  const tEl=document.getElementById('df_t_'+p);if(tEl)tEl.value=iso;
-  rqb(p);_renderPageDebounced(p);
-}
-
 const _MESES_NAV=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-function _monthNavLabel(off){
-  if(off===0)return'Este mês';
-  const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);
-  return _MESES_NAV[d.getMonth()]+'/'+d.getFullYear();
+function _periodoLabel(qt,off){
+  const n=off||0,{df,dt}=_periodoRange(qt,n);
+  if(!df)return'';
+  const[a,m,d]=df.split('-');
+  if(qt==='ytd')return a;
+  if(n===0)return qt==='hoje'?'Hoje':qt==='wtd'?'Esta semana':'Este mês';
+  if(qt==='mtd')return _MESES_NAV[m-1]+'/'+a;
+  if(qt==='hoje')return d+'/'+m+'/'+a;
+  const[a2,m2,d2]=dt.split('-');
+  return d+'/'+m+' → '+d2+'/'+m2+'/'+a2;
+}
+const _PERIODO_PASSO={hoje:['Dia anterior','Próximo dia'],wtd:['Semana anterior','Próxima semana'],mtd:['Mês anterior','Próximo mês'],ytd:['Ano anterior','Próximo ano']};
+// Miolo das setas: o mesmo para a barra da tela e para o popup. `chamada(delta)` devolve o
+// onclick de quem está desenhando.
+function _periodoNavHTML(st,chamada){
+  const passo=_PERIODO_PASSO[st.qt];
+  if(!passo)return'';
+  const off=st.off||0;
+  return`<button class="day-nav-arrow" onclick="${chamada(-1)}" title="${passo[0]}" aria-label="${passo[0]}">&#9664;</button>
+        <span class="day-nav-label">${_periodoLabel(st.qt,off)}</span>
+        <button class="day-nav-arrow" onclick="${chamada(1)}" title="${passo[1]}" aria-label="${passo[1]}"${off>=0?' disabled':''}>&#9654;</button>`;
 }
 
-function navMonth(p,delta){
+function _inputsPeriodo(p){
   const st=gfs(p);
-  const newOff=Math.min(0,st.monthOff+delta);
-  st.monthOff=newOff;st.qt='mtd';st.qd=0;
-  const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+newOff);
-  const firstDay=_ymd(new Date(d.getFullYear(),d.getMonth(),1));
-  const lastDay=newOff===0?_today():_ymd(new Date(d.getFullYear(),d.getMonth()+1,0));
-  st.df=firstDay;st.dt=lastDay;
-  const fEl=document.getElementById('df_f_'+p);if(fEl)fEl.value=firstDay;
-  const tEl=document.getElementById('df_t_'+p);if(tEl)tEl.value=lastDay;
+  const fEl=document.getElementById('df_f_'+p);if(fEl)fEl.value=st.df;
+  const tEl=document.getElementById('df_t_'+p);if(tEl)tEl.value=st.dt;
+}
+function navPeriodo(p,delta){
+  const st=gfs(p);
+  if(!st.qt)return;
+  st.off=Math.min(0,(st.off||0)+delta);st.qd=0;
+  const r=_periodoRange(st.qt,st.off);
+  st.df=r.df;st.dt=r.dt;
+  _inputsPeriodo(p);
   rqb(p);_renderPageDebounced(p);
+}
+
+// O período ACOMPANHA a troca de tela (s488): escolher 2026 na Visão Geral e ter de
+// escolher de novo em Tipsters fazia duas telas medirem recortes diferentes sem avisar.
+// Duas ficam de fora: Custos nasce no mês de propósito (fechamento mensal), e Em Aberto
+// não tem barra de período, então um corte ali esconderia aposta viva sem nada na tela
+// dizendo por quê.
+// Mora no `rqb`, por onde todo setter de período passa.
+const _PERIODO_PROPRIO=new Set(['custos_v2','abertas']);
+function _espalharPeriodo(p){
+  if(_PERIODO_PROPRIO.has(p))return;
+  const{df,dt,qd,qt,off}=gfs(p);
+  Object.keys(FS).forEach(q=>{
+    if(q===p||_PERIODO_PROPRIO.has(q))return;
+    Object.assign(FS[q],{df,dt,qd,qt,off});
+    _inputsPeriodo(q);
+    _pintarPeriodo(q);
+  });
 }
 
 function filtrarPagina(p){
   if(_filterCache[p])return _filterCache[p];
   const st=gfs(p);
   const sp=msGet('sp_'+p),ca=msGet('ca_'+p),ti=msGet('ti_'+p),op=msGet('op_'+p);
-  const lim=st.qd>0?_ymd(new Date(Date.now()-st.qd*864e5)):'';
+  const lim=st.qd>0?_qdStart(st.qd):'';
   const res=DADOS.filter(r=>{
     if(st.df&&r.data<st.df)return false;
     if(st.dt&&r.data>st.dt)return false;
@@ -84,7 +120,7 @@ function filtrarAbertas(p){
   if(!DADOS_ABERTAS.length)return [];
   const st=gfs(p);
   const sp=msGet('sp_'+p),ca=msGet('ca_'+p),ti=msGet('ti_'+p),op=msGet('op_'+p);
-  const lim=st.qd>0?_ymd(new Date(Date.now()-st.qd*864e5)):'';
+  const lim=st.qd>0?_qdStart(st.qd):'';
   return DADOS_ABERTAS.filter(r=>{
     if(st.df&&r.data<st.df)return false;
     if(st.dt&&r.data>st.dt)return false;
@@ -127,32 +163,31 @@ function _refMonthKey(p){
 function _selRange(p){
   const st=gfs(p);
   if(st.df||st.dt)return{from:st.df||'0000-01-01',to:st.dt||'9999-12-31'};
-  if(st.qd>0)return{from:_ymd(new Date(Date.now()-st.qd*864e5)),to:_today()};
+  if(st.qd>0)return{from:_qdStart(st.qd),to:_today()};
   return null;
 }
 
-function setDateF(p,type,val){const st=gfs(p);st.qd=0;st.qt='';st.dayOff=0;st.monthOff=0;if(type==='f')st.df=val;else st.dt=val;rqb(p);_renderPageDebouncedDate(p);}
+function setDateF(p,type,val){const st=gfs(p);st.qd=0;st.qt='';st.off=0;if(type==='f')st.df=val;else st.dt=val;rqb(p);_renderPageDebouncedDate(p);}
 
 function setQuick(p,days){
-  const st=gfs(p);st.qd=days;st.qt='';st.dayOff=0;st.monthOff=0;st.df='';st.dt='';
-  ['df_f_'+p,'df_t_'+p].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const st=gfs(p);st.qd=days;st.qt='';st.off=0;st.df='';st.dt='';
+  _inputsPeriodo(p);
   rqb(p);_renderPageDebounced(p);
 }
 
 function setQuickType(p,qt){
   const st=gfs(p);
-  st.qt=qt;st.qd=0;st.dayOff=0;st.monthOff=0;
-  const today=_today();
-  const f=qt==='hoje'?today:qt==='wtd'?_wtdStart():qt==='mtd'?_mtdStart():qt==='ytd'?_ytdStart():'';
-  st.df=f;st.dt=today;
-  const fEl=document.getElementById('df_f_'+p);if(fEl)fEl.value=f;
-  const tEl=document.getElementById('df_t_'+p);if(tEl)tEl.value=today;
+  st.qt=qt;st.qd=0;st.off=0;
+  const r=_periodoRange(qt,0);
+  st.df=r.df;st.dt=r.dt;
+  _inputsPeriodo(p);
   rqb(p);_renderPageDebounced(p);
 }
 
-function clearDate(p){const st=gfs(p);st.qd=0;st.qt='';st.dayOff=0;st.monthOff=0;st.df='';st.dt='';['df_f_'+p,'df_t_'+p].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});rqb(p);_renderPageDebounced(p);}
+function clearDate(p){const st=gfs(p);st.qd=0;st.qt='';st.off=0;st.df='';st.dt='';_inputsPeriodo(p);rqb(p);_renderPageDebounced(p);}
 
-function rqb(p){
+function rqb(p){_espalharPeriodo(p);_pintarPeriodo(p);}
+function _pintarPeriodo(p){
   const st=gfs(p);
   document.querySelectorAll('#page-'+p+' .qbtn').forEach(b=>{
     let active=false;
@@ -161,23 +196,10 @@ function rqb(p){
     else if(b.dataset.qt)active=(st.qt===b.dataset.qt);
     b.classList.toggle('active',active);
   });
-  const nav=document.getElementById('dayNav_'+p);
+  const nav=document.getElementById('perNav_'+p);
   if(nav){
-    const isHoje=st.qt==='hoje';
-    nav.style.display=isHoje?'flex':'none';
-    const lbl=document.getElementById('dayNavLbl_'+p);
-    if(lbl)lbl.textContent=_dayNavLabel(st.dayOff||0);
-    const fwd=document.getElementById('dayNavFwd_'+p);
-    if(fwd)fwd.disabled=(st.dayOff||0)>=0;
-  }
-  const mnav=document.getElementById('monthNav_'+p);
-  if(mnav){
-    const isMtd=st.qt==='mtd';
-    mnav.style.display=isMtd?'flex':'none';
-    const mlbl=document.getElementById('monthNavLbl_'+p);
-    if(mlbl)mlbl.textContent=_monthNavLabel(st.monthOff||0);
-    const mfwd=document.getElementById('monthNavFwd_'+p);
-    if(mfwd)mfwd.disabled=(st.monthOff||0)>=0;
+    nav.style.display=st.qt?'flex':'none';
+    nav.innerHTML=_periodoNavHTML(st,d=>`navPeriodo('${p}',${d})`);
   }
   // Todo setter de período passa por aqui, então é aqui que o "Limpar tudo" aparece e
   // some. Pendurar isso em cada setter deixaria o próximo de fora, calado.
@@ -430,6 +452,16 @@ function abrirCalFiltro(id){
   if(!inp||!window.SharpenCal)return;
   SharpenCal.abrir(inp,inp.value,v=>{inp.value=v;inp.dispatchEvent(new Event('change',{bubbles:true}));},{saida:'iso'});
 }
+// Barra de período dos popups de Tipster, Bookie e Esporte. Eram três cópias do markup no
+// app.js, e nenhuma ganhou as setas que a barra das telas tinha. `sfx` é o sufixo das
+// funções globais do popup em performance.js ('' | 'Casa' | 'Sport').
+function _barraPeriodoDrill(sfx){
+  return`<button class="qbtn" data-inherit="1" style="display:none" onclick="setDrill${sfx}Inherit()" title="Período filtrado no painel"></button>
+          ${_PERIODOS.map(([k,l])=>`<button class="qbtn" data-qt="${k}" onclick="setDrill${sfx}Type('${k}')">${l}</button>`).join('')}
+          ${[7,30,90].map(n=>`<button class="qbtn" data-days="${n}" onclick="setDrill${sfx}Quick(${n})">${n}d</button>`).join('')}
+          <button class="qbtn" data-all="1" onclick="setDrill${sfx}All()">Tudo</button>
+          <div class="day-nav day-nav--linha" data-pernav="${sfx}"></div>`;
+}
 // ── Peças da barra de filtros ───────────────────────────────────────────────
 // Extraídas na s317. A Base Completa monta UMA barra só (período + eixos + desfecho +
 // faixas + busca) e precisava dos mesmos grupos que as outras telas usam — copiar o
@@ -446,25 +478,13 @@ function _grupoPeriodo(p){
         <span class="shcal-datewrap"><input type="date" id="df_t_${p}" value="${st.dt}" onchange="setDateF('${p}','t',this.value)"><button type="button" class="shcal-databtn" title="Abrir calendário" aria-label="Abrir calendário" onclick="abrirCalFiltro('df_t_${p}')">${_calSVG()}</button></span>
       </div>
       <div class="quick-btns">
-        <button class="qbtn ${st.qt==='hoje'?'active':''}" data-qt="hoje" onclick="setQuickType('${p}','hoje')">Hoje</button>
-        <button class="qbtn ${st.qt==='wtd'?'active':''}" data-qt="wtd" onclick="setQuickType('${p}','wtd')">WTD</button>
-        <button class="qbtn ${st.qt==='mtd'?'active':''}" data-qt="mtd" onclick="setQuickType('${p}','mtd')">MTD</button>
-        <button class="qbtn ${st.qt==='ytd'?'active':''}" data-qt="ytd" onclick="setQuickType('${p}','ytd')">YTD</button>
+        ${_PERIODOS.map(([k,l])=>`<button class="qbtn ${st.qt===k?'active':''}" data-qt="${k}" onclick="setQuickType('${p}','${k}')">${l}</button>`).join('')}
         <button class="qbtn ${st.qd===7?'active':''}" data-days="7" onclick="setQuick('${p}',7)">7d</button>
         <button class="qbtn ${st.qd===30?'active':''}" data-days="30" onclick="setQuick('${p}',30)">30d</button>
         <button class="qbtn ${st.qd===90?'active':''}" data-days="90" onclick="setQuick('${p}',90)">90d</button>
         <button class="qbtn ${isAll?'active':''}" data-all="1" onclick="clearDate('${p}')">Tudo</button>
       </div>
-      <div class="day-nav" id="dayNav_${p}" style="display:${st.qt==='hoje'?'flex':'none'}">
-        <button class="day-nav-arrow" onclick="navDay('${p}',-1)" aria-label="Dia anterior">&#9664;</button>
-        <span class="day-nav-label" id="dayNavLbl_${p}">${_dayNavLabel(st.dayOff||0)}</span>
-        <button class="day-nav-arrow" id="dayNavFwd_${p}" onclick="navDay('${p}',1)" aria-label="Próximo dia"${(st.dayOff||0)>=0?' disabled':''}>&#9654;</button>
-      </div>
-      <div class="day-nav" id="monthNav_${p}" style="display:${st.qt==='mtd'?'flex':'none'}">
-        <button class="day-nav-arrow" onclick="navMonth('${p}',-1)" aria-label="Mês anterior">&#9664;</button>
-        <span class="day-nav-label" id="monthNavLbl_${p}">${_monthNavLabel(st.monthOff||0)}</span>
-        <button class="day-nav-arrow" id="monthNavFwd_${p}" onclick="navMonth('${p}',1)" aria-label="Próximo mês"${(st.monthOff||0)>=0?' disabled':''}>&#9654;</button>
-      </div>
+      <div class="day-nav" id="perNav_${p}" style="display:${st.qt?'flex':'none'}">${_periodoNavHTML(st,d=>`navPeriodo('${p}',${d})`)}</div>
     </div>`;
 }
 // Os quatro eixos de recorte da carteira. `cb` deixa a tela mandar quem repinta — a
@@ -510,7 +530,7 @@ function _eixosDaPagina(p){const re=new RegExp('^[a-z]{2}_'+p+'$');return Object
 function _periodoLigado(p){
   const st=gfs(p);
   const padrao=_PERIODO_PADRAO[p]||'';
-  if(padrao)return st.qt!==padrao||st.qd>0||(st.monthOff||0)!==0;
+  if(padrao)return st.qt!==padrao||st.qd>0||(st.off||0)!==0;
   return !!(st.qd||st.qt||st.df||st.dt);
 }
 function temFiltroAtivo(p){

@@ -71,7 +71,7 @@ const FONTE = [
   // `msToggle` junto de proposito: e o caminho REAL do clique, e `msGet` sozinho
   // devolve um Set DESCARTAVEL quando o id ainda nao existe em MSS -- adicionar
   // nele nao seleciona nada, e o teste passaria medindo o estado sem filtro.
-  ...['_ymd', '_today', 'gfs', '_selRange', 'msGet', 'msToggle'].map(n => recorteFn(FILTROS, n, 'filters.js')),
+  ...['_ymd', '_today', '_qdStart', 'gfs', '_selRange', 'msGet', 'msToggle'].map(n => recorteFn(FILTROS, n, 'filters.js')),
   recorteFn(PERF, 'renderCasa', 'performance.js'),
 ].join(LF);
 

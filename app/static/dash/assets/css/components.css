@@ -47,6 +47,8 @@
   gap: 6px;
   margin-top: 6px;
 }
+/* No popup a barra é uma linha só: as setas ficam ao lado dos atalhos. */
+.day-nav--linha { margin-top: 0; }
 .day-nav-arrow {
   background: transparent;
   border: 1px solid var(--line);

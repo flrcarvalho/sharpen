@@ -71,7 +71,7 @@ MUTACOES = [
     ),
     (
         "o periodo PADRAO da tela passa a contar como filtro ligado",
-        "  if(padrao)return st.qt!==padrao||st.qd>0||(st.monthOff||0)!==0;",
+        "  if(padrao)return st.qt!==padrao||st.qd>0||(st.off||0)!==0;",
         "",
     ),
     (

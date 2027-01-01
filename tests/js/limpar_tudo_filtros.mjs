@@ -47,8 +47,8 @@ const FONTE = [
   recorteConst('LIMPAR_EXTRA'),
   ...['gfs', 'msGet', 'msInit', 'msToggle', '_eixosDaPagina', '_periodoLigado',
       'temFiltroAtivo', '_syncLimparTudo', 'limparFiltrosPagina', '_grupoLimpar',
-      'clearDate', 'setQuickType', 'setQuick', '_ymd', '_today', '_wtdStart',
-      '_mtdStart', '_ytdStart'].map(recorteFn),
+      'clearDate', 'setQuickType', 'setQuick', '_ymd', '_today', '_periodoRange',
+      '_inputsPeriodo'].map(recorteFn),
 ].join(LF);
 
 // Dublês: o DOM (só o wrapper do botão importa aqui), o repaint e o refresh visual do

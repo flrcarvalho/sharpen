@@ -55,7 +55,7 @@ const FONTE = [
   'let DADOS=[], DADOS_ABERTAS=[];',
   'let MSS={};',
   'let FS={};',
-  ...['gfs', '_ymd', '_today', '_selRange', 'msGet'].map(n => recorteFn(FILTROS, n, 'filters.js')),
+  ...['gfs', '_ymd', '_today', '_qdStart', '_selRange', 'msGet'].map(n => recorteFn(FILTROS, n, 'filters.js')),
   ...['normForn', '_buildContaVida', '_degrausPreco', '_precoVigenteEm', '_dataDoPreco',
       '_custoDaConta', '_temPrecoConta'].map(n => recorteFn(GESTAO, n, 'gestao.js')),
   'let _cnPop="ambas";',

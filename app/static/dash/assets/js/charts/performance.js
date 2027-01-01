@@ -315,13 +315,11 @@ window.casaSortDir=function(){_casaSort.dir*=-1;_renderCasaCards();};
 
 // ── Período herdado do painel (compartilhado pelos 3 drills) ─────────────────
 // O drill abre já recortado pelo período ativo da aba de origem (gfs(p)).
-// Quando qt é um deslocamento (Hoje/MTD com setinha ≠ 0), o chip padrão do
-// drill apontaria pro dia/mês corrente — então o qt é descartado e o intervalo
-// concreto fica só em df/dt (vira o chip herdado custom).
+// Desde a s488 o popup tem as MESMAS setas da barra, então o atalho deslocado (Ano em
+// 2026) é herdado como atalho, e a seta continua andando a partir dele.
 function _seedDrillFromPage(p){
   const st=gfs(p);
-  const shifted=(st.qt==='hoje'&&(st.dayOff||0)!==0)||(st.qt==='mtd'&&(st.monthOff||0)!==0);
-  return{qd:st.qd||0,qt:shifted?'':(st.qt||''),df:st.df||'',dt:st.dt||''};
+  return{qd:st.qd||0,qt:st.qt||'',off:st.off||0,df:st.df||'',dt:st.dt||''};
 }
 
 // O intervalo {df,dt} do estado de período de um drill. Nasceu dentro do
@@ -329,13 +327,9 @@ function _seedDrillFromPage(p){
 // MESMO intervalo: duas cópias da tradução divergiriam no primeiro atalho novo.
 // `df`/`dt` vazios = "Tudo".
 function _rangeDoPeriodo(st){
-  const today=_today();
+  if(st.qt)return _periodoRange(st.qt,st.off);
   let df='',dt='';
-  if(st.qt==='hoje'){df=dt=today;}
-  else if(st.qt==='wtd'){df=_wtdStart();dt=today;}
-  else if(st.qt==='mtd'){df=_mtdStart();dt=today;}
-  else if(st.qt==='ytd'){df=new Date().getFullYear()+'-01-01';dt=today;}
-  else if(st.qd>0){df=_ymd(new Date(Date.now()-st.qd*864e5));}
+  if(st.qd>0){df=_qdStart(st.qd);}
   else{df=st.df||'';dt=st.dt||'';}
   return{df,dt};
 }
@@ -430,9 +424,17 @@ window._casaCalSet=function(v){
   _casaCalMonth=_renderDrillCal('casaDrillCal',_casaDrillBaseRows,v,_casaDrillPeriodSt,'_casaCal');
 };
 
+// Próximo estado de período quando a seta é clicada.
+function _andarPeriodo(st,delta){return{...st,qd:0,off:Math.min(0,(st.off||0)+delta)};}
+
 function _updateDrillPeriodBar(barId,st,inh){
   const bar=document.getElementById(barId);
   if(!bar)return;
+  const nav=bar.querySelector('[data-pernav]');
+  if(nav){
+    nav.style.display=st.qt?'flex':'none';
+    nav.innerHTML=_periodoNavHTML(st,d=>`navDrill${nav.dataset.pernav}(${d})`);
+  }
   bar.querySelectorAll('.qbtn').forEach(b=>{
     let a=false;
     if(b.dataset.inherit){
@@ -458,6 +460,7 @@ function _updateCasaDrillChips(){_updateDrillPeriodBar('casaDrillPeriodBar',_cas
 
 window.setDrillCasaQuick=function(d){_casaDrillPeriodSt={qd:d,qt:'',df:'',dt:''};_updateCasaDrillChips();renderCasaDrill(_sliceCasaDrillRows());};
 window.setDrillCasaType=function(qt){_casaDrillPeriodSt={qd:0,qt:qt,df:'',dt:''};_updateCasaDrillChips();renderCasaDrill(_sliceCasaDrillRows());};
+window.navDrillCasa=function(d){_casaDrillPeriodSt=_andarPeriodo(_casaDrillPeriodSt,d);_updateCasaDrillChips();renderCasaDrill(_sliceCasaDrillRows());};
 window.setDrillCasaAll=function(){_casaDrillPeriodSt={qd:0,qt:'',df:'',dt:''};_updateCasaDrillChips();renderCasaDrill(_sliceCasaDrillRows());};
 window.setDrillCasaInherit=function(){if(!_casaDrillInheritSt)return;_casaDrillPeriodSt={..._casaDrillInheritSt};_updateCasaDrillChips();renderCasaDrill(_sliceCasaDrillRows());};
 
@@ -473,8 +476,8 @@ function _getOutrosTip(){
 }
 
 function _casaBreakdownTbl(rows,dimKey,labelFn,maxVisible=10,tableId=''){
-  const cutoff30=_ymd(new Date(Date.now()-30*864e5));
-  const cutoff15=_ymd(new Date(Date.now()-15*864e5));
+  const cutoff30=_qdStart(30);
+  const cutoff15=_qdStart(15);
   const map={};
   rows.forEach(r=>{
     const k=r[dimKey];if(!k)return;
@@ -791,6 +794,7 @@ function _updateSportDrillChips(){_updateDrillPeriodBar('sportDrillPeriodBar',_s
 
 window.setDrillSportQuick=function(d){_sportDrillPeriodSt={qd:d,qt:'',df:'',dt:''};_updateSportDrillChips();renderSportDrill(_sliceSportDrillRows());};
 window.setDrillSportType=function(qt){_sportDrillPeriodSt={qd:0,qt:qt,df:'',dt:''};_updateSportDrillChips();renderSportDrill(_sliceSportDrillRows());};
+window.navDrillSport=function(d){_sportDrillPeriodSt=_andarPeriodo(_sportDrillPeriodSt,d);_updateSportDrillChips();renderSportDrill(_sliceSportDrillRows());};
 window.setDrillSportAll=function(){_sportDrillPeriodSt={qd:0,qt:'',df:'',dt:''};_updateSportDrillChips();renderSportDrill(_sliceSportDrillRows());};
 window.setDrillSportInherit=function(){if(!_sportDrillInheritSt)return;_sportDrillPeriodSt={..._sportDrillInheritSt};_updateSportDrillChips();renderSportDrill(_sliceSportDrillRows());};
 
@@ -1385,6 +1389,7 @@ window.openTipsterDrill=openTipsterDrill;
 
 window.setDrillQuick=function(days){_drillPeriodSt={qd:days,qt:'',df:'',dt:''};_updateDrillChips();renderTipsterDrill(_sliceDrillRows());};
 window.setDrillType=function(qt){_drillPeriodSt={qd:0,qt:qt,df:'',dt:''};_updateDrillChips();renderTipsterDrill(_sliceDrillRows());};
+window.navDrill=function(d){_drillPeriodSt=_andarPeriodo(_drillPeriodSt,d);_updateDrillChips();renderTipsterDrill(_sliceDrillRows());};
 window.setDrillAll=function(){_drillPeriodSt={qd:0,qt:'',df:'',dt:''};_updateDrillChips();renderTipsterDrill(_sliceDrillRows());};
 window.setDrillInherit=function(){if(!_drillInheritSt)return;_drillPeriodSt={..._drillInheritSt};_updateDrillChips();renderTipsterDrill(_sliceDrillRows());};
 

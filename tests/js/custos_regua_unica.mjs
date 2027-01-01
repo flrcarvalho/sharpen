@@ -56,7 +56,7 @@ const FONTE = [
     .map(n => recorteFn(GESTAO, n, 'gestao.js')),
   ...['_c2num', '_c2meses', '_c2primeiraData', '_c2range', '_c2sel', '_c2opDaConta',
       '_c2passa', '_c2contas'].map(n => recorteFn(CUSTOS2, n, 'custos2.js')),
-  ...['_ymd', '_today', 'gfs', '_selRange', 'msGet'].map(n => recorteFn(FILTROS, n, 'filters.js')),
+  ...['_ymd', '_today', '_qdStart', 'gfs', '_selRange', 'msGet'].map(n => recorteFn(FILTROS, n, 'filters.js')),
   recorteFn(APP, 'parseNum', 'app.js'),
 ].join(LF);
 

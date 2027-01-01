@@ -1180,7 +1180,7 @@ function _c2viewRaioX(t, r, rotulo){
         <div class="card-body">
           <div class="c2-cols">${colunas}</div>
           <div class="c2-cols c2-cols--lbl">${rotulos}</div>
-          <div class="c2-nota c2-nota--fim">Acompanha o período escolhido lá em cima. Escolha <strong>YTD</strong> ou <strong>Tudo</strong> para abrir a série inteira.</div>
+          <div class="c2-nota c2-nota--fim">Acompanha o período escolhido lá em cima. Escolha <strong>Ano</strong> ou <strong>Tudo</strong> para abrir a série inteira.</div>
         </div>
       </div>
     </div>
