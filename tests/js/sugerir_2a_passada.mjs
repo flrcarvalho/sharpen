@@ -46,6 +46,8 @@ const src = [
   corte('function _stakeSignal(', LF + '}'),
   corte('function _declaraStake(', LF + '}'),
   corte('function _buildSugIndex(', LF + '}'),
+  corte('function _sugPernas(', LF + '}'),
+  corte('function _sugBatePernas(', LF + '}'),
   corte('function _sugRanqueia(', LF + '}'),
   corte('function _sugParaBilhete(', LF + '}'),
 ].join(LF);

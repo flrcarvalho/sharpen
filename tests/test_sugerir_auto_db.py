@@ -152,3 +152,20 @@ def test_pilula_e_filtro_contam_o_mesmo():
         await repository.atualizar_bilhete(a, {"tipster": "Bia"}, DONO)    # o usuario corrigiu
         assert not await repository.list_bilhetes(DONO, *CONTA, archived="all", pendencia="sugerido")
     _run(t())
+
+
+def test_pernas_do_perfil_grava_limpa_e_segura_o_cadastro():
+    """s489. Perfil só com pernas não é "órfão sem info": a poda da listagem não pode apagá-lo."""
+    async def t():
+        await _reset()
+        pool = await get_pool()
+        async with pool.acquire() as conn:
+            i = await conn.fetchval("SELECT id FROM tipsters WHERE dono=$1 AND nome='Ana'", DONO)
+        assert await repository.atualizar_tipster_info(i, DONO, None, None, None, pernas="3+")
+        ana = {r["nome"]: r for r in await repository.list_tipsters_cadastro(DONO)}["Ana"]
+        assert ana["pernas"] == "3+" and ana["completo"]
+        assert await repository.atualizar_tipster_info(i, DONO, None, None, "x")
+        assert (await repository.list_tipsters_cadastro(DONO))[0]["pernas"] == "3+", "None mantém"
+        assert await repository.atualizar_tipster_info(i, DONO, None, None, None, pernas="")
+        assert (await repository.list_tipsters_cadastro(DONO))[0]["pernas"] is None
+    _run(t())

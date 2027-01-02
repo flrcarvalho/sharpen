@@ -5159,11 +5159,12 @@ async def list_tipsters_cadastro(dono: str, incluir_arquivados: bool = False) ->
             "DELETE FROM tipsters t WHERE t.dono = $1 AND t.arquivado = FALSE "
             "AND t.casas IS NULL AND t.mercados IS NULL AND t.obs IS NULL AND t.apelidos IS NULL "
             "AND t.dica_stake IS NULL AND t.esportes IS NULL AND t.stake_min IS NULL AND t.stake_max IS NULL "
+            "AND t.pernas IS NULL "
             "AND NOT EXISTS (SELECT 1 FROM bilhetes b WHERE b.dono = t.dono AND b.tipster = t.nome)",
             dono)
         rows = await conn.fetch(
             f"SELECT id, nome, casas, mercados, obs, stake_min, stake_max, apelidos, "
-            f"dica_stake, esportes, arquivado, criado_em "
+            f"dica_stake, esportes, pernas, arquivado, criado_em "
             f"FROM tipsters {filtro} ORDER BY nome ASC",
             dono,
         )
@@ -5172,6 +5173,7 @@ async def list_tipsters_cadastro(dono: str, incluir_arquivados: bool = False) ->
         d = dict(r)
         d["completo"] = bool(d.get("casas") or d.get("mercados") or d.get("obs")
                              or d.get("apelidos") or d.get("dica_stake") or d.get("esportes")
+                             or d.get("pernas")
                              or d.get("stake_min") is not None
                              or d.get("stake_max") is not None)
         out.append(d)
@@ -5201,7 +5203,8 @@ async def atualizar_tipster_info(tipster_id: int, dono: str, casas: str | None,
                                  stake_min=None, stake_max=None,
                                  apelidos: str | None = None,
                                  dica_stake: str | None = None,
-                                 esportes: str | None = None) -> bool:
+                                 esportes: str | None = None,
+                                 pernas: str | None = None) -> bool:
     """Preenche os campos de info do perfil (casas, mercados, observações, dica de stake +
     os campos de detecção da Fase B: faixa de stake e apelidos/marca d'água).
     Regra: `None` mantém o valor atual; para os campos de texto string vazia LIMPA; para
@@ -5209,7 +5212,7 @@ async def atualizar_tipster_info(tipster_id: int, dono: str, casas: str | None,
     sets, params = [], []
     for col, val in (("casas", casas), ("mercados", mercados), ("obs", obs),
                      ("apelidos", apelidos), ("dica_stake", dica_stake),
-                     ("esportes", esportes)):
+                     ("esportes", esportes), ("pernas", pernas)):
         if val is not None:
             params.append(val.strip() or None)
             sets.append(f"{col} = ${len(params)}")

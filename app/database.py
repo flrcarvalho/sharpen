@@ -371,6 +371,9 @@ ALTER TABLE tipsters ADD COLUMN IF NOT EXISTS dica_stake TEXT;
 -- Esportes principais (CSV): mais um sinal de identificação (um tipster só de tênis se
 -- destaca na hora). Alimenta o "Sharpen sugere" e a futura auto-atribuição.
 ALTER TABLE tipsters ADD COLUMN IF NOT EXISTS esportes TEXT;
+-- Pernas (s489): '1' | '2' | '3+' | NULL = qualquer. Declarado, o "Sugerir tipsters" só indica
+-- este tipster em aposta com essa quantidade de pernas (`matcher.decidir`).
+ALTER TABLE tipsters ADD COLUMN IF NOT EXISTS pernas TEXT;
 -- s459: mesmo motivo do `bilhetes.dono`: tipster sem dono é erro, nunca base do admin.
 ALTER TABLE tipsters ALTER COLUMN dono DROP DEFAULT;
 

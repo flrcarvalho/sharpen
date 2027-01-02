@@ -1880,6 +1880,8 @@ function tmRenderEditor(nome){
     +`<div style="margin-bottom:12px"><label style="${lb}">Casas principais</label><div id="tmCasasBox"></div></div>`
     +`<div style="margin-bottom:12px"><label style="${lb}">Esportes</label><div id="tmEspBox"></div></div>`
     +`<div style="margin-bottom:12px"><label style="${lb}">Mercados</label><div id="tmMktBox"></div>${dlMkts}</div>`
+    +`<div style="margin-bottom:12px"><label style="${lb}" for="tmPernas">Pernas</label><select id="tmPernas" style="${iv}">${[['','Qualquer quantidade'],['1','1 perna (simples)'],['2','2 pernas (dupla)'],['3+','3 pernas ou mais']].map(([v,l])=>`<option value="${v}"${(t.pernas||'')===v?' selected':''}>${l}</option>`).join('')}</select>`
+      +`<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">O Sharpen só sugere este tipster em apostas com essa quantidade de pernas.</div></div>`
     +`<div style="margin-bottom:12px"><label style="${lb}">Dica de stake</label><input id="tmDica" style="${iv}" value="${esc(t.dica_stake||'')}" placeholder="Ex.: unidade 500, mas passo 501 (ou 500,01) pra facilitar a leitura"></div>`
     +`<div style="margin-bottom:12px"><label style="${lb}">Observações gerais</label><input id="tmObs" style="${iv}" value="${esc(t.obs||'')}" placeholder="Método, gestão, contato…"></div>`
     +`<div style="display:flex;justify-content:flex-end;margin-bottom:16px"><button style="${bt}" onclick="tmSaveInfo(${t.id})">Salvar info</button></div>`
@@ -2014,7 +2016,7 @@ function tmAbrirCal(){
 window.tmAbrirCal=tmAbrirCal;
 
 async function tmSaveInfo(id){
-  const body={casas:_tmSelCasas.join(', '),mercados:_tmSelMkts.join(', '),esportes:_tmSelEsp.join(', '),obs:_tmVal('tmObs'),dica_stake:_tmVal('tmDica')};
+  const body={casas:_tmSelCasas.join(', '),mercados:_tmSelMkts.join(', '),esportes:_tmSelEsp.join(', '),obs:_tmVal('tmObs'),dica_stake:_tmVal('tmDica'),pernas:_tmVal('tmPernas')};
   try{const r=await fetch('/tipsters/'+id+'/info',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;_tmCadastro=null;if(typeof _tipCadastro!=='undefined')_tipCadastro=null;renderTipsterMetodo();}catch(e){alert('Erro ao salvar as informações.');}
 }
 window.tmSaveInfo=tmSaveInfo;

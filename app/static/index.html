@@ -11041,12 +11041,26 @@ function _declaraStake(S, sig, casaK) {
   const I = Math.round(n), d = I % 10;
   return (d !== 0 && sig.finais.has(d)) || sig.valores.has(I);
 }
+// Pernas da aposta (s489), ou null quando a descrição não permite saber. Espelho de
+// `matcher.contar_pernas`, que explica a régua; `tests/js/sugerir_pernas.mjs` prova os dois iguais.
+function _sugPernas(descricao, aposta) {
+  const d = (descricao || '').trim();
+  if (!d) return null;
+  const n = d.split(' // ').reduce((s, t) =>
+    s + (t.startsWith('Bet Builder - ') ? t.split(' [')[0].split('; ').length : 1), 0);
+  return n === 1 && _sugNorm(aposta) === 'múltipla' ? null : n;
+}
+function _sugBatePernas(regra, n) {
+  if (!regra) return true;
+  return n !== null && (regra === '3+' ? n >= 3 : String(n) === regra);
+}
 // Núcleo do ranqueamento. `allowed` (Set de nomes) restringe o pool de candidatos — usado
 // pela casa-feudo de 2 donos. Sem `allowed` = todos os perfis (baseline).
 function _sugRanqueia(b, idx, allowed, folga = 7) {
   const casaK = _sugSlug(b.casa), espK = _sugNorm(b.esporte), mktK = _sugNorm(b.aposta);
   const wOf = (set, excl) => (set && set.size === 1) ? excl : 1;   // exclusivo=excl, senão 1
-  const pool = allowed ? tipsterProfiles.filter(p => allowed.has(p.nome)) : tipsterProfiles;
+  const nPernas = _sugPernas(b.descricao, b.aposta);
+  const pool = tipsterProfiles.filter(p => (!allowed || allowed.has(p.nome)) && _sugBatePernas(p.pernas, nPernas));
   // Sobreviventes do filtro duro de esporte (declara esportes e nenhum bate o do bilhete → fora).
   const survivors = pool.filter(p =>
     !(espK && idx.esp[p.nome] && idx.esp[p.nome].size && !idx.esp[p.nome].has(espK)));
@@ -11085,7 +11099,8 @@ function _sugRanqueia(b, idx, allowed, folga = 7) {
 // (modo='dedicada'); casa 'multi' ou não curada não entra. Ver STATUS Etapa 2.
 function _sugParaBilhete(b, idx, folga = 7) {
   const ded = (_casasDedicadas[_sugSlug(b.casa)] || []).filter(n => idx.sig[n]);   // só donos que são perfil ativo
-  if (ded.length === 1) return ded[0];                                             // 1 dono → crava
+  const perf = ded.length === 1 && tipsterProfiles.find(p => p.nome === ded[0]);
+  if (perf && _sugBatePernas(perf.pernas, _sugPernas(b.descricao, b.aposta))) return ded[0];                                             // 1 dono → crava
   if (ded.length === 2) { const r = _sugRanqueia(b, idx, new Set(ded), folga); if (r) return r; }   // 2 donos → restringe + stake desempata
   return _sugRanqueia(b, idx, null, folga);                                        // baseline (aditivo: não suprime)
 }

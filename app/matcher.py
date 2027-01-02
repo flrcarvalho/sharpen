@@ -277,6 +277,47 @@ def sugerir(m: Modelo, ativos: Iterable[str], casa: Any, esporte: Any, aposta: A
     return topo if (ranked[0][0] - ranked[1][0]) >= MARGEM else None
 
 
+# ── Tipster definido pelo nº de PERNAS (s489, pedido do Feca) ────────────────────────────────
+# O dono declara no perfil: "este é o das simples", "este o das duplas", "este o das triplas".
+# A contagem é fato, não inferência: quem não bate com ela sai da disputa. Se TODOS os ativos
+# são definidos por pernas e um só bate, é ele, sem exigir histórico nem folga.
+# Medido no Feca em 01/01/2027: 14 dias com os 3 ativos, 337 certas em 474 viram 474; novembro
+# com 40 ativos, 13 erros viram 7. Somar os históricos do grupo num tipster só foi testado e
+# PIOROU (48 erros): dilui o sinal de pernas de cada um.
+
+
+def contar_pernas(descricao: Any, aposta: Any = "") -> Optional[int]:
+    """Pernas da aposta, ou None quando a descrição não permite saber (múltipla sem as pernas).
+
+    ` // ` separa pernas; o `Bet Builder - a; b; c [jogo]` da Cloudbet traz as seleções com `; `,
+    inclusive dentro de uma dupla. Conferido contra o cru de 4.256 apostas (01/01/2027).
+    Espelho de `_sugPernas` no `index.html`; `tests/js/sugerir_pernas.mjs` prova os dois iguais."""
+    d = str(descricao or "").strip()
+    if not d:
+        return None
+    n = sum(t.split(" [")[0].count("; ") + 1 if t.startswith("Bet Builder - ") else 1
+            for t in d.split(" // "))
+    return None if n == 1 and _norm(aposta) == "múltipla" else n
+
+
+def bate_pernas(regra: Optional[str], n: Optional[int]) -> bool:
+    """A aposta de `n` pernas cabe no que o perfil declara? Sem declaração, qualquer uma cabe."""
+    if not regra:
+        return True
+    return n is not None and (n >= 3 if regra == "3+" else str(n) == regra)
+
+
+def decidir(m: Modelo, ativos: Iterable[str], regras: dict[str, str], casa: Any, esporte: Any,
+            aposta: Any, stake: Any, descricao: Any, dominio: Optional[dict] = None) -> Optional[str]:
+    """`sugerir` respeitando as pernas declaradas (`regras` = nome → '1' | '2' | '3+')."""
+    ativos = list(ativos)
+    n = contar_pernas(descricao, aposta)
+    cabem = [x for x in ativos if bate_pernas(regras.get(x), n)]
+    if len(cabem) == 1 and all(regras.get(x) for x in ativos):
+        return cabem[0]
+    return sugerir(m, cabem, casa, esporte, aposta, stake, descricao, dominio=dominio)
+
+
 def novatos(m: Modelo, ativos: Iterable[str]) -> list[str]:
     """Tipsters ativos que a base mal conhece — onde o perfil declarado pode falar (s310).
 

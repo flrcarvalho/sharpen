@@ -44,3 +44,11 @@ matcher em produção**:
 → [o caso](CASOS.md#os-dois-cortes-que-já-quebraram-o-matcher-em-produção) ·
 [o perfil novo que matou o antigo](CASOS.md#o-perfil-novo-que-matou-o-antigo--multilbb--lbb) ·
 [assinatura tem ERA](CASOS.md#assinatura-tem-era)
+
+## Tipster definido por pernas (s489)
+
+O perfil tem o campo **Pernas** (`tipsters.pernas`: `1`, `2`, `3+` ou vazio = qualquer). Quem não bate
+com a contagem da aposta sai da disputa, e com todos os ativos definidos por pernas a contagem decide
+sozinha, sem histórico. Múltipla sem as pernas na descrição fica vazia. Lugar único: `matcher.decidir`;
+a tela tem o espelho `_sugPernas`, e `tests/test_sugerir_pernas.py` prova os dois iguais.
+**Sugestão vazia em tipster com pernas declaradas:** confira primeiro se a descrição traz ` // `.

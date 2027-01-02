@@ -18,7 +18,7 @@ import zipfile
 from contextlib import asynccontextmanager
 from datetime import date as _date, datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 from urllib.parse import urlencode, urlsplit
 
 import httpx
@@ -6928,6 +6928,7 @@ class TipsterInfoRequest(BaseModel):
     apelidos: Optional[str] = None
     dica_stake: Optional[str] = None
     esportes: Optional[str] = None
+    pernas: Optional[Literal["", "1", "2", "3+"]] = None
 
 
 class TipsterRenomearRequest(BaseModel):
@@ -6954,7 +6955,7 @@ async def atualizar_tipster_info_route(tipster_id: int, body: TipsterInfoRequest
     ok = await atualizar_tipster_info(tipster_id, dono, body.casas, body.mercados, body.obs,
                                       stake_min=body.stake_min, stake_max=body.stake_max,
                                       apelidos=body.apelidos, dica_stake=body.dica_stake,
-                                      esportes=body.esportes)
+                                      esportes=body.esportes, pernas=body.pernas)
     if not ok:
         raise HTTPException(404, "Tipster não encontrado ou sem campos válidos.")
     return {"atualizado": True}
@@ -7002,14 +7003,20 @@ async def sugerir_tipsters_route(body: SugerirTipstersRequest, dono: str = Depen
         matcher.guardar_modelo(dono, modelo)
 
     # Só tipster ATIVO pode ser sugerido — arquivado não volta por inferência.
-    ativos = [t["nome"] for t in await list_tipsters_cadastro(dono, incluir_arquivados=False)]
+    cadastro = await list_tipsters_cadastro(dono, incluir_arquivados=False)
+    ativos = [t["nome"] for t in cadastro]
     ativos_set = set(ativos)
-    fonte = "evidencia" if modelo.treino >= matcher.MIN_TREINO else "declarativo"
+    # Pernas declaradas no perfil (s489). Com TODOS os ativos definidos por pernas não há o que
+    # inferir: a contagem decide, mesmo no dono sem histórico nenhum.
+    regras = {t["nome"]: t["pernas"] for t in cadastro if t.get("pernas")}
+    so_pernas = bool(ativos) and len(regras) == len(ativos)
+    fonte = "evidencia" if so_pernas or modelo.treino >= matcher.MIN_TREINO else "declarativo"
 
     sugestoes: dict[str, str] = {}
     for b in body.bilhetes:
         dono_casa = dedicadas.get(re.sub(r"\s+", "", (b.casa or "").strip().lower()), [])
-        if len(dono_casa) == 1 and dono_casa[0] in ativos_set:
+        if len(dono_casa) == 1 and dono_casa[0] in ativos_set and matcher.bate_pernas(
+                regras.get(dono_casa[0]), matcher.contar_pernas(b.descricao, b.aposta)):
             sugestoes[b.id] = dono_casa[0]
             continue
         if fonte != "evidencia":
@@ -7021,8 +7028,8 @@ async def sugerir_tipsters_route(body: SugerirTipstersRequest, dono: str = Depen
             continue
         # Casa dedicada a 2 donos restringe o pool e o modelo desempata entre eles.
         pool = [n for n in dono_casa if n in ativos_set] if len(dono_casa) == 2 else ativos
-        nome = matcher.sugerir(modelo, pool, b.casa, b.esporte, b.aposta, b.stake, b.descricao,
-                               dominio=dominio)
+        nome = matcher.decidir(modelo, pool, regras, b.casa, b.esporte, b.aposta, b.stake,
+                               b.descricao, dominio=dominio)
         if nome:
             sugestoes[b.id] = nome
     # `novatos` + `folga_declarada` abrem a segunda passada NA TELA (s310): onde este modelo se
