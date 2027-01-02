@@ -4109,7 +4109,7 @@ window.__sharpenOcioso = function () {
     const ta = document.getElementById('texto');
     if (ta && ta.value.trim()) return false;
     if (arquivos.length || csvFiles.length || xlsFiles.length || pdfFiles.length) return false;
-    if (_activeStreams.size) return false;
+    if (_activeStreams.size || _extFundo.size) return false;
     return true;
   } catch (e) { return false; }
 };
@@ -4841,6 +4841,7 @@ function mostrarView(v) {
   ext.style.display = '';
   viewAtual = (v === 'contas') ? 'contas' : 'extracao';
   if (v === 'contas') {
+    if (_extPassarAdiante() || !extSessao) desconectarExtensao(true);   // s490: a captura segue sem a tela
     if (parceiroSelecionado) salvarEstadoExtrator();   // preserva o lote em montagem
     parceiroSelecionado = null; casaSelecionada = null;
     document.querySelectorAll('.parceiro-item.active').forEach(el => el.classList.remove('active'));
@@ -5720,8 +5721,14 @@ function selecionarParceiro(p) {
   // (s272: relato do tester na Novibet). Os outros dois chamadores passam `false` de
   // propósito, porque põem um status logo em seguida (`conectarExtensao` e o 404 do
   // poll); aqui não vem nada depois, e o aviso velho sobrevive à troca.
+  const _deixou = parceiroSelecionado, _seguiu = _extPassarAdiante();   // s490
   desconectarExtensao(true);
   salvarEstadoExtrator();
+  if (_seguiu) {
+    const aviso = `${casaDisplay(NOMES[_deixou.casa] || _deixou.casa)}: processando em segundo plano`;
+    extStatus(aviso, '');
+    setTimeout(() => { if (document.getElementById('ext-status')?.textContent === aviso) extStatus('', ''); }, 6000);
+  }
 
   parceiroSelecionado = p;
   casaSelecionada = p.casa;
@@ -7271,6 +7278,78 @@ async function pollExtensao() {
   } catch (_) {}
 }
 
+// s490 (Feca, 02/01/2027): "ao escanear uma casa, já passo pra outra". A troca de conta fechava a
+// ponte e cancelava o Processar automático: a Ficha já tinha gravado as apostas, mas o /extrair e
+// o Sugerir tipsters daquela conta nunca rodavam (Jogano, 10 apostas sem tipster e 1 não lida).
+// Agora a conta que sai da tela leva a captura dela para segundo plano: a ponte segue aberta
+// até a fila calar, o lote é processado na conta DELA, e só então a ponte fecha.
+// Lote que o usuário mexeu continua como antes: fica no formulário da conta, à espera do clique.
+const EXT_FUNDO_SOBRA_MS = 15000;   // depois de enviar: tempo para a Ficha terminar de chegar
+const _extFundo = new Set();
+
+// Chamada ANTES de a conta da tela mudar. Devolve true se algo seguiu em segundo plano.
+function _extPassarAdiante() {
+  const p = parceiroSelecionado, s = extSessao;
+  if (!p || !s || s.parceiro_id !== p.id || !extConectadoAviso) return false;
+  const texto = document.getElementById('texto').value;
+  const outros = csvFiles.length + xlsFiles.length + pdfFiles.length;
+  const temAlgo = !!texto.trim() || arquivos.length > 0 || outros > 0;
+  const daCaptura = !!_extLote && _extLote.parceiro_id === p.id && outros === 0
+    && _extLote.texto === texto && _extLote.n_arquivos === arquivos.length;
+  if (temAlgo && !daCaptura) return false;
+  const job = { sessao_id: s.sessao_id, parceiro: { ...p }, texto: temAlgo ? texto : '',
+                arquivos: temAlgo ? [...arquivos] : [], dataRef: document.getElementById('data-ref').value,
+                ack: extAck.slice(), vistos: new Set(extVistos) };
+  extSessao = null;                       // a ponte agora é do job: quem a encerra é ele
+  if (temAlgo) limparExtrator(true);      // o lote saiu do formulário, não pode voltar a ele
+  _extFundo.add(job);
+  _extFundoRodar(job);
+  return temAlgo;
+}
+
+async function _extFundoRodar(job) {
+  let ultima = Date.now(), espera = null, acabou = false, cheio = false;
+  try {
+    for (;;) {
+      await new Promise(ok => setTimeout(ok, EXT_POLL_MS));
+      if (!acabou) {
+        try {
+          const enviados = job.ack.slice();
+          const r = await fetch(`/captura/sessao/${job.sessao_id}?ack=${encodeURIComponent(enviados.join(','))}`);
+          if (r.status === 404) acabou = true;
+          else if (r.ok) {
+            job.ack = job.ack.filter(id => !enviados.includes(id));
+            for (const c of (await r.json()).capturas || []) {
+              if (job.vistos.has(c.id)) { job.ack.push(c.id); continue; }
+              if (c.tipo === 'imagem') {
+                if (job.arquivos.length >= IMG_MAX) { cheio = true; continue; }   // fica na fila para o próximo lote
+                job.arquivos.push(b64ParaFile(c.data, c.media_type, `captura_${c.id}.png`));
+              } else if (c.tipo === 'texto') job.texto += (job.texto ? '\n\n' : '') + c.data;
+              job.vistos.add(c.id); job.ack.push(c.id);
+              ultima = Date.now(); espera = null;
+            }
+          }
+        } catch (_) {}   // rede: tenta de novo na próxima volta, até a fila calar
+      }
+      const temLote = !!job.texto.trim() || job.arquivos.length > 0;
+      const limite = espera || (job.arquivos.length ? EXT_AUTO_ESPERA_IMG_MS : EXT_AUTO_ESPERA_MS);
+      if (!cheio && !(acabou && temLote) && Date.now() - ultima < limite) continue;
+      if (!temLote) break;
+      // Leitura anterior desta conta ainda rodando: espera, pelo mesmo motivo do `_extAutoPode`.
+      const pr = _procPorConta.get(job.parceiro.id);
+      if (pr && !pr.fim) continue;
+      const lote = { arquivos: job.arquivos, csvFiles: [], xlsFiles: [], pdfFiles: [],
+                     texto: job.texto, dataRef: job.dataRef };
+      job.texto = ''; job.arquivos = []; cheio = false;
+      ultima = Date.now(); espera = EXT_FUNDO_SOBRA_MS;
+      await _enviarLote(job.parceiro, lote, new Date().toISOString());
+    }
+  } finally {
+    fetch(`/captura/sessao/${job.sessao_id}/encerrar`, { method: 'POST' }).catch(() => {});
+    _extFundo.delete(job);
+  }
+}
+
 function desconectarExtensao(avisar = true) {
   clearInterval(extPollTimer); extPollTimer = null;
   extAck = []; extVistos.clear();
@@ -7771,6 +7850,7 @@ function modeloLabel(m) {
   return s.includes('opus') ? 'Opus 4.8' : s.includes('4-5') ? 'Sonnet 4.5' : 'Sonnet 4.6';
 }
 
+function _contaNaTela(p) { return !!parceiroSelecionado && parceiroSelecionado.id === p.id; }
 function createExtractionCard(parceiro, thumbUrls = [], fileNames = []) {
   const id = ++_cardCounter;
   const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -7798,7 +7878,9 @@ function createExtractionCard(parceiro, thumbUrls = [], fileNames = []) {
     `</div>`;
 
   const container = document.getElementById('analysis-boxes');
-  document.getElementById('right-empty').style.display = 'none';
+  // s490: a captura em segundo plano abre o card de uma conta que não está na tela.
+  if (_contaNaTela(parceiro)) document.getElementById('right-empty').style.display = 'none';
+  else card.style.display = 'none';
   container.insertBefore(card, container.firstChild);
 
   // Popula faixa de thumbnails das imagens submetidas
@@ -7997,7 +8079,7 @@ async function runExtractionCard(form, card, parceiro, estadoSnapshot, submitted
   const { ctrl, setProgress, setTokens, setNotas, markDone } = card;
   let _elapsed = 0;
   const _timer = setInterval(() => { _elapsed++; setProgress(`Processando… (${_elapsed}s)`); }, 1000);
-  setRailRunning();   // rail entra em "analisando" enquanto o lote roda
+  if (_contaNaTela(parceiro)) setRailRunning();   // rail entra em "analisando" enquanto o lote roda
   _procIniciar(parceiro, ctrl);
 
   try {
@@ -8303,55 +8385,49 @@ document.getElementById('btn-extrair').addEventListener('click', async () => {
   // extrações rodam em paralelo e uma demora mais que a outra para a IA processar.
   const submittedAt = new Date().toISOString();
 
-  // Captura dados do formulário ANTES de limpar
-  const form = new FormData();
-  form.append('casa', parceiroSelecionado.casa);
-  form.append('parceiro', parceiroSelecionado.nome);
-  if (_arquivadaConfirmada.has(parceiroSelecionado.id)) form.append('confirmar_arquivada', '1');
-  // 'modelo' não é enviado: o backend decide via config.py (DEFAULT_MODEL).
-  const txt = document.getElementById('texto').value.trim();
-  if (txt) form.append('texto', txt);
-  arquivos.forEach(f => form.append('imagens', f));
-  pdfFiles.forEach(f => form.append('pdfs', f));
-  if (csvFiles.length > 0) {
-    const textos = await Promise.all(csvFiles.map(f => f.text()));
-    const csvContent = csvFiles.map((f, i) => `--- ${f.name} ---\n${textos[i]}`).join('\n\n');
-    form.append('csv_content', csvContent);
-  }
-  if (xlsFiles.length > 0) {
-    form.append('xls_file', xlsFiles[0], xlsFiles[0].name);
-  }
-  // Referência de captura: valor do campo "Captura" (default = hoje no fuso local).
-  // Enviamos explícito para não depender do relógio UTC do servidor perto da meia-noite.
-  const dataRefVal = document.getElementById('data-ref')?.value || hojeISO();
-  const [y, m, d] = dataRefVal.split('-');
-  form.append('data_referencia', `${d}/${m}/${y}`);
-
-  // Snapshot do parceiro atual (pode mudar enquanto o card processa)
+  // Retrato da conta e do formulário ANTES de limpar: os dois podem mudar enquanto processa.
   const parceiroSnapshot = { ...parceiroSelecionado };
-
-  // Snapshot do formulário enviado — usado SÓ para restaurar em caso de FALHA (retry).
-  // Em sucesso é descartado: assim as imagens enviadas não ficam presas no estado do
-  // parceiro e não são reanexadas/reprocessadas num lote seguinte (bug de duplicação,
-  // onde o envio anterior reaparecia carimbado com a data do envio novo).
-  const estadoSnapshot = {
+  const lote = {
     arquivos: [...arquivos], csvFiles: [...csvFiles], xlsFiles: [...xlsFiles], pdfFiles: [...pdfFiles],
     texto: document.getElementById('texto').value,
     dataRef: document.getElementById('data-ref').value,
   };
-
-  // Snapshot dos nomes de arquivo (CSV/XLS/PDF) para exibir no card
-  const thumbUrls = arquivos.map(f => URL.createObjectURL(f));
-  const fileNames = [...csvFiles.map(f => f.name), ...xlsFiles.map(f => f.name), ...pdfFiles.map(f => f.name)];
-
-  // Cria card → limpa o formulário SEM persistir o lote enviado (explicit=true não
-  // grava em estadoExtrator) → re-habilita botão imediatamente.
-  const card = createExtractionCard(parceiroSnapshot, thumbUrls, fileNames);
-  limparExtrator(true);
-
-  // Roda extração em background (não bloqueia o formulário)
-  runExtractionCard(form, card, parceiroSnapshot, estadoSnapshot, submittedAt);
+  // Limpa o formulário SEM persistir o lote enviado (explicit=true não grava em
+  // estadoExtrator) → re-habilita botão imediatamente.
+  await _enviarLote(parceiroSnapshot, lote, submittedAt, () => limparExtrator(true));
 });
+
+// Manda um lote ao /extrair na conta dada, que pode não ser a da tela (s490). Usada pelo botão
+// e pela captura em segundo plano. `aoMontar` roda com o pedido pronto, antes do envio.
+// O `lote` vira o retrato para retry: só volta ao formulário se a extração FALHAR. Em sucesso
+// é descartado, para as imagens enviadas não serem reanexadas num lote seguinte.
+async function _enviarLote(parceiro, lote, submittedAt, aoMontar) {
+  const form = new FormData();
+  form.append('casa', parceiro.casa);
+  form.append('parceiro', parceiro.nome);
+  if (_arquivadaConfirmada.has(parceiro.id)) form.append('confirmar_arquivada', '1');
+  // 'modelo' não é enviado: o backend decide via config.py (DEFAULT_MODEL).
+  const txt = lote.texto.trim();
+  if (txt) form.append('texto', txt);
+  lote.arquivos.forEach(f => form.append('imagens', f));
+  lote.pdfFiles.forEach(f => form.append('pdfs', f));
+  if (lote.csvFiles.length > 0) {
+    const textos = await Promise.all(lote.csvFiles.map(f => f.text()));
+    form.append('csv_content', lote.csvFiles.map((f, i) => `--- ${f.name} ---\n${textos[i]}`).join('\n\n'));
+  }
+  if (lote.xlsFiles.length > 0) form.append('xls_file', lote.xlsFiles[0], lote.xlsFiles[0].name);
+  // Referência de captura: valor do campo "Captura" (default = hoje no fuso local).
+  // Enviamos explícito para não depender do relógio UTC do servidor perto da meia-noite.
+  const [y, m, d] = (lote.dataRef || hojeISO()).split('-');
+  form.append('data_referencia', `${d}/${m}/${y}`);
+
+  const thumbUrls = lote.arquivos.map(f => URL.createObjectURL(f));
+  const fileNames = [...lote.csvFiles, ...lote.xlsFiles, ...lote.pdfFiles].map(f => f.name);
+  const card = createExtractionCard(parceiro, thumbUrls, fileNames);
+  if (aoMontar) aoMontar();
+  // Em background: não bloqueia o formulário.
+  runExtractionCard(form, card, parceiro, lote, submittedAt);
+}
 
 // ── Grade ─────────────────────────────────────────────────────────────────────
 const PAGE_SIZE = 100;

@@ -43,7 +43,8 @@ MUTACOES = [
      "const eraSoCaptura = true"),
     ("cada captura agenda sem cancelar a anterior",
      "  clearTimeout(_extAutoTimer);\n  _extAutoTimer = setTimeout", "  _extAutoTimer = setTimeout"),
-    ("imagem na espera curta", "arquivos.length ? EXT_AUTO_ESPERA_IMG_MS : EXT_AUTO_ESPERA_MS", "EXT_AUTO_ESPERA_MS"),
+    ("imagem na espera curta", "_extAutoDisparar, arquivos.length ? EXT_AUTO_ESPERA_IMG_MS : EXT_AUTO_ESPERA_MS",
+     "_extAutoDisparar, EXT_AUTO_ESPERA_MS"),
     ("a tela não pede o clique quando não dispara",
      "if (v === 'mexeu' || v === 'outra-conta') extStatus(", "if (false) extStatus("),
 ]
