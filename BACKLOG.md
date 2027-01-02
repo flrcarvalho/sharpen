@@ -2051,13 +2051,13 @@ A forma fixa do `Total` (`dicionario.descricao_perna`, s412) copia a linha da se
 ### 4.0zq `virada_log.pela_ficha` não conta o que a Ficha grava pela ROTA DO CRU (s465, 15/12/2026). **VIVA, medida**
 `pela_ficha` conta só o que a Ficha resolve DENTRO do `/extrair` (`resolver_no_extrair`). Quando o cru chega antes do texto, a rota do cru (`virada.gravar_aceitas`) grava primeiro, e no `/extrair` a aposta já está no banco: entra em `ja_no_banco`. GiroCerto: `pela_ficha = 0` todo dia desde 02/12. Prova (Jonathan, 14/12): a rota do cru marcou 10 códigos `ficha` às 11:51:54 e gravou as linhas com `origem='ficha'`; o log das 11:52:01 saiu com `pela_ficha 0`, `ja_no_banco 32`. Semana 07 a 13/12, `pela_ficha` do log × decisões `ficha` na `ficha_virada` (aproximado: a `ficha_virada` guarda só o último estado): 20BET 64 × 238, Stake.com 150 × 276, Oddsturbo 58 × 171, GiroCerto 0 × 31, Cloudbet 1 × 22. A medição diária da consultoria lê esse campo. Falta: contador EXATO da rota do cru no `virada_log`, e a **Thunderpick ao contrário** (286 no log × 0 decisões na `ficha_virada`), não investigada.
 
-### 4.0zr Linha partida e termo colado: sobra em bilhete que a regravação não cobre (s485, 28/12/2026). **VIVA, medida**
-O defeito fechou na s485 (`4014c120`, `35e4b085`) e 46 linhas de dezembro foram regravadas. A regravação
-é ESTRITA: bilhete com UMA perna fora do dicionário fica inteiro como está. As duas com erro de texto
-(466857 e 467305) foram corrigidas à mão na própria s485 (`correcoes.origem = script_s485`). Sobram **13
-linhas** com a linha partida escrita como a casa escreve (`2.5,3.0`; ex.: 462276, 463458, 466975), fora do
-padrão do MASTER_DESCRICAO 10.1.1. Depois de 31/12 a semente não toca mais em dezembro: ou se corrige à
-mão, ou ficam.
+### 4.0zr Linha partida com vírgula ainda nasce crua fora do dicionário (s485, medido em 01/01/2027). **VIVA, conserto pequeno**
+As linhas de dezembro estão zeradas: 46 pela regravação (28/12), 3 pela semente (30/12) e 16 à mão
+(`correcoes.origem = script_s485`). **Mas a grafia da casa (`2.5,3.0`) continua nascendo:** 472572 e 472610
+(Jogano) entraram em 30/12, depois do conserto. A conversão `_asiatica` só roda em `decompor`; a perna fora
+do dicionário sai por `mercado - seleção` verbatim (`descricao_ficha.texto_da_casa`, a **D40** do Feca: mexer pede o ok dele) sem
+passar por ela (472572), e a linha escrita pela IA (`origem = extracao`, 472610) também não. Conserto:
+aplicar `_asiatica` na seleção do verbatim, com teste, e decidir onde cobrir a descrição da IA.
 
 ### 4.0zt Medir o Sonnet 5.6 contra o Sonnet 5 (s485, 28/12/2026). **VIVA, decisão do Feca depois da medição**
 O 5.6 (21/12) tem o mesmo preço do 5, com leitura de cache a US$ 0,10 em vez de 0,20. Nos 30 dias até
