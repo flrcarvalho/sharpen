@@ -796,6 +796,43 @@ def test_virgula_que_nao_e_linha_partida():
     assert D._asiatica("1.5,2.0,2.5") == "1.5,2.0,2.5"
 
 
+# 4.0zr (01/01/2027): a grafia crua ainda nascia por dois caminhos fora do dicionário (472572 e
+# 472610, Jogano). Mutações provadas:
+#   L6. `texto_da_casa` sem a conversão                     → texto_da_casa_converte_linha_partida
+#   L7. `texto_da_casa` com a regra da barra (`_asiatica`)  → texto_da_casa_nao_mexe_na_barra
+#   L8. `parse_tsv` sem a conversão                         → descricao_da_ia_converte_linha_partida
+#   L9. `parse_tsv` convertendo também sem código           → descricao_da_ia_sem_codigo_fica
+# NÃO cobre: a tela da Extração mostra o texto da IA como veio; a conversão é ao salvar.
+def test_texto_da_casa_converte_linha_partida():
+    p = _p("Futebol", "Talaea El Gaish vs Ceramika Cleopatra", "Mais/Menos Asiático - 1º Período",
+           "Menos de 0.5,1.0")
+    assert D.texto_da_casa(p) == ("Mais/Menos Asiático - 1º Período - Menos de 0.75 "
+                                  "[Talaea El Gaish v Ceramika Cleopatra]")
+
+
+def test_texto_da_casa_nao_mexe_na_barra():
+    p = _p("Futebol", "A vs B", "Intervalo/Final", "1/2")
+    assert D.texto_da_casa(p) == "Intervalo/Final - 1/2 [A v B]"
+
+
+def _linha_ia(codigo):
+    return "\t".join(["27/12/2026", "Futebol", "", "Jogano", "C1", "Handicap Asiático",
+                      "Al Arabi Doha 0.0,-0.5 1º Tempo [Al Arabi Doha v Lusail]", "100,00",
+                      "1,90", "W", codigo])
+
+
+def test_descricao_da_ia_converte_linha_partida():
+    import repository
+    r = repository.parse_tsv(_linha_ia("FK897U35"))[0]
+    assert r["descricao"] == "Al Arabi Doha -0.25 1º Tempo [Al Arabi Doha v Lusail]"
+
+
+def test_descricao_da_ia_sem_codigo_fica():
+    import repository
+    r = repository.parse_tsv(_linha_ia(""))[0]
+    assert r["descricao"] == "Al Arabi Doha 0.0,-0.5 1º Tempo [Al Arabi Doha v Lusail]"
+
+
 def test_nome_invertido_sem_virgula():
     assert "Vsevolod Kheresko" in D._variantes("Kheresko Vsevolod")
     assert D._achar("Vsevolod Kheresko - 1º Set", "Kheresko Vsevolod") == (0, len("Kheresko Vsevolod"))

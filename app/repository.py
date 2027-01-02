@@ -13,6 +13,7 @@ import asyncpg
 from database import get_pool
 import casa_chave as _cc
 from descricao_check import checar_descricao, checar_fidelidade, resumo_lote
+from descricao_ficha import linha_partida_virgula
 from tradutor import _num_bloco  # noqa: F401  (reexport — ver a nota no lugar antigo)
 
 logger = logging.getLogger("scanner")
@@ -605,6 +606,10 @@ def parse_tsv(tsv: str) -> list[dict]:
         codigo = parts[10].strip() if len(parts) > 10 else ""
         if codigo:
             row["codigo_bilhete"] = codigo
+            # A IA às vezes copia a linha partida da casa (`0.0,-0.5`); o MASTER_DESCRICAO
+            # §10.1.1 quer o quarto de linha. Só COM código: sem ele a descrição entra na
+            # assinatura, e a releitura de linha antiga deixaria de deduplicar.
+            row["descricao"] = linha_partida_virgula(row["descricao"])
         # 12ª coluna: estrutura de SISTEMA, no formato `"<N>x <rótulo>"` (ex.: `3x Duplas`) —
         # o mesmo rótulo que a casa imprime no cabeçalho do bilhete. Ela NÃO é escrita pela
         # IA: o backend a anexa a partir do texto-fonte (`anexar_sistema_tsv`), casando pelo

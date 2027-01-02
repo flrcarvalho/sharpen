@@ -358,7 +358,15 @@ def _asiatica(s: str) -> str:
     def media(m):
         v = (float(m.group(1)) + float(m.group(2))) / 2
         return f"{v:.2f}".rstrip("0").rstrip(".")
+    return linha_partida_virgula(_ASIATICA.sub(media, s or ""))
 
+
+def linha_partida_virgula(s: str) -> str:
+    """Só a linha partida com VÍRGULA (`Menos de 0.5,1.0` → `Menos de 0.75`), a parte segura em
+    texto livre: a da barra, ali, leria `1/2 Final` como `1.5`. Usada no `texto_da_casa` e na
+    descrição da IA (`repository.parse_tsv`), os dois caminhos que gravavam a grafia crua da casa
+    (4.0zr, 01/01/2027). Medida contra 212.233 descrições: 3.680 mudariam, todas da Bet365
+    antiga (`3.0,3.5`); é regra para a frente, o histórico não foi tocado."""
     def media_virg(m):
         a, b = float(m.group(1)), float(m.group(2))
         if abs(abs(a) - abs(b)) != 0.5 or a * b < 0:
@@ -366,7 +374,7 @@ def _asiatica(s: str) -> str:
         v = f"{abs(a + b) / 2:.2f}".rstrip("0").rstrip(".")
         sinal = "-" if a < 0 or b < 0 else ("+" if m.group(1)[0] == "+" else "")
         return sinal + v
-    return _ASIATICA_VIRG.sub(media_virg, _ASIATICA.sub(media, s or ""))
+    return _ASIATICA_VIRG.sub(media_virg, s or "")
 
 
 def _so_sim_nao(d: dict, valor: str) -> bool:
@@ -764,11 +772,13 @@ def texto_da_casa(p: dict) -> str | None:
     texto da CASA, `<mercado da casa> - <seleção da casa> [A v B]`, limpo de espaço e quebra (e de
     TAB, que deslocaria as colunas do TSV). Sem marca para corrigir: é a descrição da linha. Sem
     seleção (a 1xBet escreve a seleção no mercado) fica só o mercado; evento que não é confronto
-    fica sem colchete, como na forma do dicionário (`jogo`). Sem mercado e sem seleção, None."""
+    fica sem colchete, como na forma do dicionário (`jogo`). Sem mercado e sem seleção, None.
+    Única tradução (Feca, 01/01/2027): a linha partida com vírgula vira o quarto de linha."""
     corpo = " - ".join(x for x in (_limpo(p.get("mercado_casa")), _limpo(p.get("selecao_casa")))
                        if x)
     if not corpo:
         return None
+    corpo = linha_partida_virgula(corpo)
     j = jogo(p.get("evento"))
     return f"{corpo} [{j}]" if j else corpo
 
