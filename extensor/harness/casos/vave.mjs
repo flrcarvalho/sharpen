@@ -112,7 +112,10 @@ export async function rodar() {
   if (replay.some((r) => r.auth !== "Bearer " + TOKEN)) falhas.push("o replay não levou o Bearer aprendido");
   if (replay.some((r) => Number(r.q.limit) > 100)) falhas.push("o replay pediu `limit` acima de 100 (a casa recusa)");
   if (replay.some((r) => r.q.status != null)) falhas.push("o replay pediu com filtro de status — sem ele a casa devolve tudo");
-  if (replay.some((r) => !(r.q.from <= "2024-01-01"))) falhas.push("o replay não alargou a janela da tela (30 dias) para o histórico");
+  // Relativo a hoje: o inject pede 3 anos (1095 dias) contados do relógio real. A data fixa
+  // "2024-01-01" ficou vermelha sozinha em 01/01/2027. A folga de 5 dias cobre fuso e meia-noite.
+  const tresAnos = new Date(Date.now() - 1090 * 86400000).toISOString().slice(0, 10);
+  if (replay.some((r) => !(r.q.from <= tresAnos))) falhas.push("o replay não alargou a janela da tela (30 dias) para o histórico");
   if (replay.length !== 1) falhas.push(`replay pediu ${replay.length} página(s) para 11 bilhetes em páginas de 100 — não parou no total`);
 
   // O cru tem de ser o bilhete da casa, com o código igual ao do texto e as tabelas irmãs que
