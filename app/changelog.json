@@ -17,6 +17,17 @@
   ],
   "novidades": [
     {
+      "id": "sharpen-filtros-atualizados-e-tipster-automatico",
+      "data": "2027-01-01",
+      "tag": "Sharpen",
+      "titulo": "Filtros atualizados e tipster automático",
+      "texto": "Filtros atualizados. Para ver 2026, clique em **Ano** e volte uma seta.",
+      "itens": [
+        "Agora, quando a extração termina, o Sharpen já **sugere o tipster** das apostas novas automaticamente. Para desligar, use a chave **Automático** ao lado de **Sugerir tipsters**.",
+        "Tipsters indicados pela função aparecem com o **sinal azul** ao lado, para diferenciar facilmente os automáticos dos preenchidos pelo usuário."
+      ]
+    },
+    {
       "id": "sharpen-32-casas-novas-na-captura-automatica",
       "data": "2026-11-22",
       "tag": "Sharpen",
