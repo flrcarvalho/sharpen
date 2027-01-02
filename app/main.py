@@ -772,7 +772,7 @@ async def _sombra_modelo(dono: str, casa: str, system: list[dict],
 
 
 async def _leitor(tsv: str, texto: str | None, dono: str, casa: str, rotulo: str,
-                  final: bool = False) -> tuple[str, dict]:
+                  final: bool = False, parceiro: str = "") -> tuple[str, dict]:
     """O LEITOR (s417, parecer 020), antes de qualquer fiscal: cada campo no seu tipo
     (`repository.conferir_linha`). A linha com o Tipster pulado é realinhada; a que não bate
     SAI do lote, e a cobertura a pede de novo à IA (na casa virada, o código com Ficha já nem
@@ -787,7 +787,8 @@ async def _leitor(tsv: str, texto: str | None, dono: str, casa: str, rotulo: str
         # passada FINAL, a de depois da repescagem: ali uma recusa por odd seria a aposta
         # sumindo, porque não há outra chance. A 1ª passada segue exigindo a odd fora disso:
         # a recusa vira código faltante e a repescagem pede a odd de novo.
-        kw = {"casa": casa or None, "categorias": await categorias_do_dono(dono),
+        # `conta` (s493): a conta pode se chamar como a casa, e aí Parceiro = casa é o certo.
+        kw = {"casa": casa or None, "conta": parceiro, "categorias": await categorias_do_dono(dono),
               "exige_codigo": True, "exige_odd": not final,
               "odd_vazia": codigos_odd_vazia(texto)}
     tsv, st = alinhar_tsv(tsv, **kw)
@@ -2773,7 +2774,7 @@ async def _stream_sequential(system: list[dict], content: list[dict], modelo: st
                              dono: str = "", casa: str = "", n_itens: int = 0, reverse_rows: bool = False,
                              betfair_dates: dict | None = None, codigo_ocr: bool = False,
                              fora_corte: int = 0, caminho: str | None = None,
-                             pensamento: dict | None = None):
+                             pensamento: dict | None = None, parceiro: str = ""):
     t_start = time.perf_counter()
     # D50 (s465): ver a nota no `_stream_parallel`. Aqui a chamada em voo é cancelada pelo
     # próprio laço; o `finally` registra as partes que já tinham voltado.
@@ -2868,7 +2869,8 @@ async def _stream_sequential(system: list[dict], content: list[dict], modelo: st
         titular_bruto, tk_base = accumulated, dict(total_tokens)
         # O leitor (s417): antes de tudo, cada campo no seu tipo. Antes da cobertura de
         # propósito: a linha recusada vira código faltante, e a repescagem a pede de novo.
-        accumulated, leitor = await _leitor(accumulated, texto, dono, casa, "seq")
+        accumulated, leitor = await _leitor(accumulated, texto, dono, casa, "seq",
+                                            parceiro=parceiro)
         # Correção determinística do ID contra o texto colado (o ID é a identidade;
         # a IA não copia números de 18 dígitos com fidelidade). No-op sem texto.
         accumulated, id_fix = corrigir_codigos_tsv(accumulated, texto)
@@ -2911,7 +2913,7 @@ async def _stream_sequential(system: list[dict], content: list[dict], modelo: st
         # O leitor de novo, sobre o que a cobertura e a fidelidade trouxeram: a repescagem
         # também pode pular coluna, e o conferidor abaixo só vê linha no lugar.
         accumulated, leitor2 = await _leitor(accumulated, texto, dono, casa, "seq pós-repesca",
-                                      final=True)
+                                      final=True, parceiro=parceiro)
         # s423: a linha que a passada final ainda recusa sai do lote; ela tem de
         # aparecer na tela como faltante (o "REPROCESSE"), nunca sumir em silêncio.
         if leitor2["recusadas"] and texto:
@@ -2969,7 +2971,7 @@ async def _stream_sequential(system: list[dict], content: list[dict], modelo: st
 async def _stream_parallel(system: list[dict], chunks: list[list[dict]], modelo: str, xls_skipped: int, casa_key: str = "", texto: str | None = None,
                            dono: str = "", casa: str = "", n_itens: int = 0, betfair_dates: dict | None = None,
                            codigo_ocr: bool = False, fora_corte: int = 0, caminho: str | None = None,
-                           pensamento: dict | None = None):
+                           pensamento: dict | None = None, parceiro: str = ""):
     n_chunks = len(chunks)
     t_start = time.perf_counter()
     sem = asyncio.Semaphore(_MAX_CONCURRENT)
@@ -3127,7 +3129,8 @@ async def _stream_parallel(system: list[dict], chunks: list[list[dict]], modelo:
             # Para a sombra de números (s407) — ver a nota no caminho sequencial.
             titular_bruto, tk_base = resultado, dict(total_tokens)
             # O leitor (s417): ver a nota no seq.
-            resultado, leitor = await _leitor(resultado, texto, dono, casa, "par")
+            resultado, leitor = await _leitor(resultado, texto, dono, casa, "par",
+                                              parceiro=parceiro)
             # Correção determinística do ID contra o texto colado (ver nota no seq).
             resultado, id_fix = corrigir_codigos_tsv(resultado, texto)
             if id_fix["corrigidos"] or id_fix["incertos"]:
@@ -3166,7 +3169,7 @@ async def _stream_parallel(system: list[dict], chunks: list[list[dict]], modelo:
             # Stake determinística (s311) — ver nota no caminho sequencial. Aqui é onde ela
             # mais importa: o carryover de stake nasce da vizinhança DENTRO de um chunk.
             resultado, leitor2 = await _leitor(resultado, texto, dono, casa, "par pós-repesca",
-                                          final=True)
+                                          final=True, parceiro=parceiro)
             # s423: a linha que a passada final ainda recusa sai do lote; ela tem de
             # aparecer na tela como faltante (o "REPROCESSE"), nunca sumir em silêncio.
             if leitor2["recusadas"] and texto:
@@ -5226,14 +5229,15 @@ async def extrair(
             return _stream_parallel(system, chunks, modelo, xls_skipped, casa_key, texto_x,
                                     dono=dono, casa=_casa_disp, n_itens=_n_itens, betfair_dates=betfair_dates,
                                     codigo_ocr=_codigo_ocr, fora_corte=fora_corte, caminho=caminho,
-                                    pensamento=_pensamento)
+                                    pensamento=_pensamento, parceiro=parceiro)
         # Bet365/Betano/Betfair são feed newest-first: no chunk único, o sistema inverte p/
         # oldest→newest (ex.: 1 bilhete só, ou o fallback de texto antigo em bloco único).
         seq_reverse = casa_key.upper() in ("BET365", "BETANO", "BETFAIR")
         return _stream_sequential(system, base_x + [instrucao_block], modelo, xls_skipped, texto_x,
                                   dono=dono, casa=_casa_disp, n_itens=_n_itens, reverse_rows=seq_reverse,
                                   betfair_dates=betfair_dates, codigo_ocr=_codigo_ocr,
-                                  fora_corte=fora_corte, caminho=caminho, pensamento=_pensamento)
+                                  fora_corte=fora_corte, caminho=caminho, pensamento=_pensamento,
+                                  parceiro=parceiro)
 
     # Contrato de texto de 4 campos (s386): só com `CONTRATO_TEXTO_CASAS` ligando a casa
     # E lote que é SÓ texto — imagem, PDF, CSV e XLS seguem o caminho de sempre.

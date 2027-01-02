@@ -403,7 +403,8 @@ def _chave_casa(c) -> str:
 def conferir_linha(parts: list[str], casa: str | None = None,
                    categorias: set[str] | frozenset | None = None,
                    exige_codigo: bool = False, exige_odd: bool = True,
-                   odd_vazia: set[str] | frozenset | None = None) -> list[str]:
+                   odd_vazia: set[str] | frozenset | None = None,
+                   conta: str | None = None) -> list[str]:
     """Os campos fora do TIPO numa linha da planilha (Data … Código). `[]` = linha boa.
 
     data no campo de data · número > 0 na stake e na odd (odd vazia é recusa, aberta ou
@@ -446,7 +447,11 @@ def conferir_linha(parts: list[str], casa: str | None = None,
     # A casa no campo do Tipster é a assinatura do Tipster pulado (a extração da BetMartini).
     if casa is not None and p[2] and _chave_casa(p[2]) == _chave_casa(casa):
         out.append("tipster")
-    if casa is not None and p[4] and _chave_casa(p[4]) == _chave_casa(casa):
+    # A casa no campo do Parceiro também é coluna trocada, MENOS quando a conta se chama como a
+    # casa (`conta`, s493): ali é o valor certo, e a recusa derrubava TODA linha da IA (Jaao26,
+    # conta "Thunderpick" na Thunderpick: 18 leituras seguidas sem gravar o que foi à IA).
+    if casa is not None and p[4] and _chave_casa(p[4]) == _chave_casa(casa) \
+            and _chave_casa(conta) != _chave_casa(casa):
         out.append("parceiro")
     if not p[5] or _PARECE_DESCRICAO.search(p[5]) or _SO_NUMERO.fullmatch(p[5]) or (
             categorias is not None and p[5] not in categorias):

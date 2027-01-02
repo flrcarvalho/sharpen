@@ -198,10 +198,10 @@ def test_o_extrair_chama_o_leitor_nos_dois_caminhos_antes_dos_fiscais():
     for rot in ('"seq"', '"par"', '"seq pós-repesca"', '"par pós-repesca"'):
         assert f"await _leitor(" in src and rot in src, rot
     seq = src[src.index("async def _stream_sequential"):src.index("async def _stream_parallel")]
-    assert seq.index('_leitor(accumulated, texto, dono, casa, "seq")') < \
+    assert seq.index('_leitor(accumulated, texto, dono, casa, "seq",') < \
         seq.index("corrigir_codigos_tsv(accumulated") < seq.index("_garantir_cobertura(")
     assert seq.index('"seq pós-repesca"') < seq.index("corrigir_stake_tsv(accumulated")
     par = src[src.index("async def _stream_parallel"):src.index("def _evento(")]
-    assert par.index('_leitor(resultado, texto, dono, casa, "par")') < \
+    assert par.index('_leitor(resultado, texto, dono, casa, "par",') < \
         par.index("corrigir_codigos_tsv(resultado") < par.index("_garantir_cobertura(")
     assert par.index('"par pós-repesca"') < par.index("corrigir_stake_tsv(resultado")

@@ -2018,6 +2018,18 @@ Também há 5 `cashed_out` reais para medir.
 
 ## 4. Dívida técnica medida
 
+### 4.0zu Thunderpick do JH (`Jaao26`): 3 linhas a corrigir antes da recaptura (s493, 02/01/2027). **VIVA, medida; espera o aval do Feca**
+
+O leitor foi consertado na s493, mas o JH ja tinha contornado a mao, e recapturar agora pode duplicar:
+- `472951` San Jose: manual, sem codigo; e a `S11182637`.
+- `472825` Waterhouse: manual, sem codigo, R$ 218,84; parece somar a `S11174988` e a `S11174980`.
+- `472715` Kassel Huskies (`S11172034`) gravada com o codigo da LOS x LYON (`S10423019`), que ficou
+  fora da base. A data e a stake originais eram da LOS x LYON; o JH as corrigiu a mao. **Nao se sabe
+  por que a linha misturada passou pela fidelidade.**
+
+Fora da base: `S11189313` (Al Hilal, escanteios). Capturar periodo longo nessa conta duplica: as
+linhas de setembro e outubro entraram em 18/10 sem codigo.
+
 ### 4.0zc `_stream_contrato` não registra o uso quando a extração é interrompida (s465, 27/11/2026). **VIVA, lida no código, desligado por padrão**
 Mesmo defeito que a s465 fechou no paralelo e no sequencial (commit `6445801`, gate `tests/test_extrair_cancelado_registra_uso.py`): o `registrar_uso` só roda antes do `done`, e cliente que fecha a conexão deixa a chamada paga sem linha no `uso_tokens` (D50). Antes de ligar o `CONTRATO_TEXTO_CASAS`, aplicar o mesmo `finally` com `_registrar_uso_interrompido`.
 
