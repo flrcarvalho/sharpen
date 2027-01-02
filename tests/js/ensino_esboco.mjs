@@ -5,7 +5,10 @@
 // recebe (a forma, com os valores DISTINTOS de status) e o que vai no pacote (credencial e
 // identidade apagadas).
 //
-// Não cobre: XHR (o hook é o mesmo de sempre, coberto pela medição da s298 na 1xBet), corpo
+// Depois, a resposta em TEXTO (pacote #17): mesmos dados falsos em RSC, HTML e formulário.
+//
+// Não cobre: nome e saldo em elemento sem marca de conta, nem CPF/telefone só com dígitos (passam
+// de propósito, são id de bilhete em várias casas); XHR (o hook é o mesmo de sempre, coberto pela medição da s298 na 1xBet), corpo
 // binário, nem o popup (`newbookies/popup.js`), que fala com `chrome.*`.
 //
 // Uso: node tests/js/ensino_esboco.mjs [caminho-alternativo-do-recon]  (o 2º é para mutação)
@@ -98,6 +101,53 @@ ok(txtPac.includes("\"Won\"") && txtPac.includes("\"Lost\""), "o pacote perdeu o
 
 R.parar();
 ok(R.contagem().ativo === false, "parar() não desligou");
+
+// ── Pacote #17 (Betako, 02/01/2027): resposta em TEXTO era gravada crua. Dados FALSOS abaixo.
+const falsos = ["fulano.teste@exemplo.com", "Fulano Falso", "987,65", "111.222.333-44",
+  "(11) 91234-5678", "eyJhbGciOiJI.eyJzdWIiOiIx.assinatura", "TOKEN-TXT-777", "Beltrano Escapado",
+  "Ciclano Html", "432,10", "SENHA-FORM-555", "sicrano@exemplo.com", "76,54"];
+ctx.fetch = null;
+const textos = {
+  "/perfil/apostas": '9:["$","strong",null,{"data-user-name":true,"children":"Fulano Falso"}],'
+    + '["$","span",null,{"data-user-email":true,"children":"fulano.teste@exemplo.com"}],'
+    + '["$","span",null,{"data-user-balance":true,"children":"987,65"}],'
+    + '["$","span",null,{"className":"small muted","id":"withdrawable","children":["R$ ","76,54"]}],'
+    + '["$","p",null,{"children":"CPF 111.222.333-44 fone (11) 91234-5678"}],'
+    + '{"authToken":"TOKEN-TXT-777","jwtSolto":"eyJhbGciOiJI.eyJzdWIiOiIx.assinatura"},'
+    + '["$","li",null,{"className":"bet-row","children":"Time A x Time B"}],'
+    + '{"status":"Won","stake":10,"codigo":"1097406414"}',
+  "/historico-html": '<b class="x" data-user-name="1">Ciclano Html</b><i class="hd balance-hero__value">432,10</i>'
+    + '<td class="odd">2,15</td><script>p("{\\"username\\":\\"Beltrano Escapado\\",\\"odd\\":\\"3,40\\"}")</script>',
+  "/api/solto": JSON.stringify({ texto: "contato sicrano@exemplo.com", evento: "Time E x Time F" }),
+};
+// O gravador guardou o fetch da página ao ligar: um contexto novo, com a página que fala texto.
+const ctx2 = { ...ctx, fetch: async (u) => new Response(textos[new URL(u).pathname]) };
+ctx2.window = ctx2;
+delete ctx2.SharpenUpRecon;
+vm.createContext(ctx2);
+vm.runInContext(fonte, ctx2);
+await ctx2.window.fetch("https://casa.exemplo/perfil/apostas");
+await ctx2.window.fetch("https://casa.exemplo/historico-html");
+await ctx2.window.fetch("https://casa.exemplo/api/solto",
+  { method: "POST", body: "login=fulano&senha=SENHA-FORM-555&pagina=2" });
+await new Promise((r) => setTimeout(r, 20));
+const pac2 = ctx2.window.SharpenUpRecon.exportar();
+const bruto = pac2.capturas.map((x) => (typeof x.resposta === "string" ? x.resposta : JSON.stringify(x.resposta)) + x.corpo).join("\n");
+ok(pac2.capturas.length === 3, "as três respostas em texto deviam entrar: " + pac2.capturas.length);
+for (const f of falsos) ok(!bruto.includes(f), "vazou em resposta/corpo de texto: " + f);
+for (const fica of ["Time A x Time B", '"status":"Won"', '"stake":10', "1097406414", "2,15", "3,40",
+                    "Time E x Time F", "pagina=2", "data-user-balance"])
+  ok(bruto.includes(fica), "a limpeza comeu o dado da aposta: " + fica);
+
+// Não pode travar a aba do usuário: 4 MB de texto sem quebra, o pior caso dos crivos.
+const t0 = Date.now();
+ctx2.grande = "a1.".repeat(700000) + '{"data-user-x":1,'.repeat(40000) + '"className":"'.repeat(60000);
+textos["/grande"] = ctx2.grande;
+await ctx2.window.fetch("https://casa.exemplo/grande");
+await new Promise((r) => setTimeout(r, 20));
+const ms = Date.now() - t0;
+ok(ms < 5000, "limpeza lenta demais em texto grande: " + ms + " ms");
+console.log("texto grande:", ms, "ms");
 
 if (falhas) { console.error(falhas + " falha(s)"); process.exit(1); }
 console.log("OK ensino_esboco");

@@ -53,6 +53,11 @@ PII_VALOR = [
     # O que o gravador redige sai como `%3CREDIGIDO%3E`; valor de verdade aqui é credencial.
     ("token na URL", re.compile(r"[?&][\w-]*(?:token|auth|secret|session|jwt)[\w-]*="
                                 r"(?!%3CREDIGIDO|<REDIGIDO)[^&\s]{6,}", re.I)),
+    ("telefone", re.compile(r"\(\d{2}\)\s?9?\s?\d{4}[-\s]?\d{4}\b")),
+    # Pacote #17 (Betako, 02/01/2027): tela do Next.js em texto. O saldo estava num elemento
+    # `data-user-balance` e ninguém acusou: só o e-mail, que tem forma própria.
+    ("dado da conta na tela", re.compile(r'"data-(?:user|player|customer|account|profile)-[\w-]+"'
+                                         r'[^{}]{0,400}?"children"\s*:\s*"(?!<REDIGIDO)[^"]+"', re.I)),
 ]
 HEADER_SEGREDO = re.compile(r"^(authorization|cookie|set-cookie|x-[\w-]*(auth|token|key|session)[\w-]*)$", re.I)
 

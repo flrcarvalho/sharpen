@@ -12,8 +12,10 @@
 //
 // ⚠ O QUE ELE NÃO PROTEGE: o corpo da resposta **é** o histórico de apostas da pessoa. Isso
 // é dado financeiro pessoal e não tem como ser removido — é justamente o que precisamos ler.
-// A varredura de PII abaixo é por NOME DE CAMPO e é best-effort: pega `email`, `cpf`,
-// `telefone` e afins, e **não** pega o que a casa chamar de outro jeito. Quem coleta tem de
+// A varredura de PII abaixo é best-effort: por NOME DE CAMPO (`email`, `cpf`, `telefone` e
+// afins), pela FORMA do valor (e-mail, CPF com pontos, JWT) e, na resposta em texto, pelo
+// elemento que se declara da conta. **Não** pega o que a casa chamar de outro jeito, nem
+// resposta binária, que vai em base64 sem limpeza nenhuma. Quem coleta tem de
 // saber o que está mandando, e o arquivo tem de ser conferido à mão antes de virar fixture
 // (`extensor/harness/fixtures/` vai para o git).
 //
@@ -111,7 +113,7 @@
       const url = new URL(u, location.href);
       const params = {};
       url.searchParams.forEach((v, k) => {
-        params[k] = HEADER_SEGREDO.test(k) || PII.test(k) ? "<REDIGIDO>" : v;
+        params[k] = HEADER_SEGREDO.test(k) || PII.test(k) ? "<REDIGIDO>" : limparValor(v);
       });
       const limpa = new URL(url.origin + url.pathname);
       Object.keys(params).forEach((k) => limpa.searchParams.set(k, params[k]));
@@ -132,7 +134,7 @@
         const nome = String(k).toLowerCase();
         o[nome] = (HEADER_SEGREDO.test(nome) || PII.test(nome))
           ? "<REDIGIDO · " + String(v == null ? "" : v).length + " chars>"
-          : String(v);
+          : limparValor(String(v));
       };
       if (typeof h.forEach === "function") h.forEach((v, k) => por(k, v));
       else if (typeof h === "object") for (const k in h) por(k, h[k]);
@@ -146,6 +148,7 @@
     prof = prof || 0;
     if (prof > 12 || v == null) return v;
     if (Array.isArray(v)) return v.map((x) => limparPII(x, prof + 1));
+    if (typeof v === "string") return limparValor(v);
     if (typeof v !== "object") return v;
     const o = {};
     for (const k in v) {
@@ -153,6 +156,71 @@
       o[k] = (PII.test(k) || HEADER_SEGREDO.test(k)) ? "<REDIGIDO>" : limparPII(v[k], prof + 1);
     }
     return o;
+  }
+
+  // ── Resposta que NÃO é JSON ─────────────────────────────────────────────────────────────
+  // ⚠ Entrou por medição (pacote #17, Betako, 02/01/2027): casa em Next.js entrega a tela como
+  // texto (`text/x-component`), o `limparPII` só anda em objeto, e o texto era gravado CRU. O
+  // e-mail do usuário foi ao banco em 7 das 8 capturas, e o saldo em uma. Três crivos:
+  //   1. pelo VALOR (`limparValor`): e-mail, CPF/CNPJ e telefone formatados, JWT, Bearer. Vale
+  //      também para o texto solto dentro do JSON, da URL e dos headers;
+  //   2. pelo NOME do campo, com os mesmos PII/HEADER_SEGREDO, em `"campo":"valor"` (inclusive
+  //      com aspas escapadas, o JSON dentro do HTML) e em `campo=valor` de formulário;
+  //   3. pela TELA: elemento que se declara da conta (`data-user-name`, classe `balance-…`) tem
+  //      o texto apagado. É o único jeito de pegar nome e saldo, que não têm forma própria.
+  // Número sem pontuação (CPF, telefone) passa DE PROPÓSITO: 11 dígitos soltos são id de bilhete
+  // em várias casas. Nome e saldo em elemento sem marca nenhuma também passam.
+  const RED = "<REDIGIDO>";
+  const VALOR_PII = [
+    /[\w.+-]{1,64}(?:@|%40|\\u0040)[a-z0-9-]{1,63}(?:\.[a-z0-9-]{1,63}){1,4}/gi,
+    /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g,
+    /\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g,
+    /(?:\+?55\s?)?\(\d{2}\)\s?9?\s?\d{4}[-\s]?\d{4}\b/g,
+    /\+55\s?\d{2}\s?9?\d{4}[-\s]?\d{4}\b/g,
+    /\beyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]*)?/g,
+    /\bBearer\s+[\w.~+\/=-]{8,}/gi,
+  ];
+  const MARCA_ATTR = "data-(?:user|player|customer|account|profile)-[\\w-]+";
+  const MARCA_CLASSE = "(?:balance|saldo|withdrawable|wallet|user-?name|(?:user|profile|account)[\\w-]*name)";
+
+  // Os mesmos crivos para as duas formas de aspas: `"` e `\"`.
+  const ASPAS = [
+    { q: '"', v: '(?:[^"\\\\]|\\\\[\\s\\S])*' },
+    { q: '\\\\+"', v: '(?:[^"\\\\]|\\\\(?!\\\\*"))*' },
+  ].map(({ q, v }) => ({
+    campo: new RegExp("(" + q + "([\\w-]{1,60})" + q + "\\s*:\\s*)(?:(" + q + ")" + v + q + "|-?\\d[\\d.]*)", "g"),
+    tela: new RegExp(
+      "((?:" + q + MARCA_ATTR + q + "|" + q + "(?:className|class|id)" + q + "\\s*:\\s*" + q
+      + "[^\"\\\\]{0,200}" + MARCA_CLASSE + "[^\"\\\\]{0,200}" + q + ")"
+      + "[^{}]{0,400}?" + q + "children" + q + "\\s*:\\s*)(?:(" + q + ")" + v + q + "|\\[[^\\[\\]{}]*\\])", "gi"),
+  }));
+  const TELA_HTML = new RegExp(
+    "(<[a-z][\\w-]*\\s(?:[^<>]{0,400}\\s)?(?:" + MARCA_ATTR
+    + "|(?:class|id)=[\"'][^\"'<>]{0,200}" + MARCA_CLASSE + ")[^<>]{0,400}>)[^<]+", "gi");
+
+  const nomeSensivel = (k) => PII.test(k) || HEADER_SEGREDO.test(k);
+
+  function limparValor(s) {
+    for (const rx of VALOR_PII) s = s.replace(rx, RED);
+    return s;
+  }
+
+  function limparTexto(s) {
+    for (const a of ASPAS) {
+      s = s.replace(a.campo, (tudo, antes, k, asp) =>
+        nomeSensivel(k) ? antes + (asp || '"') + RED + (asp || '"') : tudo);
+      s = s.replace(a.tela, (tudo, antes, asp) => antes + (asp || '"') + RED + (asp || '"'));
+    }
+    return limparValor(s.replace(TELA_HTML, "$1" + RED));
+  }
+
+  // Corpo de REQUISIÇÃO que não é JSON costuma ser formulário (`login=…&senha=…`).
+  function limparFormulario(s) {
+    return limparTexto(s.replace(/(^|&)([^=&\s]{1,80})=([^&]*)/g, (tudo, sep, k) => {
+      let nome = k;
+      try { nome = decodeURIComponent(k); } catch (e) {}
+      return nomeSensivel(nome) ? sep + k + "=" + RED : tudo;
+    }));
   }
 
   function talvezJson(txt) {
@@ -197,7 +265,7 @@
       bytes = texto.length;
       const j = talvezJson(texto);
       if (j) { resposta = limparPII(j); formato = "json"; }
-      else { resposta = texto.slice(0, TETO_RESPOSTA); formato = "texto"; }
+      else { resposta = limparTexto(texto.slice(0, TETO_RESPOSTA)); formato = "texto"; }
     } else if (buffer && buffer.byteLength) {
       // Transporte binário (gRPC-Web/protobuf, como a Pitaco). Base64 é obrigatório: ler
       // binário por `text()` passa pelo decode UTF-8 e corrompe todo byte 0x80-0xFF.
@@ -216,7 +284,7 @@
       params: lu.params,
       headers: limparHeaders(headers),
       corpo: typeof corpo === "string"
-        ? (talvezJson(corpo) ? limparPII(talvezJson(corpo)) : corpo.slice(0, 64 * 1024))
+        ? (talvezJson(corpo) ? limparPII(talvezJson(corpo)) : limparFormulario(corpo.slice(0, 64 * 1024)))
         : null,
       status: status == null ? null : status,
       tipo: tipo || "",

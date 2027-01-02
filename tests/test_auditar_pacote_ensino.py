@@ -65,6 +65,7 @@ def test_lista_sem_cara_de_bilhete_nao_e_historico():
 @pytest.mark.parametrize("valor,nome", [
     ("123.456.789-00", "CPF"),
     ("fulano@gmail.com", "e-mail"),
+    ("(11) 91234-5678", "telefone"),
     ("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc", "token JWT"),
     ("Bearer abcdef123456", "Bearer"),
 ])
@@ -74,6 +75,16 @@ def test_dado_pessoal_no_corpo_acende_e_sai_com_2(valor, nome):
     achados = ap.vazamentos(p)
     assert any(nome in a and "bilhetes[0].obs" in a for a in achados), achados
     assert ap.relatorio(p)[1] == 2
+
+
+def test_dado_da_conta_na_tela_em_texto_acende_e_redigido_nao():
+    # Pacote #17 (Betako, 02/01/2027): tela do Next.js em texto. Valor FALSO abaixo.
+    p = _copia()
+    p["capturas"][1]["resposta"] = '["$","span",null,{"data-user-balance":true,"children":"987,65"}]'
+    assert ap.vazamentos(p) == ["captura 2: dado da conta na tela em resposta"]
+    assert ap.relatorio(p)[1] == 2
+    p["capturas"][1]["resposta"] = '["$","span",null,{"data-user-balance":true,"children":"<REDIGIDO>"}]'
+    assert ap.vazamentos(p) == []
 
 
 def test_header_de_credencial_com_valor_acende():

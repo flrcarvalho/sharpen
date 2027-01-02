@@ -1755,6 +1755,17 @@ espelho da Vave (3.35), com aberta, ganha e **cashout**. O auditor acusou token:
 que valiam 60 segundos (já vencidos) e o `hittoken` do Yandex, que é contador de visita. O JWT passou
 pela limpeza do gravador porque veio no **corpo** (`resposta.token`).
 
+Pacote #17 (Betako, `betako.space`, **Gabriel**, 8 respostas, 02/01/2027): **sem amostra.**
+A conta tem 0 apostas ("Nenhuma aposta ainda"); as "6 com cara de aposta" eram o caminho `/perfil/apostas`. Plataforma
+desconhecida, telas em Next.js (`text/x-component`) e um JSON só, `/api/extrato?before=` (cursor `nextBefore`).
+**Vazamento:** resposta em texto era gravada crua (e-mail e saldo do usuário). Corrigido na s491, **New Bookies
+1.0.2**; o pacote foi apagado do banco. **Falta:** entregar o zip 1.0.2 a quem grava.
+Pacote #16 (**a mesma Betako**, **Jonathan**, 21 respostas, 31/12): **tem a amostra**, e estava no banco sem ninguém
+processar. `GET /api/esportes/bets` (sem parâmetro), 4 simples com aberta, ganha e perdida, dinheiro em centavos
+(`stakeCents`, `creditedCents`), código `code` de 10 caracteres; sem múltipla e sem sinal de paginação. Gravado com a
+versão antiga: traz nome e e-mail do usuário e o saldo (`/api/saldo`, JSON, que a 1.0.2 **ainda não** limpa: é o item do
+`balance` do pacote #9). IA guia: 2 chamadas, **US$ 0,0593**. **Falta:** ok do Feca para implementar a casa por ele.
+
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
 Veio pelo New Bookies (3.23). Auditoria (`/sharpenup-ensino`): nenhum dado pessoal escapou; o
