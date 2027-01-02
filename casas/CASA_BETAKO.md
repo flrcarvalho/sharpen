@@ -126,6 +126,7 @@ O da GiroCerto, mais `homeMedia` e `awayMedia`.
 - [ ] Os bilhetes já gravados por print não duplicam (mesmo `code`).
 - [ ] Conta com mais de 50 apostas: a lista para em 50, como na GiroCerto?
 - [ ] Múltipla, meia, cashout e freebet: salvar o JSON como fixture.
+- [x] Botão Conectar provado em produção (`_casaConectavel('Betako')` `true`, casa inexistente `false`, 02/01/2027).
 - [ ] Depois disso: decidir se sai do `PRINT_LIBERADO` (se a janela de 50 valer, fica).
 
 ---

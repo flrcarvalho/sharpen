@@ -1764,7 +1764,7 @@ Pacote #16 (**a mesma Betako**, **Jonathan**, 21 respostas, 31/12): **tem a amos
 processar. `GET /api/esportes/bets` (sem parâmetro), 4 simples com aberta, ganha e perdida, dinheiro em centavos
 (`stakeCents`, `creditedCents`), código `code` de 10 caracteres; sem múltipla e sem sinal de paginação. Gravado com a
 versão antiga: trazia nome e e-mail do usuário e o saldo (`/api/saldo`, JSON, que a 1.0.2 **ainda não** limpa: é o item do
-`balance` do pacote #9). IA guia: 2 chamadas, **US$ 0,0593**. Casa implementada por ele (3.36).
+`balance` do pacote #9). IA guia: 2 chamadas, **US$ 0,0593**. Casa implementada por ele (3.36); pacote apagado do banco em 02/01, com aval do Feca.
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -2009,7 +2009,8 @@ base já tinha a casa por print (10 bilhetes, grafia `Betako`). Registrada na 0.
 `gc_inject.js`/`formatTicketGC`/adaptador `gc` (3 de 4 crus; a aberta vai à IA), `CASAS_COM_FICHA` +
 `PRINT_LIBERADO`, harness `casos/betako.mjs`, `CODIGO_EXEMPLO` `47AC4L34TH`.
 **Falta:** (a) a 1ª captura real e o resto do `CASA_BETAKO §14`, com atenção a duplicata contra os 10 por print;
-(b) aviso ao grupo + nota da 0.8.13 (pede o "pode mandar"); (c) `semear_dicionario.py --aplicar` quando houver cru.
+(b) aviso ao grupo + nota da 0.8.13 (pede o "pode mandar"); (c) `semear_dicionario.py --aplicar` quando houver cru. **Feito em 02/01:** virada nas 3 listas da
+Railway (deploy `2ce9e690`) e botão Conectar provado em produção, com controle negativo.
 **Aberta na família `gc`:** o adaptador recusa por falta de amostra, e a amostra agora existe: em 02/01/2027 a
 `captura_crua` tinha 286 crus `accepted` da GiroCerto (234 simples, 52 múltiplas), todos com crédito 0. Cada um
 paga IA. Liberar pede decidir `pending`/`placing` (ainda podem virar `rejected`) e a perna `review`, que não está no de-para.
