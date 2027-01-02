@@ -45,7 +45,7 @@ FIXTURES_POR_FAMILIA = {
     "oq": ["superbeteiros.apostas.json"],
     "ds": ["deusorte.my-bets.json"],
     "cw": ["copawin.my-bets.json"],
-    "gc": ["girocerto.bets.json", "girocerto.multiplas.json"],
+    "gc": ["girocerto.bets.json", "girocerto.multiplas.json", "betako.bets.json"],
     "ot": ["oddsturbo.aberto.json", "oddsturbo.resolvidas.json",
            "craquevip.aberto.json", "craquevip.resolvidas.json",
            "acertagol.aberto.json", "acertagol.resolvidas.json",

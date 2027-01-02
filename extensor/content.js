@@ -1890,7 +1890,8 @@
       // `pagination.total_pages`. SEM fallback de texto: o card mostra o retorno POTENCIAL até
       // na perdida, e a IA leria derrota como ganho.
       blocos = await roboCWPassive(ctx);
-    } else if (casa === "girocerto") {
+    } else if (casa === "girocerto" || casa === "betako") {
+      // A Betako (`betako.space`, s492, ensino #16) é ESPELHO: mesma rota e mesmas chaves do bilhete.
       // Busca ativa (gc_inject, plataforma PRÓPRIA — s455). "Minhas apostas" vem no HTML
       // (Next.js), sem chamada de API: o inject pede `/api/esportes/bets` só com o cookie, e a
       // casa devolve os 50 mais recentes de uma vez. SEM fallback de texto: o card da perdida
@@ -2232,6 +2233,9 @@
         // GiroCerto (s455): só o cookie. Zero respostas = sessão caída (a API não devolve lista).
         girocerto:  { nome: "GiroCerto",  hook: gcHookVivo, resp: gcRespostas, vistos: gcById.size,
                       extra: gcRespostas === 0 ? " · faça login em girocerto.fun, abra Minhas apostas e rode de novo" : "" },
+        // Betako (s492): espelho da GiroCerto, o mesmo `gc_inject`.
+        betako:     { nome: "Betako",     hook: gcHookVivo, resp: gcRespostas, vistos: gcById.size,
+                      extra: gcRespostas === 0 ? " · faça login em betako.space, abra Minhas apostas e rode de novo" : "" },
         // Oddsturbo (s473): o inject só pede a lista depois de VER a tela pedi-la (`semUrl`
         // até lá). Zero respostas com a URL aprendida = sessão caída.
         chutedasorte: { nome: "Chute da Sorte", hook: cdsHookVivo, resp: cdsRespostas, vistos: cdsById.size,
@@ -5867,7 +5871,7 @@
     }
     await sleep(400);
     processar();
-    console.log("[SharpenUp] GiroCerto: " + blocos.length + " bilhete(s) · gcById=" + gcById.size +
+    console.log("[SharpenUp] GiroCerto/Betako: " + blocos.length + " bilhete(s) · gcById=" + gcById.size +
                 " · recusadas=" + recusadas + " · hook=" + gcHookVivo + " · respostas=" + gcRespostas +
                 " · fimReal=" + gcFimReal);
     return blocos;

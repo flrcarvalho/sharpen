@@ -79,6 +79,7 @@ const CASA_ICONS={
   'Superbeteiros':'https://www.google.com/s2/favicons?sz=128&domain=superbeteiros.com',   // s474, plataforma OddsIQ (ensino)
   'Deu Sorte':'https://www.google.com/s2/favicons?sz=128&domain=deusorte.bet',   // s475, plataforma própria (ensino #6)
   'GiroCerto':'https://www.google.com/s2/favicons?sz=128&domain=girocerto.fun',   // s455
+  'Betako':'https://www.google.com/s2/favicons?sz=128&domain=betako.space',   // s492, ensino #16
   'Epicbet':'https://www.google.com/s2/favicons?sz=128&domain=epicbet.com',   // s462
   'Vem com Sorte':'https://www.google.com/s2/favicons?sz=128&domain=vemcomsorte.com',   // s467
   '99play':'https://www.google.com/s2/favicons?sz=128&domain=99play.io',
@@ -220,6 +221,7 @@ const HOUSE_DOMAIN={
   'Win.Bet':'win.bet',         // Soh Props - Nômade (26/10/2026)
   'CopaWin':'wncopa.com',
   'GiroCerto':'girocerto.fun',   // s455, domínio medido no recon
+  'Betako':'betako.space',   // s492, espelho da GiroCerto
   'Oddsturbo':'oddsturbo.com',   // s473, domínio do recon
   'Chute da Sorte':'br-chutedasorte.com',   // s473, domínio da gravação de ensino
   'Superscore':'superscore.pro',   // s474, domínio da gravação de ensino #3

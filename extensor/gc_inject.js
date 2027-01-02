@@ -1,4 +1,4 @@
-// Mundo MAIN (só na GiroCerto, `girocerto.fun`): BUSCA a lista de apostas da própria casa e
+// Mundo MAIN (GiroCerto, `girocerto.fun`, e o espelho Betako, `betako.space`, s492): BUSCA a lista de apostas da própria casa e
 // repassa ao content script. Plataforma PRÓPRIA (recon s455, 15/11/2026, Chrome do Feca):
 //
 //   GET /api/esportes/bets           (mesmo domínio da aba, só o COOKIE)

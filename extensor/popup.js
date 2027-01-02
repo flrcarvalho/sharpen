@@ -132,6 +132,7 @@ const CASA_HOSTS = {
   "CopaWin":     ["wncopa.com"],
   // GiroCerto (s455): plataforma própria, API `/api/esportes/bets` no MESMO domínio da aba.
   "GiroCerto":   ["girocerto.fun"],
+  "Betako":      ["betako.space"],   // s492, espelho da GiroCerto (ensino #16)
   // Oddsturbo (s473): plataforma própria, API `…/apostas?aba=` no MESMO domínio da aba.
   "Oddsturbo":   ["oddsturbo.com"],
   // Espelhos da Oddsturbo (s481, Solutiplay), vindos do ensino (pacotes #10 e #11).
@@ -522,6 +523,8 @@ async function capturar() {
                 : casa === "CopaWin" ? "cw_inject.js"
                 // GiroCerto: plataforma própria (s455). `gc_`, das letras da marca.
                 : casa === "GiroCerto" ? "gc_inject.js"
+                // Betako: espelho da GiroCerto (s492), o mesmo inject.
+                : casa === "Betako" ? "gc_inject.js"
                 // Oddsturbo: plataforma própria (s473). `ot_`, das letras da marca.
                 : casa === "Oddsturbo" ? "ot_inject.js"
                 // Craque VIP e Acerta Gol (s481): espelhos da Oddsturbo, o MESMO inject.

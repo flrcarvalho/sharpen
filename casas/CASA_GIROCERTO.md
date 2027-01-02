@@ -20,7 +20,8 @@
 - Moeda: **real**. A API não manda campo de moeda; a casa só opera em R$.
 - **Dinheiro em CENTAVOS inteiros** (`stakeCents: 75000` = R$ 750,00). Odd em número.
 - Plataforma **PRÓPRIA**: site Next.js, API `/api/esportes/*` no mesmo domínio. Não é Altenar,
-  Kambi, BetBy nem BetConstruct. Família `gc` (inject `gc_inject.js`).
+  Kambi, BetBy nem BetConstruct. Família `gc` (inject `gc_inject.js`). **Espelho:**
+  [`CASA_BETAKO.md`](CASA_BETAKO.md) (s492), que roda o mesmo inject e o mesmo formatador.
 - `Parceiro` / `Tipster`: não preenchidos na extração — vêm do workspace da app.
 
 > **Grafia (s455):** `GiroCerto`, a da base. Medido em 15/11/2026: 107 bilhetes (Jaao26, por

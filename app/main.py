@@ -330,6 +330,8 @@ _CASA_DISPLAY: dict[str, str] = {
     # casa, por print, como `GiroCerto` (medido em 15/11/2026: 107 bilhetes, 1 conta, 1
     # casas_meta, 241 correcoes, 11 uso_tokens, uma grafia só), então vale a da base.
     "GIROCERTO":      "GiroCerto",
+    # Espelho da GiroCerto (s492). Grafia da base (02/01/2027: 10 bilhetes por print, 2 contas).
+    "BETAKO":         "Betako",
     # Plataforma PRÓPRIA (s473, `oddsturbo.com`, API `…/apostas?aba=`). A base JÁ tinha a casa,
     # por print, como `Oddsturbo`, t minúsculo (medido em 02/12/2026: 14 bilhetes, 1 conta, 1
     # casas_meta, 28 correcoes, 6 uso_tokens, uma grafia só), então vale a da base, não a da
@@ -1476,6 +1478,8 @@ _CASAS_MARCADOR_CODIGO = frozenset({
     # GiroCerto (s455) — plataforma própria. ID = `code` do bilhete, 10 caracteres [A-Z0-9]
     # (`ZHUUMZ423Z`), o mesmo do rodapé do card e do print. O `id` (UUID) é interno.
     "GIROCERTO",
+    # Betako (s492) — espelho da GiroCerto, mesmo `code` de 10 caracteres (`47AC4L34TH`).
+    "BETAKO",
     # Oddsturbo (s473) — plataforma própria. ID = `code` do bilhete, 8 caracteres [A-Z0-9]
     # (`JLV7SD36`), o mesmo dos 14 bilhetes que a base já tinha por print. O `id` (UUID) é interno.
     "ODDSTURBO",
@@ -3606,6 +3610,8 @@ _VERSAO_MINIMA_POR_CASA = {"GIROCERTO": "0.7.84", "THUNDERPICK": "0.7.86", "EPIC
                            "WEISS": "0.8.11",
                            # IVIBET 0.8.12 (s487): antes o content não conhece a casa nem o cashout da família.
                            "IVIBET": "0.8.12",
+                           # BETAKO 0.8.13 (s492): antes o manifest não injeta o gc_inject em betako.space.
+                           "BETAKO": "0.8.13",
                            # DONBET 0.8.7 (s476): antes o manifest não injeta o tv_inject em donbet.com.
                            "DONBET": "0.8.7"}
 

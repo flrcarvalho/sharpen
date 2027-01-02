@@ -1763,8 +1763,8 @@ desconhecida, telas em Next.js (`text/x-component`) e um JSON só, `/api/extrato
 Pacote #16 (**a mesma Betako**, **Jonathan**, 21 respostas, 31/12): **tem a amostra**, e estava no banco sem ninguém
 processar. `GET /api/esportes/bets` (sem parâmetro), 4 simples com aberta, ganha e perdida, dinheiro em centavos
 (`stakeCents`, `creditedCents`), código `code` de 10 caracteres; sem múltipla e sem sinal de paginação. Gravado com a
-versão antiga: traz nome e e-mail do usuário e o saldo (`/api/saldo`, JSON, que a 1.0.2 **ainda não** limpa: é o item do
-`balance` do pacote #9). IA guia: 2 chamadas, **US$ 0,0593**. **Falta:** ok do Feca para implementar a casa por ele.
+versão antiga: trazia nome e e-mail do usuário e o saldo (`/api/saldo`, JSON, que a 1.0.2 **ainda não** limpa: é o item do
+`balance` do pacote #9). IA guia: 2 chamadas, **US$ 0,0593**. Casa implementada por ele (3.36).
 
 ### 3.24 Velvetspin (`velvetspin.io`), ensinada pelo Gabriel em 04/12/2026 (pacote #1). **No SharpenUp 0.8.1, falta a 1ª captura real**
 
@@ -2001,6 +2001,19 @@ aberto; a base não tinha nenhum da Vave nem da 20bet.
 (c) sair do `PRINT_LIBERADO`; (d) a limpeza do gravador apagar JWT no corpo da resposta.
 **Feito em 30/12:** virada nas 3 listas da Railway (deploy `905d7bdf`), botão Conectar provado em produção,
 aviso ao grupo (mensagem 5452) e nota da 0.8.12, só com a Ivibet: a Weiss (3.34) segue sem aviso.
+
+### 3.36 Betako (`betako.space`), ensinada pelo Jonathan em 31/12/2026 (pacote #16; o #17, do Gabriel, veio sem aposta). **No SharpenUp 0.8.13, falta a 1ª captura real**
+
+**Espelho da GiroCerto** (família `gc`): mesma rota `GET /api/esportes/bets`, mesmas chaves do bilhete. A
+base já tinha a casa por print (10 bilhetes, grafia `Betako`). Registrada na 0.8.13 (s492): mesmo
+`gc_inject.js`/`formatTicketGC`/adaptador `gc` (3 de 4 crus; a aberta vai à IA), `CASAS_COM_FICHA` +
+`PRINT_LIBERADO`, harness `casos/betako.mjs`, `CODIGO_EXEMPLO` `47AC4L34TH`.
+**Falta:** (a) a 1ª captura real e o resto do `CASA_BETAKO §14`, com atenção a duplicata contra os 10 por print;
+(b) aviso ao grupo + nota da 0.8.13 (pede o "pode mandar"); (c) `semear_dicionario.py --aplicar` quando houver cru.
+**Aberta na família `gc`:** o adaptador recusa por falta de amostra, e a amostra agora existe: em 02/01/2027 a
+`captura_crua` tinha 286 crus `accepted` da GiroCerto (234 simples, 52 múltiplas), todos com crédito 0. Cada um
+paga IA. Liberar pede decidir `pending`/`placing` (ainda podem virar `rejected`) e a perna `review`, que não está no de-para.
+Também há 5 `cashed_out` reais para medir.
 
 ## 4. Dívida técnica medida
 

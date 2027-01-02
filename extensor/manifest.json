@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SharpenUp",
-  "version": "0.8.12",
+  "version": "0.8.13",
   "description": "A perninha do Sharpen: captura seus bilhetes na casa e sobe pro painel do sharpen.bet via pareamento por código.",
   "action": {
     "default_popup": "popup.html",
@@ -337,7 +337,8 @@
       "world": "MAIN"
     },
     {
-      "matches": ["*://*.girocerto.fun/*", "*://girocerto.fun/*"],
+      "matches": ["*://*.girocerto.fun/*", "*://girocerto.fun/*",
+                  "*://*.betako.space/*", "*://betako.space/*"],
       "js": ["gc_inject.js"],
       "run_at": "document_start",
       "world": "MAIN"
