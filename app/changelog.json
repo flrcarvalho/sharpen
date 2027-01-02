@@ -311,6 +311,15 @@
   ],
   "sharpenup": [
     {
+      "id": "su-0813",
+      "v": "v0.8.13",
+      "data": "2027-01-02",
+      "texto": "**Betako** entrou na captura automática.",
+      "itens": [
+        "Atualize o SharpenUp para a 0.8.13 em sharpen.bet/extensao, recarregue o painel do Sharpen (Ctrl+Shift+R) e a aba da Betako, e capture pela extensão logado na casa."
+      ]
+    },
+    {
       "id": "su-0812",
       "v": "v0.8.12",
       "data": "2026-12-30",
